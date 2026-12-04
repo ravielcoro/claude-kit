@@ -30,11 +30,16 @@ Nada é gravado sem a sua confirmação. O hook só lê arquivos.
 Dentro do Claude Code:
 
 ```
-/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin marketplace add https://github.com/affaan-m/ECC.git#4adeee6732a12d1540f49a4d50a38ce8c97f9a53
 /plugin install ecc@ecc
 /plugin marketplace add ravielcoro/claude-kit
 /plugin install kit@claude-kit
 ```
+
+O ECC fica fixado num commit testado (`4adeee6`, versão 2.2.3) para não receber
+mudanças do autor sem revisão. Para atualizar, troque esse identificador aqui, em
+`templates/project-settings.json`, em `skills/kit-setup/SKILL.md` e no script do
+ambiente na nuvem.
 
 Este repositório é privado: o computador precisa ter acesso ao seu GitHub
 (por exemplo, `gh auth login` feito). Requisitos: Claude Code 2.1+, Git e
