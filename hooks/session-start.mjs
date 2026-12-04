@@ -100,37 +100,72 @@ function emit(parts) {
   );
 }
 
-function main() {
-  const input = readStdin();
-  const dir = input.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd();
-  const parts = [PREFERENCES];
-  if (!isProject(dir)) {
-    emit(parts);
-    return;
-  }
-
+function stackInfo(dir) {
   const stacks = detectStacks(dir);
-  const stackLine = stacks.length
-    ? stacks.map((s) => `${s.id} (${s.evidence})`).join("; ")
-    : "nenhuma stack reconhecida";
-  const langCmds = [...new Set(stacks.flatMap((s) => s.commands))];
+  return {
+    line: stacks.length
+      ? stacks.map((s) => `${s.id} (${s.evidence})`).join("; ")
+      : "nenhuma stack reconhecida",
+    cmds: [...new Set(stacks.flatMap((s) => s.commands))],
+  };
+}
 
+// Sessões com vários repositórios começam na pasta-mãe: procura os repositórios logo abaixo dela.
+function childRepos(dir) {
+  try {
+    return readdirSync(dir, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && !e.name.startsWith(".") && e.name !== "claude-kit")
+      .map((e) => join(dir, e.name))
+      .filter((d) => has(d, ".git"));
+  } catch {
+    return [];
+  }
+}
+
+function singleProject(dir, parts) {
+  const { line, cmds } = stackInfo(dir);
   if (has(dir, ".claude/kit.md")) {
     parts.push(
       "claude-kit: este projeto já foi analisado. O perfil dele está em .claude/kit.md — leia-o quando for escolher comandos ou rodar build/teste/lint."
     );
   } else {
     parts.push(
-      `claude-kit: este projeto ainda NÃO foi analisado (falta .claude/kit.md). Stack detectada: ${stackLine}. ` +
+      `claude-kit: este projeto ainda NÃO foi analisado (falta .claude/kit.md). Stack detectada: ${line}. ` +
         "Na sua primeira resposta desta sessão, antes de executar a tarefa pedida, use a skill kit:kit-setup para analisar o projeto e propor ao usuário o que ativar. " +
         "Se o usuário pediu algo urgente, faça a tarefa primeiro e ofereça a análise no final, em uma linha. Nunca grave a configuração sem a confirmação dele."
     );
   }
   parts.push(ROUTING);
-  if (langCmds.length) {
-    parts.push(`Comandos específicos da stack deste projeto: ${langCmds.join(", ")}.`);
-  }
+  if (cmds.length) parts.push(`Comandos específicos da stack deste projeto: ${cmds.join(", ")}.`);
+}
 
+function multiProject(repos, parts) {
+  const lines = repos.map((d) => {
+    const name = d.split("/").pop();
+    if (has(d, ".claude/kit.md")) return `- ${name}: já analisado (perfil em ${name}/.claude/kit.md)`;
+    const { line, cmds } = stackInfo(d);
+    return `- ${name}: NÃO analisado; stack: ${line}${cmds.length ? `; comandos da stack: ${cmds.join(", ")}` : ""}`;
+  });
+  parts.push(
+    "claude-kit: esta sessão tem vários repositórios:\n" + lines.join("\n") + "\n" +
+      "Quando o usuário começar a trabalhar num repositório NÃO analisado, use a skill kit:kit-setup nesse repositório " +
+      "(só nele, não em todos) e proponha o que ativar; nunca grave sem a confirmação dele. " +
+      "Num repositório já analisado, leia o .claude/kit.md dele antes de escolher comandos."
+  );
+  parts.push(ROUTING);
+}
+
+function main() {
+  const input = readStdin();
+  const dir = input.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd();
+  const parts = [PREFERENCES];
+  if (isProject(dir)) {
+    singleProject(dir, parts);
+  } else {
+    const repos = childRepos(dir);
+    if (repos.length === 1) singleProject(repos[0], parts);
+    else if (repos.length > 1) multiProject(repos, parts);
+  }
   emit(parts);
 }
 

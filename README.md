@@ -14,6 +14,8 @@ Kit pessoal para o Claude Code, montado em cima do
      `.claude/kit.md` (perfil: stack, comandos de build/teste/lint, comandos ECC
      escolhidos).
    - **Já foi analisado:** o Claude só lê o perfil.
+   - **Sessão com vários repositórios:** o hook lista cada repositório e se ele já
+     foi analisado; a análise é oferecida quando você começa a trabalhar em um deles.
 2. **Em cada tarefa**, a skill `kit-router` escolhe o comando ECC certo
    (bug → `ecc:tdd-workflow`, feature → `ecc:plan` → `ecc:feature-dev`,
    revisão → `ecc:code-review`, segurança → `ecc:security-review`…), avisa em

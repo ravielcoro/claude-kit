@@ -1,6 +1,6 @@
 {
   "name": "kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Ao abrir um projeto, detecta a stack, propõe a configuração do ECC uma única vez e, em cada tarefa, aponta o comando ECC mais adequado.",
   "author": { "name": "ravielcoro" },
   "repository": "https://github.com/ravielcoro/claude-kit",

@@ -9,7 +9,7 @@
       "name": "kit",
       "source": "./",
       "description": "Análise automática do projeto ao iniciar a sessão + roteamento de tarefas para comandos do ECC.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }
