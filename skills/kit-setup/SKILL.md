@@ -66,7 +66,7 @@ claude-kit nesta sessão, mostre o perfil ao usuário e diga isso.
    ```json
    {
      "extraKnownMarketplaces": {
-       "ecc": { "source": { "source": "github", "repo": "affaan-m/ECC" } },
+       "ecc": { "source": { "source": "github", "repo": "affaan-m/ECC", "ref": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53" } },
        "claude-kit": { "source": { "source": "github", "repo": "ravielcoro/claude-kit" } }
      },
      "enabledPlugins": { "ecc@ecc": true, "kit@claude-kit": true }
