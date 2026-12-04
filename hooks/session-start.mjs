@@ -87,10 +87,27 @@ const ROUTING = `Roteamento de tarefas (claude-kit). Antes de começar uma taref
 - Tarefa trivial (pergunta, renomear, ajuste de 1 linha) → nenhum comando, faça direto.
 Se os comandos ecc:* não estiverem disponíveis nesta sessão, siga o mesmo fluxo manualmente e avise o usuário que o ECC não está carregado (a skill kit-setup resolve).`;
 
+// Preferências pessoais do usuário: valem em toda sessão, com ou sem projeto.
+const PREFERENCES =
+  "Preferências do usuário (claude-kit): o nome dele é Raviel. Sempre responda em português do Brasil " +
+  "e chame-o pelo nome (Raviel) em todas as respostas.";
+
+function emit(parts) {
+  process.stdout.write(
+    JSON.stringify({
+      hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: parts.join("\n\n") },
+    })
+  );
+}
+
 function main() {
   const input = readStdin();
   const dir = input.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd();
-  if (!isProject(dir)) return;
+  const parts = [PREFERENCES];
+  if (!isProject(dir)) {
+    emit(parts);
+    return;
+  }
 
   const stacks = detectStacks(dir);
   const stackLine = stacks.length
@@ -98,7 +115,6 @@ function main() {
     : "nenhuma stack reconhecida";
   const langCmds = [...new Set(stacks.flatMap((s) => s.commands))];
 
-  const parts = [];
   if (has(dir, ".claude/kit.md")) {
     parts.push(
       "claude-kit: este projeto já foi analisado. O perfil dele está em .claude/kit.md — leia-o quando for escolher comandos ou rodar build/teste/lint."
@@ -115,11 +131,7 @@ function main() {
     parts.push(`Comandos específicos da stack deste projeto: ${langCmds.join(", ")}.`);
   }
 
-  process.stdout.write(
-    JSON.stringify({
-      hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: parts.join("\n\n") },
-    })
-  );
+  emit(parts);
 }
 
 try {

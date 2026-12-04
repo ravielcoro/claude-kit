@@ -21,6 +21,8 @@ Kit pessoal para o Claude Code, montado em cima do
 
 Nada é gravado sem a sua confirmação. O hook só lê arquivos.
 
+**Preferências pessoais:** o hook também avisa ao Claude, em toda sessão, para responder em português do Brasil e chamar o usuário de Raviel (constante `PREFERENCES` em `hooks/session-start.mjs`).
+
 ## Instalar no seu computador (uma vez, vale para todos os projetos)
 
 Dentro do Claude Code:
