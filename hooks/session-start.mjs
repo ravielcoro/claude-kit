@@ -6,7 +6,18 @@
 // Nunca escreve arquivos e nunca falha a sessão: qualquer erro vira saída vazia.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const KIT_ROOT = process.env.CLAUDE_PLUGIN_ROOT || dirname(dirname(fileURLToPath(import.meta.url)));
+
+// Perfil do projeto: .claude/kit.md dentro do projeto, ou profiles/<nome-do-repo>.md
+// no próprio claude-kit (para projetos que não podem guardar a pasta .claude/).
+function profileOf(dir) {
+  if (existsSync(join(dir, ".claude/kit.md"))) return join(dir, ".claude/kit.md");
+  const kitProfile = join(KIT_ROOT, "profiles", `${basename(dir)}.md`);
+  return existsSync(kitProfile) ? kitProfile : null;
+}
 
 function readStdin() {
   try {
@@ -124,9 +135,10 @@ function childRepos(dir) {
 
 function singleProject(dir, parts) {
   const { line, cmds } = stackInfo(dir);
-  if (has(dir, ".claude/kit.md")) {
+  const profile = profileOf(dir);
+  if (profile) {
     parts.push(
-      "claude-kit: este projeto já foi analisado. O perfil dele está em .claude/kit.md — leia-o quando for escolher comandos ou rodar build/teste/lint."
+      `claude-kit: este projeto já foi analisado. O perfil dele está em ${profile} — leia-o quando for escolher comandos ou rodar build/teste/lint.`
     );
   } else {
     parts.push(
@@ -142,7 +154,8 @@ function singleProject(dir, parts) {
 function multiProject(repos, parts) {
   const lines = repos.map((d) => {
     const name = d.split("/").pop();
-    if (has(d, ".claude/kit.md")) return `- ${name}: já analisado (perfil em ${name}/.claude/kit.md)`;
+    const profile = profileOf(d);
+    if (profile) return `- ${name}: já analisado (perfil em ${profile})`;
     const { line, cmds } = stackInfo(d);
     return `- ${name}: NÃO analisado; stack: ${line}${cmds.length ? `; comandos da stack: ${cmds.join(", ")}` : ""}`;
   });
@@ -150,7 +163,7 @@ function multiProject(repos, parts) {
     "claude-kit: esta sessão tem vários repositórios:\n" + lines.join("\n") + "\n" +
       "Quando o usuário começar a trabalhar num repositório NÃO analisado, use a skill kit:kit-setup nesse repositório " +
       "(só nele, não em todos) e proponha o que ativar; nunca grave sem a confirmação dele. " +
-      "Num repositório já analisado, leia o .claude/kit.md dele antes de escolher comandos."
+      "Num repositório já analisado, leia o perfil dele antes de escolher comandos."
   );
   parts.push(ROUTING);
 }

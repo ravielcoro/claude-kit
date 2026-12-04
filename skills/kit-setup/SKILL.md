@@ -51,6 +51,15 @@ usuário recusar, não grave nada e não pergunte de novo nesta sessão.
 
 ## 4. Gravar (só depois do "sim")
 
+**Antes, verifique se o projeto aceita a pasta `.claude/`:**
+`git check-ignore -v .claude/kit.md`. Se ela for ignorada (ou as regras do
+projeto proibirem arquivos de agente), **não** mexa no projeto: grave só o
+perfil em `profiles/<nome-da-pasta-do-repo>.md` no repositório
+`ravielcoro/claude-kit` e faça commit/push lá (o hook do kit lê esse arquivo).
+O ECC e o kit já são instalados em toda sessão pelo script do ambiente, então
+o passo 1 abaixo não é necessário nesse caso. Se não houver como enviar ao
+claude-kit nesta sessão, mostre o perfil ao usuário e diga isso.
+
 1. **`.claude/settings.json`** — faça *merge* com o que já existe (nunca apague
    chaves). Acrescente:
 
