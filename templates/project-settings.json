@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "ecc": { "source": { "source": "github", "repo": "affaan-m/ECC" } },
+    "claude-kit": { "source": { "source": "github", "repo": "ravielcoro/claude-kit" } }
+  },
+  "enabledPlugins": {
+    "ecc@ecc": true,
+    "kit@claude-kit": true
+  }
+}

@@ -1,0 +1,129 @@
+#!/usr/bin/env node
+// SessionStart hook do claude-kit.
+// Lê o diretório do projeto, detecta a stack e injeta no contexto do Claude:
+//  - se o projeto ainda não foi analisado (.claude/kit.md ausente): pedir a análise (skill kit-setup);
+//  - sempre: a tabela "tipo de tarefa -> comando ECC" (skill kit-router).
+// Nunca escreve arquivos e nunca falha a sessão: qualquer erro vira saída vazia.
+
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+function readStdin() {
+  try {
+    return JSON.parse(readFileSync(0, "utf8") || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function has(dir, file) {
+  return existsSync(join(dir, file));
+}
+
+function readText(dir, file) {
+  try {
+    return readFileSync(join(dir, file), "utf8");
+  } catch {
+    return "";
+  }
+}
+
+function anyMatch(dir, regex) {
+  try {
+    return readdirSync(dir).some((f) => regex.test(f));
+  } catch {
+    return false;
+  }
+}
+
+// Cada stack: como detectar + comandos ECC específicos dela.
+function detectStacks(dir) {
+  const pkg = readText(dir, "package.json");
+  const pyproject = readText(dir, "pyproject.toml") + readText(dir, "requirements.txt");
+  const stacks = [];
+  const add = (id, evidence, commands) => stacks.push({ id, evidence, commands });
+
+  if (has(dir, "tsconfig.json") || /"typescript"\s*:/.test(pkg)) {
+    add("typescript", "tsconfig.json / typescript no package.json", []);
+  } else if (pkg) {
+    add("javascript", "package.json", []);
+  }
+  if (/"react"\s*:/.test(pkg)) add("react", '"react" no package.json', ["ecc:react-review", "ecc:react-test", "ecc:react-build"]);
+  if (/"next"\s*:/.test(pkg) || anyMatch(dir, /^next\.config\./)) add("nextjs", "next no package.json / next.config.*", ["ecc:react-review"]);
+  if (/"vue"\s*:/.test(pkg) || /"nuxt"\s*:/.test(pkg)) add("vue", '"vue"/"nuxt" no package.json', ["ecc:vue-review"]);
+  if (pyproject || has(dir, "setup.py")) {
+    const cmds = ["ecc:python-review"];
+    if (/fastapi/i.test(pyproject)) cmds.push("ecc:fastapi-review");
+    add("python", "pyproject.toml / requirements.txt", cmds);
+  }
+  if (has(dir, "go.mod")) add("go", "go.mod", ["ecc:go-review", "ecc:go-test", "ecc:go-build"]);
+  if (has(dir, "Cargo.toml")) add("rust", "Cargo.toml", ["ecc:rust-review", "ecc:rust-test", "ecc:rust-build"]);
+  if (has(dir, "build.gradle.kts") || anyMatch(dir, /\.kt$/)) add("kotlin", "build.gradle.kts", ["ecc:kotlin-review", "ecc:kotlin-test", "ecc:kotlin-build"]);
+  else if (has(dir, "build.gradle") || has(dir, "pom.xml")) add("java", "build.gradle / pom.xml", ["ecc:gradle-build"]);
+  if (has(dir, "pubspec.yaml")) add("flutter", "pubspec.yaml", ["ecc:flutter-review", "ecc:flutter-test", "ecc:flutter-build"]);
+  if (has(dir, "CMakeLists.txt")) add("cpp", "CMakeLists.txt", ["ecc:cpp-review", "ecc:cpp-test", "ecc:cpp-build"]);
+  if (has(dir, "Dockerfile") || anyMatch(dir, /^docker-compose.*\.ya?ml$/)) add("docker", "Dockerfile / docker-compose", []);
+  return stacks;
+}
+
+function isProject(dir) {
+  return (
+    has(dir, ".git") ||
+    ["package.json", "pyproject.toml", "requirements.txt", "go.mod", "Cargo.toml", "pom.xml",
+      "build.gradle", "build.gradle.kts", "pubspec.yaml", "CMakeLists.txt"].some((f) => has(dir, f))
+  );
+}
+
+const ROUTING = `Roteamento de tarefas (claude-kit). Antes de começar uma tarefa de código, escolha o comando ECC pelo tipo de tarefa e use-o via Skill tool (nome sem a barra, ex. "ecc:plan"). Diga ao usuário em uma linha qual comando escolheu e por quê.
+- Funcionalidade nova / mudança grande → ecc:plan (planejar e confirmar) e depois ecc:feature-dev
+- Corrigir bug → reproduzir com teste primeiro: ecc:tdd-workflow; erro de build/tipos → ecc:build-fix
+- Escrever ou melhorar testes → ecc:tdd-workflow, ecc:test-coverage; testes de ponta a ponta → ecc:e2e-testing
+- Refatorar / limpar código morto → ecc:refactor-clean
+- Revisar antes de commit → ecc:code-review (+ o revisor da linguagem, se houver); revisar PR → ecc:review-pr
+- Segurança (auth, segredos, entradas externas, dependências) → ecc:security-review / ecc:security-scan
+- Documentação → ecc:update-docs
+- Pronto para entregar → ecc:quality-gate e depois ecc:pr
+- Não sabe qual usar → ecc:ecc-guide
+- Tarefa trivial (pergunta, renomear, ajuste de 1 linha) → nenhum comando, faça direto.
+Se os comandos ecc:* não estiverem disponíveis nesta sessão, siga o mesmo fluxo manualmente e avise o usuário que o ECC não está carregado (a skill kit-setup resolve).`;
+
+function main() {
+  const input = readStdin();
+  const dir = input.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd();
+  if (!isProject(dir)) return;
+
+  const stacks = detectStacks(dir);
+  const stackLine = stacks.length
+    ? stacks.map((s) => `${s.id} (${s.evidence})`).join("; ")
+    : "nenhuma stack reconhecida";
+  const langCmds = [...new Set(stacks.flatMap((s) => s.commands))];
+
+  const parts = [];
+  if (has(dir, ".claude/kit.md")) {
+    parts.push(
+      "claude-kit: este projeto já foi analisado. O perfil dele está em .claude/kit.md — leia-o quando for escolher comandos ou rodar build/teste/lint."
+    );
+  } else {
+    parts.push(
+      `claude-kit: este projeto ainda NÃO foi analisado (falta .claude/kit.md). Stack detectada: ${stackLine}. ` +
+        "Na sua primeira resposta desta sessão, antes de executar a tarefa pedida, use a skill kit:kit-setup para analisar o projeto e propor ao usuário o que ativar. " +
+        "Se o usuário pediu algo urgente, faça a tarefa primeiro e ofereça a análise no final, em uma linha. Nunca grave a configuração sem a confirmação dele."
+    );
+  }
+  parts.push(ROUTING);
+  if (langCmds.length) {
+    parts.push(`Comandos específicos da stack deste projeto: ${langCmds.join(", ")}.`);
+  }
+
+  process.stdout.write(
+    JSON.stringify({
+      hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: parts.join("\n\n") },
+    })
+  );
+}
+
+try {
+  main();
+} catch {
+  // Nunca quebrar o início da sessão.
+}

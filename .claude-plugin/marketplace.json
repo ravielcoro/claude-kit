@@ -1,0 +1,15 @@
+{
+  "name": "claude-kit",
+  "owner": { "name": "ravielcoro" },
+  "metadata": {
+    "description": "Kit pessoal: analisa cada projeto, ativa só o que faz sentido do ECC e escolhe o comando certo para cada tarefa."
+  },
+  "plugins": [
+    {
+      "name": "kit",
+      "source": "./",
+      "description": "Análise automática do projeto ao iniciar a sessão + roteamento de tarefas para comandos do ECC.",
+      "version": "0.1.0"
+    }
+  ]
+}
