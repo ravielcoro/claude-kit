@@ -67,14 +67,17 @@ claude-kit nesta sessão, mostre o perfil ao usuário e diga isso.
    {
      "extraKnownMarketplaces": {
        "ecc": { "source": { "source": "github", "repo": "affaan-m/ECC", "ref": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53" } },
-       "claude-kit": { "source": { "source": "github", "repo": "ravielcoro/claude-kit" } }
+       "claude-kit": { "source": { "source": "github", "repo": "ravielcoro/claude-kit" } },
+       "context-mode": { "source": { "source": "github", "repo": "mksglu/context-mode", "ref": "e7a45fc15ce434c8fd48bb45230811a9ef1b871e" } }
      },
-     "enabledPlugins": { "ecc@ecc": true, "kit@claude-kit": true }
+     "enabledPlugins": { "ecc@ecc": true, "kit@claude-kit": true, "context-mode@context-mode": true }
    }
    ```
 
    Isso faz qualquer sessão aberta neste repositório (inclusive na nuvem)
-   oferecer/carregar o ECC e o claude-kit. O modelo está em
+   oferecer/carregar o ECC, o claude-kit e o context-mode (economia de contexto:
+   saídas grandes de comandos ficam numa base local pesquisável em vez de irem
+   inteiras para a conversa; exige Node.js 24.15+). O modelo está em
    `templates/project-settings.json` deste plugin.
 
 2. **`.claude/kit.md`** — o perfil do projeto, que o claude-kit lê nas próximas

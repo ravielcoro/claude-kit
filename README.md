@@ -34,16 +34,27 @@ Dentro do Claude Code:
 /plugin install ecc@ecc
 /plugin marketplace add ravielcoro/claude-kit
 /plugin install kit@claude-kit
+/plugin marketplace add https://github.com/mksglu/context-mode.git#e7a45fc15ce434c8fd48bb45230811a9ef1b871e
+/plugin install context-mode@context-mode
 ```
 
+**context-mode** (versão 2.2.12, fixada no commit `e7a45fc`) economiza a janela de
+contexto. Saídas grandes de comandos, arquivos e páginas ficam numa base local
+pesquisável, e só o resumo vai para a conversa. Ele também guarda o estado da
+sessão para ela continuar depois de uma compactação. Roda tudo localmente; a
+única consulta externa é ao npm, para avisar quando há versão nova. Licença
+Elastic-2.0 (uso pessoal liberado). **Exige Node.js 24.15+**: com um Node mais
+antigo no `PATH`, os hooks dele se desligam sozinhos e as ferramentas `ctx_*`
+não funcionam. Confira com `/context-mode:ctx-doctor`.
+
 O ECC fica fixado num commit testado (`4adeee6`, versão 2.2.3) para não receber
-mudanças do autor sem revisão. Para atualizar, troque esse identificador aqui, em
+mudanças do autor sem revisão. O context-mode segue a mesma regra. Para atualizar, troque o identificador aqui, em
 `templates/project-settings.json`, em `skills/kit-setup/SKILL.md` e no script do
 ambiente na nuvem.
 
 Este repositório é privado: o computador precisa ter acesso ao seu GitHub
 (por exemplo, `gh auth login` feito). Requisitos: Claude Code 2.1+, Git e
-Node.js 18+.
+Node.js 18+ (24.15+ para o context-mode).
 
 Depois, abra qualquer projeto e comece a sessão normalmente: na primeira vez o
 Claude oferece a análise.
@@ -60,6 +71,7 @@ e este kit. O modelo do arquivo está em
 ```
 /plugin marketplace update claude-kit
 /plugin marketplace update ecc
+/plugin marketplace update context-mode
 ```
 
 ## Estrutura
