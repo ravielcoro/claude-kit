@@ -1,0 +1,15 @@
+{
+  "name": "dossier-remotion",
+  "private": true,
+  "type": "module",
+  "scripts": { "studio": "remotion studio src/index.jsx" },
+  "dependencies": {
+    "@fontsource/courier-prime": "^5.0.0",
+    "@fontsource/special-elite": "^5.0.0",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.551"
+  }
+}

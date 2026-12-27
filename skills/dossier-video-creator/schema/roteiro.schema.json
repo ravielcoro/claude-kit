@@ -1,0 +1,516 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Roteiro de dossiê vertical",
+ "type": "object",
+ "required": [
+  "versao",
+  "caso",
+  "slug",
+  "marca",
+  "ficcao",
+  "tom",
+  "cautela",
+  "duracao_alvo_s",
+  "hook",
+  "atos",
+  "narracao",
+  "fontes",
+  "fatos",
+  "pergunta_final",
+  "em_aberto",
+  "cenas"
+ ],
+ "properties": {
+  "versao": {
+   "const": 1
+  },
+  "caso": {
+   "type": "string",
+   "minLength": 3
+  },
+  "slug": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_-]+$"
+  },
+  "marca": {
+   "type": "string"
+  },
+  "ficcao": {
+   "type": "boolean"
+  },
+  "tom": {
+   "type": "string"
+  },
+  "cautela": {
+   "enum": [
+    "normal",
+    "alta",
+    "maxima"
+   ]
+  },
+  "duracao_alvo_s": {
+   "type": "number",
+   "minimum": 30,
+   "maximum": 180
+  },
+  "legenda_modo": {
+   "enum": [
+    "fala",
+    "curta"
+   ]
+  },
+  "voz_humana": {
+   "type": "boolean"
+  },
+  "aviso_apoio": {
+   "type": "string"
+  },
+  "hook": {
+   "type": "object",
+   "required": [
+    "texto",
+    "duracao_s",
+    "por_que_prende"
+   ],
+   "properties": {
+    "texto": {
+     "type": "string"
+    },
+    "duracao_s": {
+     "type": "number",
+     "maximum": 15
+    },
+    "por_que_prende": {
+     "type": "string",
+     "minLength": 15
+    }
+   },
+   "additionalProperties": false
+  },
+  "atos": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "nome",
+     "objetivo",
+     "cenas"
+    ],
+    "properties": {
+     "nome": {
+      "enum": [
+       "gancho",
+       "contexto",
+       "virada",
+       "conclusao_oficial",
+       "pontas_soltas",
+       "pergunta_final"
+      ]
+     },
+     "objetivo": {
+      "type": "string"
+     },
+     "cenas": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]+$"
+      },
+      "minItems": 1
+     }
+    },
+    "additionalProperties": false
+   },
+   "minItems": 5
+  },
+  "narracao": {
+   "type": "object",
+   "required": [
+    "palavras",
+    "wpm",
+    "duracao_estimada_s"
+   ],
+   "properties": {
+    "palavras": {
+     "type": "integer"
+    },
+    "wpm": {
+     "type": "number",
+     "minimum": 120,
+     "maximum": 170
+    },
+    "duracao_estimada_s": {
+     "type": "number"
+    }
+   },
+   "additionalProperties": false
+  },
+  "fontes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "titulo",
+     "url",
+     "lida"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+     },
+     "titulo": {
+      "type": "string"
+     },
+     "editor": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https?://"
+     },
+     "lida": {
+      "type": "boolean"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "fatos": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "afirmacao",
+     "status",
+     "fontes"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+     },
+     "afirmacao": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "fato_confirmado",
+       "alegacao_nao_concluida"
+      ]
+     },
+     "de_quem": {
+      "type": "string"
+     },
+     "fontes": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]+$"
+      },
+      "minItems": 1
+     },
+     "citacao_conferida": {
+      "type": "boolean"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "pergunta_final": {
+   "type": "string",
+   "pattern": "\\?$"
+  },
+  "em_aberto": {
+   "type": "string",
+   "minLength": 5
+  },
+  "cenas": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "inicio_s",
+     "fim_s",
+     "fala",
+     "legenda_curta",
+     "selo_topo",
+     "overlay_card",
+     "tipo_midia",
+     "query_ou_prompt_midia",
+     "movimento_camera",
+     "sfx_sugerido",
+     "status_factual",
+     "fontes",
+     "origem_imagem"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+     },
+     "inicio_s": {
+      "type": "number",
+      "minimum": 0
+     },
+     "fim_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "fala": {
+      "type": "string",
+      "minLength": 3
+     },
+     "legenda_curta": {
+      "type": "string",
+      "maxLength": 90
+     },
+     "selo_topo": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "capitulo": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "overlay_card": {
+      "type": "object",
+      "required": [
+       "tipo"
+      ],
+      "properties": {
+       "tipo": {
+        "enum": [
+         "nenhum",
+         "gancho",
+         "titulo",
+         "data",
+         "fato",
+         "lista",
+         "citacao",
+         "carimbo",
+         "documento",
+         "ficha",
+         "contador",
+         "final"
+        ]
+       },
+       "titulo": {
+        "type": "string"
+       },
+       "sobretitulo": {
+        "type": "string"
+       },
+       "itens": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 4
+       },
+       "entra_em_s": {
+        "type": "number",
+        "minimum": 0
+       },
+       "contagem": {
+        "type": "object",
+        "required": [
+         "de",
+         "ate"
+        ],
+        "properties": {
+         "de": {
+          "type": "integer"
+         },
+         "ate": {
+          "type": "integer"
+         }
+        },
+        "additionalProperties": false
+       },
+       "botao": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false,
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "tipo": {
+           "const": "nenhum"
+          }
+         }
+        },
+        "else": {
+         "required": [
+          "tipo",
+          "titulo"
+         ]
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "tipo": {
+           "const": "lista"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "itens"
+         ]
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "tipo": {
+           "const": "contador"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "contagem"
+         ]
+        }
+       }
+      ]
+     },
+     "tipo_midia": {
+      "enum": [
+       "foto",
+       "video",
+       "print",
+       "mapa",
+       "doc"
+      ]
+     },
+     "query_ou_prompt_midia": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 3
+      },
+      "minItems": 1
+     },
+     "movimento_camera": {
+      "enum": [
+       "aproximar",
+       "recuar",
+       "deslizar",
+       "fechar",
+       "parado"
+      ]
+     },
+     "sfx_sugerido": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "corte",
+        "impacto",
+        "papel",
+        "tecla",
+        "tensao"
+       ]
+      }
+     },
+     "layout": {
+      "enum": [
+       "band",
+       "full",
+       "blur",
+       "polaroid",
+       "print"
+      ]
+     },
+     "transicao": {
+      "enum": [
+       "fade",
+       "whip",
+       "flash",
+       "cut"
+      ]
+     },
+     "foco": {
+      "type": "object",
+      "required": [
+       "x",
+       "y"
+      ],
+      "properties": {
+       "x": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "y": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       }
+      },
+      "additionalProperties": false
+     },
+     "status_factual": {
+      "enum": [
+       "fato_confirmado",
+       "alegacao_nao_concluida",
+       "texto_editorial"
+      ]
+     },
+     "fontes": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]+$"
+      }
+     },
+     "fala_tts": {
+      "type": "string"
+     },
+     "pausa_s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4
+     },
+     "legenda_foto": {
+      "type": "string"
+     },
+     "origem_imagem": {
+      "enum": [
+       "caso",
+       "referencia"
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "status_factual": {
+         "const": "texto_editorial"
+        }
+       }
+      },
+      "else": {
+       "properties": {
+        "fontes": {
+         "minItems": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "minItems": 6
+  }
+ },
+ "additionalProperties": false
+}

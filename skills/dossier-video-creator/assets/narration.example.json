@@ -1,0 +1,37 @@
+{
+  "title": "NOME DO CASO",
+  "slug": "nome-do-caso",
+  "brand": "ARQUIVO SOMBRIO",
+  "target_duration_s": 135,
+  "open_question": "",
+  "support_note": "",
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0,
+      "end_s": 6.5,
+      "voiceover_pt": "ESCREVA O GANCHO",
+      "on_screen_title": "",
+      "visual_query": [
+        "lugar decada"
+      ],
+      "overlay_style": "hook",
+      "source_refs": [],
+      "claim_status": "fact"
+    },
+    {
+      "id": "s02",
+      "start_s": 6.5,
+      "end_s": 12,
+      "voiceover_pt": "ESCREVA O FECHAMENTO",
+      "on_screen_title": "",
+      "visual_query": [
+        "lugar decada"
+      ],
+      "overlay_style": "cta",
+      "source_refs": [],
+      "claim_status": "editorial",
+      "cta": "COMENTA AQUI"
+    }
+  ]
+}

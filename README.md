@@ -57,6 +57,19 @@ e este kit. O modelo do arquivo está em
 /plugin marketplace update ecc
 ```
 
+## Vídeos de dossiê
+
+Duas skills para vídeo vertical 9:16 no estilo documental: `dossier-video-creator`
+(roteirista, voz, edição, revisão e render) e `press-archive-research` (fontes,
+imagens reais, direitos e prints de matéria). Nada caro roda antes de passar na
+revisão. Teste com o caso fictício:
+
+```bash
+X=skills/dossier-video-creator/scripts/dossie.sh
+$X novo teste --exemplo
+$X roteiro teste
+```
+
 ## Estrutura
 
 ```
