@@ -5,11 +5,13 @@ from scipy.signal import butter, sosfilt, fftconvolve
 SR = 48000
 BEAT = 60 / 72            # 72 bpm
 BAR = 4 * BEAT
-MOODS = ("suspense", "tensao", "drama", "silencio")
+MOODS = ("suspense", "tensao", "drama", "silencio", "acao", "deboche")
 # la menor, com a dominante no fim para pedir resolucao
 CHORDS = dict(suspense=[(45, 52, 57, 60), (45, 52, 56, 60), (41, 53, 57, 60), (40, 52, 56, 59)],
               tensao=[(45, 57, 60, 64), (45, 57, 60, 65), (41, 57, 60, 65), (40, 56, 59, 64)],
-              drama=[(45, 57, 60, 64), (41, 57, 60, 65), (48, 55, 60, 64), (43, 55, 59, 62), (45, 57, 60, 64), (41, 57, 60, 69), (38, 57, 62, 65), (40, 56, 59, 64)])
+              drama=[(45, 57, 60, 64), (41, 57, 60, 65), (48, 55, 60, 64), (43, 55, 59, 62), (45, 57, 60, 64), (41, 57, 60, 69), (38, 57, 62, 65), (40, 56, 59, 64)],
+              acao=[(40, 52, 55, 59), (40, 52, 55, 59), (43, 55, 59, 62), (45, 57, 60, 64)],
+              deboche=[(45, 57, 60, 64), (38, 57, 62, 65), (40, 56, 59, 64), (45, 57, 60, 64)])
 MELODY = [(0, 76, 3), (3, 74, 1), (4, 72, 4), (8, 71, 1), (9, 72, 1), (10, 74, 2), (12, 71, 4), (16, 69, 2), (18, 72, 2), (20, 77, 4), (24, 74, 3), (27, 72, 1), (28, 71, 4)]
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 
@@ -52,6 +54,27 @@ def heart():
     return np.repeat(x[:, None], 2, 1)
 
 
+def drum(kind, rng):
+    t = np.arange(int(.35 * SR)) / SR
+    if kind == "bumbo":
+        x = np.tanh(2.5 * np.sin(2 * np.pi * (48 * t + 5 * (1 - np.exp(-t * 35))))) * np.exp(-t * 12)
+    elif kind == "caixa":
+        x = filt(rng.standard_normal(len(t)), 1400, "high") * np.exp(-t * 19) * .8 + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 24)
+    elif kind == "estalo":
+        x = filt(rng.standard_normal(len(t)), 2200, "high") * np.exp(-t * 55)
+    else:
+        x = filt(rng.standard_normal(len(t)), 7500, "high") * np.exp(-t * 70)
+    return np.repeat(x[:, None], 2, 1)
+
+
+def bass(m, dur, drive=3.0):
+    """Baixo com distorcao: os harmonicos fazem ele aparecer no alto-falante do celular."""
+    t = np.arange(int(dur * SR)) / SR
+    f = hz(m)
+    x = np.tanh(drive * sum(np.sin(2 * np.pi * f * h * t) / h for h in range(1, 9)))
+    return np.repeat((filt(x, 1700) * np.minimum(1, t / .004) * np.exp(-t * 2.5) * np.clip((dur - t) / .03, 0, 1))[:, None], 2, 1)
+
+
 def layer(mood, total, seed=3):
     """Uma camada inteira do clima, do comeco ao fim; a montagem escolhe os trechos."""
     rng, n = np.random.default_rng(seed), int(total * SR)
@@ -87,6 +110,28 @@ def layer(mood, total, seed=3):
                 put(strings(m + 12, BAR, rng, 1500 + 500 * (b % 4), 1.4, .5), at, .06 + .025 * (b % 4), .25 + .25 * k)
             for d in (0, .38, 2, 2.38):
                 put(heart(), at + d * BEAT, .42 if d in (0, 2) else .28)
+        if mood == "acao":                              # 144 por minuto: riff em mi menor e bateria
+            e = BEAT / 4
+            for k, n in enumerate((0, 0, 12, 0, 0, 10, 0, 7, 0, 0, 12, 0, 3, 5, 6, 7)):
+                put(bass(c[0] - 12 + n, e * .95), at + k * e, .42 if k % 4 == 0 else .3)
+            for k in range(16):
+                put(drum("prato", rng), at + k * e, .16 if k % 2 else .26, .65)
+            for k in (0, 3, 4, 8, 11, 12):
+                put(drum("bumbo", rng), at + k * e, .95)
+            for k in (2, 6, 10, 14) + ((15,) if b % 4 == 3 else ()):
+                put(drum("caixa", rng), at + k * e, .5)
+            for m in c[1:] if b % 2 == 0 else ():
+                put(strings(m + 12, .16, rng, 3500, .01, .15), at, .3)
+        if mood == "deboche":                           # andar de quem apronta: pizzicato, baixo e estalo
+            e = BEAT / 4
+            for k, n in ((0, 0), (4, 7), (8, 0), (10, 3), (12, 7), (14, 6)):
+                put(bass(c[0] - 12 + n, e * 1.6, 1.2), at + k * e, .34)
+            for k, i in ((2, 1), (3, 2), (6, 3), (7, 2), (10, 1), (11, 3), (13, 2)):
+                put(pluck(c[i] + 12, .4), at + k * e, .34, .35 + .1 * i)
+            for k in (4, 12):
+                put(drum("estalo", rng), at + k * e, .55, .6)
+            for k in (0, 8):
+                put(drum("bumbo", rng), at + k * e, .4)
         if mood == "drama":
             put(strings(c[0] - 12, BAR, rng, 600, .5, 1.4), at, .34)
             for k, m in enumerate(c[1:]):
@@ -104,7 +149,7 @@ def layer(mood, total, seed=3):
     wet = np.stack([fftconvolve(y[:, k], filt(rng.standard_normal(len(t)), 3800) * np.exp(-t * 2.4) * np.minimum(1, t / .02))[:len(y)] for k in (0, 1)], 1)
     y = y / (np.sqrt(np.mean(y[:n] ** 2)) + 1e-9)
     wet = wet / (np.sqrt(np.mean(wet[:n] ** 2)) + 1e-9)
-    return filt((y + .45 * wet)[:n].T, 48, "high").T
+    return filt((y + (.12 if mood in ("acao", "deboche") else .45) * wet)[:n].T, 48, "high").T
 
 
 def compose(total, cues, files=None):
@@ -119,7 +164,7 @@ def compose(total, cues, files=None):
         if not joined or joined[-1][1] != m:
             joined.append((at, m))
     joined[0] = (0, joined[0][1])
-    gain = dict(suspense=.9, tensao=1.12, drama=1.0, silencio=0)
+    gain = dict(suspense=.9, tensao=1.12, drama=1.0, silencio=0, acao=1.05, deboche=.9)
     for i, (a, m) in enumerate(joined):
         b = joined[i + 1][0] if i + 1 < len(joined) else total
         i0, i1 = int(max(0, a - fade / 2) * SR), min(n, int((b + fade / 2) * SR))

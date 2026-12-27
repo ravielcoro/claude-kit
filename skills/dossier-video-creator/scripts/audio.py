@@ -84,7 +84,7 @@ def run(case):
         if st == "name_card":
             put("key", r["start"] + .1, .2)
         for k in aslist(s.get("sfx")):
-            name, at, g = dict(corte=("whoosh", -.12, .3), impacto=("boom", .05, .45), papel=("paper", .1, .3), tecla=("key", .1, .25), tensao=("riser", 0, .2))[k]
+            name, at, g = dict(corte=("whoosh", -.12, .3), impacto=("boom", .05, .45), papel=("paper", .1, .3), tecla=("key", .1, .25), tensao=("riser", 0, .2), carimbo=("stamp", float(s.get("overlay_at", .9)), .6))[k]
             put(name, r["start"] + at, g)
         for x in shots.get(r["id"], []):
             at = r["start"] + x["from"] / FPS

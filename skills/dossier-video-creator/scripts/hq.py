@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Video de historia em quadrinhos, com o mesmo motor de voz, trilha e render do dossie.
+
+  hq.py voz    --case assets/<caso> [--rascunho]   narra e mede o tempo de cada palavra
+  hq.py montar --case assets/<caso>                recorta os quadros, monta as tomadas e mixa o som
+  hq.py previa --case assets/<caso>                um quadro de cada tomada em work/preview
+  hq.py render --case assets/<caso>                video final 1080x1920 e relatorio em out/
+
+O caso precisa de roteiro.json e paginas/01.jpg... Se a pagina foi ampliada, "escala" diz quantas vezes."""
+import argparse, difflib, os, subprocess
+from common import *
+
+TELA = 1.12  # sobra de imagem para a camera se mexer sem perder nitidez
+
+
+def base(case):
+    d = rj(case / "roteiro.json") or die("falta roteiro.json")
+    wj(case / "script/narration.json", dict(title=d["titulo"], target_duration_s=d.get("alvo_s"), fiction=True, scenes=[
+        dict(id=c["id"], voiceover_pt=c["fala"], overlay_style="none", on_screen_title="", mood=c.get("clima", "acao"), hold_s=c.get("pausa", 0), sfx=c.get("sfx", []),
+             **({"tts_text": c["fala_tts"]} if c.get("fala_tts") else {}), **({"tts_seed": c["semente"]} if c.get("semente") else {})) for c in d["cenas"]]))
+    return d
+
+
+def acha(words, frase, depois, onde):
+    """Indice da palavra em que a frase comeca, a partir da ultima troca."""
+    n = lambda t: re.sub(r"[^\w]", "", t.lower())
+    p = [n(x) for x in frase.split()]
+    for i in range(depois, len(words) - len(p) + 1):
+        if [n(w["t"]) for w in words[i:i + len(p)]] == p:
+            return i
+    die(f"{onde}: a fala nao tem {frase!r}")
+
+
+def grupos(words, fim):
+    """Legenda em blocos curtos, que quebram na pontuacao."""
+    out, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(w)
+        n = sum(len(x["t"]) + 1 for x in cur)
+        nx = words[i + 1]["t"] if i + 1 < len(words) else ""
+        if not nx or w["t"][-1] in ".?!:" or (w["t"][-1] == "," and n > 9) or n + len(nx) > 25:
+            out.append(cur)
+            cur = []
+    return [dict(a=g[0]["at"], b=min(out[k + 1][0]["at"] if k + 1 < len(out) else fim, g[-1]["at"] + 1.3), words=g) for k, g in enumerate(out)]
+
+
+def recorte(case, pub, nome, t, esc):
+    from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+    x, y, w, h = t["r"]
+    im = Image.open(case / f"paginas/{t['pg']:02d}.jpg").convert("RGB")
+    if x + w > im.width / esc + 1 or y + h > im.height / esc + 1:
+        die(f"{nome}: recorte passa da pagina")
+    im = im.crop([round(v * esc) for v in (x, y, x + w, y + h)])
+    a, pan = w / h, t.get("mov") in ("direita", "esquerda")
+    if a < .68:                       # quadro alto: tela cheia
+        W0, H0, full, top = W, H, True, 0
+        iw, ih = max(W0, H0 * a), max(H0, W0 / a)
+    else:
+        W0 = 984
+        H0 = 1010 if pan else round(min(1090, max(620, W0 / a)))
+        iw, ih = max(W0, H0 * a), max(H0, W0 / a)
+        full, top = False, round(800 - H0 / 2)
+    k = min(1, iw * TELA / im.width)
+    im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(pub / f"{nome}.jpg", quality=93, subsampling=0)
+    bg = ImageOps.fit(im, (270, 480)).filter(ImageFilter.GaussianBlur(7))
+    ImageEnhance.Brightness(bg).enhance(.72).resize((1240, 2200), Image.BICUBIC).save(pub / f"{nome}_bg.jpg", quality=86)
+    return dict(kind="image", src=f"{nome}.jpg", bg=f"{nome}_bg.jpg", full=full, layout="full" if full else "quadro", w=W0, h=H0, top=top, imgW=round(iw, 1), imgH=round(ih, 1), zoom=round(iw / w, 1))
+
+
+def montar(case):
+    import audio
+    d, tm = base(case), rj(case / "script/timing.json") or die("rode a voz antes")
+    pub = case / "work/public"
+    pub.mkdir(parents=True, exist_ok=True)
+    fr, cenas, n, usados = lambda s: round(s * FPS), [], 0, set()
+    for c, r in zip(d["cenas"], tm["scenes"]):
+        a, dur, ws, tom = fr(r["start"]), fr(r["end"]) - fr(r["start"]), r["words"], c["tomadas"]
+        cut, idx = [0], 0
+        for i, t in enumerate(tom[1:], 1):
+            if t.get("na"):
+                idx = acha(ws, t["na"], idx, c["id"])
+                at = fr(ws[idx]["at"]) - a - 2
+            else:
+                quer = cut[-1] + (dur - cut[-1]) / (len(tom) - i + 1)
+                at = min((fr(w["at"]) - a - 2 for w in ws[1:]), key=lambda m: abs(m - quer))
+            cut.append(max(cut[-1] + 12, at))
+        cut.append(dur)
+        shots = []
+        for i, t in enumerate(tom):
+            v = recorte(case, pub, f"{c['id']}_{i}", t, d.get("escala", 1))
+            usados |= {v["src"], v["bg"]}
+            enter = t.get("entra") or ("cut" if i == 0 or n % 3 else "whip")
+            shots.append(dict(v, enter=enter, mov=t.get("mov") or ("recuar" if n % 2 else "aproximar"), **{"from": cut[i], "dur": cut[i + 1] - cut[i]}))
+            n += 1
+        caps = [dict(**{"from": max(0, fr(g["a"]) - a - 2), "to": min(dur, fr(g["b"]) - a - 2)}, words=[dict(t=w["t"], at=max(0, fr(w["at"]) - a - 2)) for w in g["words"]])
+                for g in grupos(ws, min(r["voice_end"] + .5, r["end"] + .07))]
+        card = fr(ws[acha(ws, c["texto_em"], 0, c["id"])]["at"]) - a - 2 if c.get("texto") else 0
+        cenas.append(dict(id=c["id"], dur=dur, style="none", shots=shots, captions=caps, card=c.get("texto"), cardAt=max(0, card), **{"from": a}))
+    for f in pub.iterdir():
+        if f.name not in usados:
+            f.unlink()
+    wj(case / "work/props.json", dict(comp="HQ", total=cenas[-1]["from"] + cenas[-1]["dur"], scenes=cenas))
+    nar = rj(case / "script/narration.json")
+    for s, c in zip(nar["scenes"], cenas):
+        s["overlay_at"] = c["cardAt"] / FPS
+    wj(case / "script/narration.json", nar)
+    audio.run(case)
+    todas = [(f"{c['id']}_{i}", x) for c in cenas for i, x in enumerate(c["shots"])]
+    print(f"{len(cenas)} cenas, {len(todas)} tomadas, {cenas[-1]['from'] / FPS + cenas[-1]['dur'] / FPS:.1f}s")
+    for rot, x in todas:
+        s = x["dur"] / FPS
+        if s > 5.5 or s < .6:
+            print(f"  aviso {rot}: tomada de {s:.1f}s")
+
+
+def confere(case):
+    import numpy as np, qa, voice
+    f, tm, pr = case / "out/final_9x16.mp4", rj(case / "script/timing.json"), rj(case / "work/props.json")
+    linhas = []
+    ck = lambda nome, ok, info: linhas.append((ok, nome, info))
+    p = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(f)]))["streams"]
+    v, a = (next(s for s in p if s["codec_type"] == k) for k in ("video", "audio"))
+    ck("Formato", (v["width"], v["height"], v["codec_name"], v["pix_fmt"], a["codec_name"]) == (W, H, "h264", "yuv420p", "aac"), f"{v['width']}x{v['height']} {v['codec_name']}/{a['codec_name']}")
+    dv, da = float(v["duration"]), float(a["duration"])
+    ck("Duração de vídeo e áudio", abs(dv - da) < .12 and abs(dv - tm["total"]) < .2, f"{dv:.2f}s / {da:.2f}s")
+    ouvi = voice.transcribe(f)
+    caps = [(w["t"], (s["from"] + w["at"]) / FPS) for s in pr["scenes"] for c in s["captions"] for w in c["words"]]
+    sm = difflib.SequenceMatcher(None, [voice.norm(t) for t, _ in caps], [voice.norm(h[0]) for h in ouvi], autojunk=False)
+    dif = [caps[i + k][1] - ouvi[j + k][1] for i, j, m in sm.get_matching_blocks() for k in range(m)]
+    ck("Fala igual ao roteiro", sm.ratio() > .85, f"{sm.ratio():.0%}")
+    ck("Legenda junto com a voz", np.percentile(np.abs(dif), 90) < .35, f"90% abaixo de {np.percentile(np.abs(dif), 90) * 1000:.0f} ms")
+    preto = [m for m in re.findall(r"black_start:([\d.]+)", qa.ff("-i", f, "-vf", "blackdetect=d=0.25:pix_th=0.04", "-an", "-f", "null", "-")) if .1 < float(m) < dv - 1]
+    parado = re.findall(r"freeze_start: ([\d.]+)", qa.ff("-i", f, "-vf", "scale=270:-2,freezedetect=n=0.0003:d=1.5", "-an", "-f", "null", "-"))
+    ck("Sem tela preta", not preto, ", ".join(preto) or "ok")
+    ck("Sem imagem congelada", not parado, ", ".join(parado) or "ok")
+    L, P = qa.lufs(f), qa.peak(f)
+    ck("Volume", -16 <= L <= -12.5, f"{L} LUFS")
+    ck("Pico", P <= -.5, f"{P} dBTP")
+    vo = voice.pcm(case / "assets/voice_track.wav")
+    k = len(vo) // 1600
+    e = np.sqrt((vo[:k * 1600].reshape(k, 1600) ** 2).mean(1))
+    m = -16 - qa.lufs_part(case / "assets/ambience_ducked.wav", e > e.max() * .08)
+    ck("Voz acima da trilha", m >= 12, f"{m:.0f} dB")
+    ck("Tamanho", f.stat().st_size < 250e6, f"{f.stat().st_size / 1e6:.0f} MB")
+    ok = all(x[0] for x in linhas)
+    md = f"# Conferência: {'APROVADO' if ok else 'REPROVADO'}\n\n| | Item | Medida |\n|---|---|---|\n" + "".join(f"| {'OK' if o else 'REPROVADO'} | {n} | {i} |\n" for o, n, i in linhas)
+    (case / "out/qa_report.md").write_text(md, "utf-8")
+    print(md)
+    return ok
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("cmd", choices=["voz", "montar", "previa", "render", "confere"])
+    p.add_argument("--case", required=True)
+    p.add_argument("--rascunho", action="store_true")
+    a = p.parse_args()
+    case = Path(a.case).resolve()
+    import video, voice
+    if a.cmd == "voz":
+        os.environ["DOSSIER_VOICE"] = "rascunho" if a.rascunho else os.environ.get("DOSSIER_VOICE", "faber")
+        base(case)
+        voice.run(case)
+    elif a.cmd == "montar":
+        montar(case)
+    elif a.cmd == "previa":
+        video.preview(case)
+    elif a.cmd == "render":
+        (case / "out").mkdir(exist_ok=True)
+        video.render(case)
+        sys.exit(0 if confere(case) else 2)
+    else:
+        sys.exit(0 if confere(case) else 2)
+
+
+if __name__ == "__main__":
+    main()

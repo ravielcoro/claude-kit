@@ -1,0 +1,1026 @@
+{
+ "titulo": "Deadpool Mata o Universo Marvel, edição 1",
+ "tema": "hq",
+ "escala": 4,
+ "alvo_s": 225,
+ "cenas": [
+  {
+   "id": "s01",
+   "fala": "O Deadpool despirocou de vez. Foram tratar a cabeça dele, e agora ele tá matando a Marvel inteira. E vai sobrar até pra você.",
+   "tomadas": [
+    {
+     "pg": 8,
+     "r": [
+      480,
+      0,
+      240,
+      427
+     ]
+    },
+    {
+     "pg": 13,
+     "r": [
+      395,
+      640,
+      240,
+      340
+     ],
+     "na": "foram"
+    },
+    {
+     "pg": 20,
+     "r": [
+      225,
+      20,
+      560,
+      995
+     ],
+     "na": "e agora",
+     "entra": "flash"
+    },
+    {
+     "pg": 22,
+     "r": [
+      610,
+      425,
+      300,
+      245
+     ],
+     "na": "e vai",
+     "entra": "flash"
+    }
+   ],
+   "clima": "acao",
+   "sfx": [
+    "impacto"
+   ],
+   "texto": "DESPIROCOU!",
+   "texto_em": "despirocou",
+   "fala_tts": "O Dédpul despirocou de vez. Foram tratar a cabeça dele, e agora ele tá matando a Marvel inteira. E vai sobrar até pra você."
+  },
+  {
+   "id": "s02",
+   "fala": "Do Quarteto Fantástico, só sobrou a Sue, a Mulher Invisível. Mas o sangue espirrou nela. E sangue não fica invisível.",
+   "tomadas": [
+    {
+     "pg": 7,
+     "r": [
+      65,
+      1005,
+      900,
+      480
+     ]
+    },
+    {
+     "pg": 8,
+     "r": [
+      745,
+      470,
+      270,
+      380
+     ]
+    },
+    {
+     "pg": 8,
+     "r": [
+      60,
+      860,
+      910,
+      305
+     ],
+     "mov": "direita"
+    }
+   ],
+   "clima": "acao",
+   "fala_tts": "Do Quarteto Fantástico, só sobrou a Su, a Mulher Invisível. Mas o sangue espirrou nela. E sangue não fica invisível."
+  },
+  {
+   "id": "s03",
+   "fala": "Ele tá queimado, de espada quebrada, e ainda faz piada com a cor dela. É um monstro. Mas com timing.",
+   "tomadas": [
+    {
+     "pg": 8,
+     "r": [
+      160,
+      8,
+      800,
+      412
+     ],
+     "mov": "direita"
+    },
+    {
+     "pg": 8,
+     "r": [
+      65,
+      1195,
+      300,
+      298
+     ]
+    }
+   ],
+   "clima": "acao",
+   "fala_tts": "Ele tá queimado, de espada quebrada, e ainda faz piada com a cor dela. É um monstro. Mas com táimin."
+  },
+  {
+   "id": "s04",
+   "fala": "Só que mexer com a Sue é burrice. Ela mira na cabeça dele. E... pop.",
+   "tomadas": [
+    {
+     "pg": 9,
+     "r": [
+      380,
+      70,
+      280,
+      255
+     ]
+    },
+    {
+     "pg": 8,
+     "r": [
+      535,
+      1235,
+      400,
+      310
+     ]
+    },
+    {
+     "pg": 9,
+     "r": [
+      300,
+      338,
+      400,
+      205
+     ],
+     "entra": "flash",
+     "na": "pop."
+    }
+   ],
+   "clima": "acao",
+   "fala_tts": "Só que mexer com a Su é burrice. Ela mira na cabeça dele. E... pop."
+  },
+  {
+   "id": "s05",
+   "fala": "Pronto. Morreu. Fim do vídeo, curte aí e valeu.",
+   "tomadas": [
+    {
+     "pg": 9,
+     "r": [
+      300,
+      1155,
+      380,
+      338
+     ]
+    }
+   ],
+   "clima": "silencio",
+   "pausa": 0.6,
+   "texto": "FIM",
+   "texto_em": "fim"
+  },
+  {
+   "id": "s06",
+   "fala": "Mentira. O Deadpool se cura de tudo, até de ficar sem cabeça. Ele levanta por trás dela e dá a lição do dia: nunca vire as costas pra um inimigo morto.",
+   "tomadas": [
+    {
+     "pg": 9,
+     "r": [
+      530,
+      648,
+      440,
+      480
+     ]
+    },
+    {
+     "pg": 10,
+     "r": [
+      270,
+      70,
+      270,
+      235
+     ],
+     "na": "levanta"
+    },
+    {
+     "pg": 10,
+     "r": [
+      350,
+      78,
+      170,
+      165
+     ],
+     "na": "nunca"
+    }
+   ],
+   "clima": "acao",
+   "pausa": 0.3,
+   "fala_tts": "Mentira. O Dédpul se cura de tudo, até de ficar sem cabeça. Ele levanta por trás dela e dá a lição do dia: nunca vire as costas pra um inimigo morto."
+  },
+  {
+   "id": "s07",
+   "fala": "Deadpool Mata o Universo Marvel, edição um. O título já é o spoiler.",
+   "tomadas": [
+    {
+     "pg": 1,
+     "r": [
+      100,
+      80,
+      860,
+      1030
+     ]
+    },
+    {
+     "pg": 1,
+     "r": [
+      560,
+      610,
+      390,
+      690
+     ]
+    }
+   ],
+   "clima": "acao",
+   "sfx": [
+    "impacto"
+   ],
+   "fala_tts": "Dédpul Mata o Universo Marvel, edição um. O título já é o spoiler."
+  },
+  {
+   "id": "s08",
+   "fala": "Quem conta tudo é o Vigia. Um careca cósmico que assiste a cada desgraça do universo e não ajuda ninguém. Basicamente, você no sofá.",
+   "tomadas": [
+    {
+     "pg": 3,
+     "r": [
+      10,
+      10,
+      420,
+      710
+     ]
+    },
+    {
+     "pg": 3,
+     "r": [
+      330,
+      730,
+      330,
+      270
+     ]
+    },
+    {
+     "pg": 3,
+     "r": [
+      0,
+      1010,
+      560,
+      540
+     ],
+     "na": "basicamente,"
+    }
+   ],
+   "clima": "deboche"
+  },
+  {
+   "id": "s09",
+   "fala": "Ele mostra a base do Quarteto. O Coisa virou entulho. O Senhor Fantástico tá morrendo no colo da Sue. E as crianças? Mandadas pra Zona Negativa, sem passagem de volta.",
+   "tomadas": [
+    {
+     "pg": 4,
+     "r": [
+      60,
+      480,
+      930,
+      480
+     ],
+     "mov": "direita"
+    },
+    {
+     "pg": 4,
+     "r": [
+      700,
+      995,
+      260,
+      260
+     ],
+     "na": "senhor"
+    },
+    {
+     "pg": 5,
+     "r": [
+      400,
+      540,
+      230,
+      260
+     ],
+     "na": "crianças?"
+    },
+    {
+     "pg": 5,
+     "r": [
+      130,
+      1060,
+      760,
+      205
+     ],
+     "na": "sem"
+    }
+   ],
+   "clima": "drama",
+   "fala_tts": "Ele mostra a base do Quarteto. O Coisa virou entulho. O Senhor Fantástico tá morrendo no colo da Su. E as crianças? Mandadas pra Zona Negativa, sem passagem de volta."
+  },
+  {
+   "id": "s10",
+   "fala": "Antes de morrer, o marido avisa: roubaram um negócio do laboratório. Guarda isso, que volta.",
+   "tomadas": [
+    {
+     "pg": 5,
+     "r": [
+      0,
+      1270,
+      720,
+      225
+     ]
+    },
+    {
+     "pg": 5,
+     "r": [
+      730,
+      600,
+      235,
+      180
+     ]
+    },
+    {
+     "pg": 5,
+     "r": [
+      250,
+      240,
+      330,
+      250
+     ],
+     "na": "guarda"
+    }
+   ],
+   "clima": "drama"
+  },
+  {
+   "id": "s11",
+   "fala": "Mas por que o Deadpool surtou? O Vigia volta a fita. Noite, raio, portão de ferro: Asilo Ravenscroft. Lugar ótimo.",
+   "tomadas": [
+    {
+     "pg": 10,
+     "r": [
+      550,
+      335,
+      250,
+      165
+     ]
+    },
+    {
+     "pg": 10,
+     "r": [
+      90,
+      460,
+      400,
+      260
+     ],
+     "na": "noite,"
+    },
+    {
+     "pg": 19,
+     "r": [
+      0,
+      55,
+      1024,
+      230
+     ],
+     "mov": "direita",
+     "na": "lugar"
+    }
+   ],
+   "clima": "deboche",
+   "texto": "ALGUM TEMPO ANTES",
+   "texto_em": "fita.",
+   "fala_tts": "Mas por que o Dédpul surtou? O Vigia volta a fita. Noite, raio, portão de ferro: Asilo Rêivenscroft. Lugar ótimo."
+  },
+  {
+   "id": "s12",
+   "fala": "Os X-Men levam ele pra lá, amarrado numa maca. O Professor Xavier acha que é tratamento. O Wolverine acha que vai dar ruim. Adivinha quem tinha razão.",
+   "tomadas": [
+    {
+     "pg": 11,
+     "r": [
+      255,
+      350,
+      420,
+      400
+     ]
+    },
+    {
+     "pg": 11,
+     "r": [
+      60,
+      930,
+      180,
+      280
+     ],
+     "na": "professor"
+    },
+    {
+     "pg": 11,
+     "r": [
+      480,
+      360,
+      190,
+      290
+     ],
+     "na": "wolverine"
+    },
+    {
+     "pg": 11,
+     "r": [
+      455,
+      1000,
+      230,
+      215
+     ],
+     "na": "adivinha"
+    }
+   ],
+   "clima": "deboche",
+   "fala_tts": "Os Éks Mén levam ele pra lá, amarrado numa maca. O Professor Xavier acha que é tratamento. O Vulverine acha que vai dar ruim. Adivinha quem tinha razão."
+  },
+  {
+   "id": "s13",
+   "fala": "Esse é o doutor Brighton. Oclinho redondo, cavanhaque, sorriso de quem vende curso.",
+   "tomadas": [
+    {
+     "pg": 12,
+     "r": [
+      640,
+      450,
+      320,
+      355
+     ]
+    },
+    {
+     "pg": 15,
+     "r": [
+      393,
+      545,
+      244,
+      285
+     ],
+     "na": "sorriso"
+    }
+   ],
+   "clima": "deboche",
+   "texto": "VENDE CURSO",
+   "texto_em": "curso.",
+   "fala_tts": "Esse é o doutor Bráiton. Oclinho redondo, cavanhaque, sorriso de quem vende curso."
+  },
+  {
+   "id": "s14",
+   "fala": "Na terapia, o Deadpool reclama da roupa, da janta e da infância. E ainda bate boca com as vozes da própria cabeça. São duas. Por enquanto.",
+   "tomadas": [
+    {
+     "pg": 12,
+     "r": [
+      60,
+      832,
+      900,
+      340
+     ],
+     "mov": "direita"
+    },
+    {
+     "pg": 13,
+     "r": [
+      330,
+      120,
+      420,
+      395
+     ]
+    },
+    {
+     "pg": 13,
+     "r": [
+      180,
+      740,
+      190,
+      240
+     ],
+     "na": "vozes"
+    },
+    {
+     "pg": 13,
+     "r": [
+      395,
+      640,
+      240,
+      340
+     ],
+     "na": "por"
+    }
+   ],
+   "clima": "deboche",
+   "texto": "POR ENQUANTO",
+   "texto_em": "enquanto.",
+   "fala_tts": "Na terapia, o Dédpul reclama da roupa, da janta e da infância. E ainda bate boca com as vozes da própria cabeça. São duas. Por enquanto."
+  },
+  {
+   "id": "s15",
+   "fala": "O doutor nem anota. Sabe por quê? Porque ele não é o doutor. Quem manda ali é o Homem Psíquico, um vilão que controla mentes.",
+   "tomadas": [
+    {
+     "pg": 13,
+     "r": [
+      330,
+      1040,
+      340,
+      440
+     ]
+    },
+    {
+     "pg": 14,
+     "r": [
+      210,
+      380,
+      230,
+      280
+     ],
+     "na": "porque"
+    },
+    {
+     "pg": 14,
+     "r": [
+      70,
+      20,
+      440,
+      245
+     ],
+     "na": "homem"
+    }
+   ],
+   "clima": "suspense"
+  },
+  {
+   "id": "s16",
+   "fala": "E o plano dele é bom, vai. Os heróis internam os vilões, ele quebra a mente de cada um e ganha um exército.",
+   "tomadas": [
+    {
+     "pg": 15,
+     "r": [
+      0,
+      1010,
+      1024,
+      380
+     ],
+     "mov": "direita"
+    },
+    {
+     "pg": 15,
+     "r": [
+      240,
+      1170,
+      480,
+      380
+     ],
+     "na": "exército."
+    }
+   ],
+   "clima": "suspense"
+  },
+  {
+   "id": "s17",
+   "fala": "Aí ele liga a caixa de controle. E aquela cabeça, que já não era grande coisa, quebra.",
+   "tomadas": [
+    {
+     "pg": 14,
+     "r": [
+      0,
+      1235,
+      1024,
+      270
+     ],
+     "mov": "direita"
+    },
+    {
+     "pg": 15,
+     "r": [
+      540,
+      170,
+      440,
+      330
+     ],
+     "na": "aquela"
+    },
+    {
+     "pg": 16,
+     "r": [
+      390,
+      530,
+      290,
+      480
+     ],
+     "na": "quebra",
+     "entra": "flash"
+    }
+   ],
+   "clima": "acao"
+  },
+  {
+   "id": "s18",
+   "fala": "No meio dos cacos, aparece uma voz nova. Vermelha. Calminha. Olá, Wade.",
+   "tomadas": [
+    {
+     "pg": 16,
+     "r": [
+      510,
+      120,
+      310,
+      385
+     ]
+    },
+    {
+     "pg": 16,
+     "r": [
+      580,
+      1045,
+      420,
+      320
+     ],
+     "na": "olá,"
+    }
+   ],
+   "clima": "silencio",
+   "pausa": 1.0,
+   "fala_tts": "No meio dos cacos, aparece uma voz nova. Vermelha. Calminha. Olá, Uêid."
+  },
+  {
+   "id": "s19",
+   "fala": "O doutor acha que deu certo. Tão certo que o paciente parte pra cima dele.",
+   "tomadas": [
+    {
+     "pg": 16,
+     "r": [
+      65,
+      1080,
+      290,
+      410
+     ]
+    },
+    {
+     "pg": 17,
+     "r": [
+      65,
+      180,
+      385,
+      640
+     ],
+     "na": "paciente",
+     "entra": "flash"
+    }
+   ],
+   "clima": "acao"
+  },
+  {
+   "id": "s20",
+   "fala": "E aí a cabeça do médico abre. Lá dentro tem um homenzinho pilotando. O grande vilão cabe na palma da mão.",
+   "tomadas": [
+    {
+     "pg": 17,
+     "r": [
+      470,
+      465,
+      495,
+      305
+     ]
+    },
+    {
+     "pg": 17,
+     "r": [
+      310,
+      1090,
+      480,
+      330
+     ],
+     "na": "dentro"
+    },
+    {
+     "pg": 18,
+     "r": [
+      10,
+      150,
+      340,
+      370
+     ],
+     "na": "grande"
+    }
+   ],
+   "clima": "acao"
+  },
+  {
+   "id": "s21",
+   "fala": "Ele berra pro Deadpool obedecer. O Deadpool usa ele de carimbo, na própria alta médica. Cinco vezes. Aprovado.",
+   "tomadas": [
+    {
+     "pg": 18,
+     "r": [
+      385,
+      80,
+      580,
+      420
+     ]
+    },
+    {
+     "pg": 18,
+     "r": [
+      170,
+      540,
+      730,
+      228
+     ],
+     "na": "deadpool usa"
+    },
+    {
+     "pg": 18,
+     "r": [
+      62,
+      772,
+      905,
+      420
+     ],
+     "na": "alta",
+     "entra": "flash"
+    }
+   ],
+   "clima": "acao",
+   "texto": "ALTA APROVADA",
+   "texto_em": "aprovado.",
+   "sfx": [
+    "carimbo"
+   ],
+   "fala_tts": "Ele berra pro Dédpul obedecer. O Dédpul usa ele de carimbo, na própria alta médica. Cinco vezes. Aprovado."
+  },
+  {
+   "id": "s22",
+   "fala": "Aí a voz vermelha manda terminar o serviço. Os presos imploram. Ele espalha gasolina.",
+   "tomadas": [
+    {
+     "pg": 19,
+     "r": [
+      330,
+      560,
+      390,
+      230
+     ]
+    },
+    {
+     "pg": 19,
+     "r": [
+      60,
+      312,
+      900,
+      224
+     ],
+     "na": "presos",
+     "mov": "esquerda"
+    },
+    {
+     "pg": 19,
+     "r": [
+      340,
+      900,
+      400,
+      530
+     ],
+     "na": "ele"
+    }
+   ],
+   "clima": "tensao"
+  },
+  {
+   "id": "s23",
+   "fala": "E o Ravenscroft vai pelos ares. Só que as outras vozes sumiram, e a vermelha explica o motivo: eu estava com fome.",
+   "tomadas": [
+    {
+     "pg": 20,
+     "r": [
+      200,
+      20,
+      620,
+      1090
+     ],
+     "entra": "flash"
+    },
+    {
+     "pg": 20,
+     "r": [
+      300,
+      1170,
+      460,
+      310
+     ],
+     "na": "vermelha"
+    }
+   ],
+   "clima": "acao",
+   "pausa": 0.8,
+   "sfx": [
+    "impacto"
+   ],
+   "fala_tts": "E o Rêivenscroft vai pelos ares. Só que as outras vozes sumiram, e a vermelha explica o motivo: eu estava com fome."
+  },
+  {
+   "id": "s24",
+   "fala": "Ela comeu as outras. Confere aí se na tua cabeça ainda é só você.",
+   "tomadas": [
+    {
+     "pg": 20,
+     "r": [
+      480,
+      1170,
+      280,
+      240
+     ]
+    }
+   ],
+   "clima": "silencio",
+   "pausa": 0.5
+  },
+  {
+   "id": "s25",
+   "fala": "De volta ao presente. O Vigia lamenta, parado, como sempre. E toma um choque. Lembra do negócio roubado? Era uma arma pra derrubar gente como ele.",
+   "tomadas": [
+    {
+     "pg": 21,
+     "r": [
+      250,
+      55,
+      370,
+      440
+     ]
+    },
+    {
+     "pg": 21,
+     "r": [
+      530,
+      570,
+      430,
+      330
+     ],
+     "na": "choque",
+     "entra": "flash"
+    },
+    {
+     "pg": 21,
+     "r": [
+      60,
+      925,
+      900,
+      240
+     ],
+     "na": "lembra",
+     "mov": "direita"
+    },
+    {
+     "pg": 21,
+     "r": [
+      510,
+      1190,
+      330,
+      300
+     ],
+     "na": "arma"
+    }
+   ],
+   "clima": "tensao"
+  },
+  {
+   "id": "s26",
+   "fala": "E o Deadpool só quer saber uma coisa: com quem ele tava falando? Pensa bem. Quem é que tá ouvindo o Vigia desde o começo?",
+   "tomadas": [
+    {
+     "pg": 22,
+     "r": [
+      60,
+      80,
+      900,
+      320
+     ],
+     "mov": "direita"
+    },
+    {
+     "pg": 22,
+     "r": [
+      62,
+      425,
+      480,
+      245
+     ],
+     "na": "pensa"
+    }
+   ],
+   "clima": "suspense",
+   "pausa": 0.5,
+   "fala_tts": "E o Dédpul só quer saber uma coisa: com quem ele tava falando? Pensa bem. Quem é que tá ouvindo o Vigia desde o começo?"
+  },
+  {
+   "id": "s27",
+   "fala": "É. Você.",
+   "tomadas": [
+    {
+     "pg": 22,
+     "r": [
+      610,
+      430,
+      300,
+      240
+     ]
+    }
+   ],
+   "clima": "silencio",
+   "pausa": 1.1,
+   "texto": "VOCÊ",
+   "texto_em": "você."
+  },
+  {
+   "id": "s28",
+   "fala": "A espada desce. O Vigia já era. E o recado é pra quem tá olhando: vão querer ver esse mundo queimar.",
+   "tomadas": [
+    {
+     "pg": 22,
+     "r": [
+      330,
+      695,
+      630,
+      185
+     ],
+     "entra": "flash"
+    },
+    {
+     "pg": 22,
+     "r": [
+      290,
+      930,
+      400,
+      330
+     ],
+     "na": "recado"
+    }
+   ],
+   "clima": "acao",
+   "pausa": 0.4
+  },
+  {
+   "id": "s29",
+   "fala": "Próximo capítulo: Vingadores. Assassinados. Capitão, Hulk, a turma toda. Quem cai primeiro? Comenta, segue, e não vira as costas. Ele já sabe que você tá aí.",
+   "tomadas": [
+    {
+     "pg": 23,
+     "r": [
+      135,
+      170,
+      755,
+      1150
+     ]
+    },
+    {
+     "pg": 23,
+     "r": [
+      540,
+      310,
+      350,
+      480
+     ],
+     "na": "hulk,"
+    },
+    {
+     "pg": 23,
+     "r": [
+      580,
+      700,
+      190,
+      260
+     ],
+     "na": "quem"
+    },
+    {
+     "pg": 1,
+     "r": [
+      590,
+      625,
+      280,
+      500
+     ],
+     "na": "ele já"
+    }
+   ],
+   "clima": "acao",
+   "pausa": 1.6,
+   "texto": "CAPÍTULO 2: VINGADORES",
+   "texto_em": "vingadores.",
+   "fala_tts": "Próximo capítulo: Vingadores. Assassinados. Capitão, Râlk, a turma toda. Quem cai primeiro? Comenta, segue, e não vira as costas. Ele já sabe que você tá aí."
+  }
+ ]
+}
