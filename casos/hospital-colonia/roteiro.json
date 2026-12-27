@@ -552,6 +552,7 @@
    "overlay_card": {
     "tipo": "contador",
     "titulo": "anos",
+    "entra_na_palavra": "18",
     "sobretitulo": "SEM OUTRO JORNALISTA",
     "contagem": {
      "de": 1,
@@ -713,6 +714,7 @@
    "overlay_card": {
     "tipo": "contador",
     "titulo": "mil",
+    "entra_na_palavra": "imprensa",
     "sobretitulo": "MORTES · ESTIMATIVA",
     "contagem": {
      "de": 1,
@@ -774,6 +776,7 @@
    "overlay_card": {
     "tipo": "final",
     "titulo": "Quantos deles ainda não têm nome?",
+    "entra_na_palavra": "Quantos",
     "botao": "COMENTA AQUI"
    },
    "tipo_midia": "foto",

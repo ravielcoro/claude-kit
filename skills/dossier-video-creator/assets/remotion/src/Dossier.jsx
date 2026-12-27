@@ -115,8 +115,8 @@ const Overlay = ({s, brand}) => {
     {s.kicker && <div style={{font: `34px/1.2 ${T}`, letterSpacing: 4, color: C.ink, marginTop: 40, textShadow: SH}}>{s.kicker}</div>}
   </div>;
   if (st === 'cta' && title) return <div style={{...center, top: 560}}>
-    <Type text={title} cursor style={{font: `${size(title, 117, 820)}px/1.16 ${T}`, color: C.ink, textShadow: SH, padding: '0 40px'}} />
-    <Rule style={{margin: '26px 0 40px'}} />
+    <Type text={title} cursor from={(s.delay || 0) + 6} style={{font: `${size(title, 117, 820)}px/1.16 ${T}`, color: C.ink, textShadow: SH, padding: '0 40px'}} />
+    <Rule from={(s.delay || 0) + 8} style={{margin: '26px 0 40px'}} />
     {s.cta && <div style={{padding: '30px 44px 20px', background: C.button, color: '#fff', font: `54px/1 ${T}`, transform: `scale(${1 + 0.018 * Math.sin(f / 7)})`, opacity: lerp(f, [s.ctaAt, s.ctaAt + 8], [0, 1])}}>{s.cta}</div>}
     {s.support && <div style={{marginTop: 50, font: `36px/1.35 ${T}`, color: C.ink, textShadow: SH, maxWidth: 800, opacity: lerp(f, [s.ctaAt, s.ctaAt + 12], [0, 1])}}>{s.support}</div>}
   </div>;
@@ -169,6 +169,7 @@ const Scene = ({s, brand}) => {
     {wide && !veil && <AbsoluteFill style={{background: 'linear-gradient(#050404b0, #05040400 34%, #05040400 58%, #050404b0)'}} />}
     <Overlay s={s} brand={brand} />
     {!['title_card', 'cta', 'name_card', 'quote'].includes(st) && <Captions caps={s.captions} />}
+    {st === 'cta' && s.delay > 0 && <Captions caps={s.captions.filter((c) => c.from < s.delay - 4).map((c) => ({...c, to: Math.min(c.to, s.delay)}))} />}
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 75% 68% at 50% 48%, #0000 62%, #0000008c 100%)'}} />
   </AbsoluteFill>;
 };

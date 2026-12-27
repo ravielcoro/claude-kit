@@ -20,7 +20,7 @@ Olhe **cada quadro em tamanho legível**. Folha pequena esconde defeito: abra de
 4. **Texto.** Nada sobreposto, cortado, fora da margem ou escondido pelos botões do celular (rodapé e lateral direita). Mesma informação não aparece três vezes ao mesmo tempo.
 5. **Ritmo.** Tomada acima de 4 s precisa de motivo. Movimento de câmera não se repete em seguida. Pausa onde a informação pesa.
 6. **Som.** Você não ouve: meça. Voz acima da trilha entre 12 e 18 dB, volume entre -16 e -12,5 LUFS, pico abaixo de -1, clima da trilha trocando junto com o ato.
-7. **Verdade.** Selo, crédito e data batem com a fonte. Frase na tela não promete mais do que a fonte diz. Alegação aparece como alegação.
+7. **Verdade.** Fundo e foto não insinuam o que a fonte não diz (terra revolvida atrás de número de mortos parece cemitério). Selo, crédito e data batem com a fonte. Frase na tela não promete mais do que a fonte diz. Alegação aparece como alegação.
 8. **Respeito.** Vítima não vira espetáculo.
 9. **Final.** A última frase fica na cabeça, e o botão não atropela a emoção.
 
