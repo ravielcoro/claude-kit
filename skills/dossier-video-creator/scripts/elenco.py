@@ -2,6 +2,7 @@
 """Narrador poliglota com elenco (VoxCPM2, Apache-2.0). Cada personagem tem a sua voz e cada fala e conferida palavra por palavra.
 
   elenco.py <pasta do caso> [cena ...]     le roteiro.json e grava assets/voice/<cena>.wav
+  clonar.py <pasta do caso> <audio>        usa a voz do dono (so a propria ou com autorizacao) como narrador
 
 Na fala, [personagem: texto] troca de voz. As vozes ficam em vozes/ e foram criadas por descricao: nao imitam ninguem.
 Roda no ambiente ~/.cache/dossier/venv-vox, com o modelo em ~/.cache/dossier/voxcpm2 e o Whisper em ~/.cache/dossier/whisper."""
@@ -16,6 +17,7 @@ from pathlib import Path
 import numpy as np, soundfile as sf
 
 CACHE, AQUI = Path.home() / ".cache/dossier", Path(__file__).resolve().parent.parent / "vozes"
+MINHAS = Path("/nao-existe")  # <caso>/vozes: voz clonada do dono, fica fora do git e vence a de fabrica
 CLIMA = {"acao": "empolgado e rápido", "deboche": "sarcástico, segurando o riso", "drama": "tom de falsa tristeza, irônico",
          "suspense": "tom de mistério, mais baixo", "silencio": "calmo e baixinho, cara de pau", "tensao": "tenso e urgente"}
 ESTILO = {"deadpool": "elétrico, debochado, quase rindo", "vigia": "solene, grave e lento", "vilao": "berrando ordens, furioso",
@@ -79,7 +81,7 @@ def erros(texto, ouvido):
 
 def fala(quem, texto, clima, dst, semente=1, tentativas=4, narrador="narrador"):
     """Grava ate sair sem erro; fica com a melhor tentativa."""
-    ref = AQUI / f"{narrador if quem == 'narrador' else quem}.wav"
+    ref = MINHAS / f"{quem}.wav" if (MINHAS / f"{quem}.wav").exists() else AQUI / f"{narrador if quem == 'narrador' else quem}.wav"
     est = CLIMA[clima] if quem == "narrador" else ESTILO.get(quem, "natural")
     best = None
     for k in range(tentativas):
@@ -111,7 +113,8 @@ def cena(case, c, narrador="narrador"):
     tmp.mkdir(parents=True, exist_ok=True)
     peda, ruim = [], []
     for quem, texto in partes(c.get("fala_voz") or c["fala"]):
-        h = hashlib.sha256(json.dumps(["v2", quem, voz(texto), c.get("clima"), c.get("semente", 1), narrador, FILTRO.get(quem), CLIMA.get(c.get("clima")), ESTILO.get(quem)]).encode()).hexdigest()[:12]
+        minha = MINHAS / f"{quem}.wav"
+        h = hashlib.sha256((minha.read_bytes() if minha.exists() else b"") + json.dumps(["v2", quem, voz(texto), c.get("clima"), c.get("semente", 1), narrador, FILTRO.get(quem), CLIMA.get(c.get("clima")), ESTILO.get(quem)]).encode()).hexdigest()[:12]
         f, j = tmp / f"{h}.wav", tmp / f"{h}.json"
         if not j.exists():
             e, k = fala(quem, texto, c.get("clima", "acao"), f, c.get("semente", 1), narrador=narrador)
@@ -130,6 +133,7 @@ def cena(case, c, narrador="narrador"):
 
 if __name__ == "__main__":
     case = Path(sys.argv[1])
+    MINHAS = case / "vozes"
     d = json.loads((case / "roteiro.json").read_text())
     PRONUNCIA.update(d.get("pronuncia", {}))
     ruins = {}
