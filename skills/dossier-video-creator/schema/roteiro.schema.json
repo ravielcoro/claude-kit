@@ -518,6 +518,11 @@
     ]
    },
    "minItems": 6
+  },
+  "excecao_video": {
+   "type": "string",
+   "minLength": 20,
+   "description": "So com ok do usuario: por que este caso nao tem 20% de video real"
   }
  },
  "additionalProperties": false

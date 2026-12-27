@@ -70,6 +70,7 @@
    ]
   }
  ],
+ "excecao_video": "Nao ha filme livre do hospital; o caso usa fotos do Arquivo Publico Mineiro e materias reais",
  "narracao": {
   "palavras": 239,
   "wpm": 130,
@@ -354,7 +355,8 @@
    },
    "tipo_midia": "foto",
    "query_ou_prompt_midia": [
-    "32497"
+    "32497",
+    "32475"
    ],
    "movimento_camera": "recuar",
    "sfx_sugerido": [
@@ -500,7 +502,7 @@
   {
    "fala": "O Diário da Tarde estampou cinco palavras: fome, doença, desolação, pavor e morte.",
    "legenda_curta": "Cinco palavras na manchete",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
     "tipo": "lista",
     "titulo": "a manchete",
@@ -511,9 +513,9 @@
      "e morte"
     ]
    },
-   "tipo_midia": "foto",
+   "tipo_midia": "print",
    "query_ou_prompt_midia": [
-    "32473"
+    "g10"
    ],
    "movimento_camera": "recuar",
    "sfx_sugerido": [
@@ -543,7 +545,8 @@
    },
    "tipo_midia": "foto",
    "query_ou_prompt_midia": [
-    "32495"
+    "32495",
+    "32484"
    ],
    "movimento_camera": "deslizar",
    "sfx_sugerido": [],
@@ -590,7 +593,7 @@
    },
    "tipo_midia": "foto",
    "query_ou_prompt_midia": [
-    "32476"
+    "32479"
    ],
    "movimento_camera": "fechar",
    "sfx_sugerido": [
@@ -639,7 +642,7 @@
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
-    "p2 pagina"
+    "g15"
    ],
    "movimento_camera": "deslizar",
    "sfx_sugerido": [],
@@ -655,13 +658,13 @@
   {
    "fala": "Outra universidade, a UFMG, reconheceu a prática. E pediu desculpas em público.",
    "legenda_curta": "A UFMG pediu desculpas",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
     "tipo": "nenhum"
    },
-   "tipo_midia": "foto",
+   "tipo_midia": "print",
    "query_ou_prompt_midia": [
-    "32499"
+    "g16"
    ],
    "movimento_camera": "recuar",
    "sfx_sugerido": [],
@@ -689,7 +692,8 @@
    },
    "tipo_midia": "foto",
    "query_ou_prompt_midia": [
-    "32494"
+    "32494",
+    "32473"
    ],
    "movimento_camera": "aproximar",
    "sfx_sugerido": [
@@ -716,7 +720,7 @@
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
-    "p1 pagina"
+    "g18"
    ],
    "movimento_camera": "fechar",
    "sfx_sugerido": [

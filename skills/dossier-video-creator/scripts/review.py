@@ -78,7 +78,7 @@ def script(case):
         press = sum(s.get("media_type") in ("print", "doc") and s.get("origin") == "caso" for s in real)
         clips = sum(s.get("media_type") == "video" for s in real)
         R.add("Imagem", "Jornal, manchete e documento", press >= .25 * len(real), f"{press} de {len(real)} cenas com material do caso, minimo 25%")
-        R.add("Imagem", "Video de verdade", clips >= .2 * len(real), f"{clips} de {len(real)} cenas, minimo 20%")
+        R.add("Imagem", "Video de verdade", clips >= .2 * len(real), f"{clips} de {len(real)} cenas, minimo 20%" + (f". Excecao: {nar['video_exception']}" if nar.get("video_exception") else ""), bool(nar.get("video_exception")))
     # leitura critica: programa nao julga historia, entao quem revisa assina com nota e motivo
     rv = rj(case / "script/review.json", {}) or {}
     fresh = rv.get("sha256") == st.sha(nar)

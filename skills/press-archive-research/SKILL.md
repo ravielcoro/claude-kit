@@ -67,6 +67,8 @@ node $P/capturar.js "URL ou pagina.html" --saida <caso>/research/prints      # q
 python3 $S import --case <caso> --scene s05 --file .../manchete.png --marks .../dados.json --rights user_provided
 ```
 
+Para grifar uma frase dentro do texto da matéria: `node $P/grifar.js pagina.html --frase "trecho exato" --saida pasta --url URL --veiculo "..." --data 2026-05-26`. Se a frase não existir na página, ele não gera nada.
+
 `--manchete` é medido no `recorte.png`: rode uma vez sem ele, olhe o recorte e rode de novo. Olhe `conferir-grifo.png` antes de importar. O script não passa por paywall nem login. Nunca monte manchete falsa nem altere o texto do print.
 
 ## 3. Direitos

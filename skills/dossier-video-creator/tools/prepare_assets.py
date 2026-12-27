@@ -19,7 +19,7 @@ MOOD = dict(gancho="suspense", contexto="suspense", virada="tensao", conclusao_o
 STYLE = dict(nenhum="none", gancho="hook", titulo="title_card", data="date", fato="fact", lista="list", citacao="quote", carimbo="stamp",
              documento="document", ficha="name_card", contador="counter", final="cta")
 STATUS = dict(fato_confirmado="fact", alegacao_nao_concluida="disputed", texto_editorial="editorial")
-RIGHTS = ("user_provided", "public_domain_or_cc")
+RIGHTS = ("user_provided", "public_domain_or_cc", "official_doc_review", "editorial_reference_only")  # as duas ultimas so entram depois de fetch_archive.py approve
 
 
 def load(case):
@@ -86,7 +86,7 @@ def convert(case):
             for s in sc:
                 s["start_s"], s["end_s"] = round(tm[s["id"]]["start"], 2), round(tm[s["id"]]["end"], 2)
     wj(case / "script/narration.json", dict(title=r["caso"], slug=r["slug"], brand=r["marca"], target_duration_s=r["duracao_alvo_s"], open_question=r["em_aberto"],
-                                             support_note=r.get("aviso_apoio", ""), caption_mode=r.get("legenda_modo", "fala"), human_voice=r.get("voz_humana", False), fiction=r["ficcao"], scenes=sc))
+                                             support_note=r.get("aviso_apoio", ""), caption_mode=r.get("legenda_modo", "fala"), human_voice=r.get("voz_humana", False), video_exception=r.get("excecao_video"), fiction=r["ficcao"], scenes=sc))
     kind = dict(fato_confirmado="confirmed", alegacao_nao_concluida="disputed")
     wj(case / "research/sources.json", dict(case=r["slug"], sources=[dict(id=f["id"], title=f["titulo"], publisher=f.get("editor"), url=f["url"], opened=f["lida"]) for f in r["fontes"]],
                                              facts=[dict(id=f["id"], claim=f["afirmacao"], status=kind[f["status"]], source_refs=f["fontes"], note=f.get("de_quem"), quote_verified=f.get("citacao_conferida", False)) for f in r["fatos"]]))
@@ -119,8 +119,15 @@ def media(case):
         if d["direitos"] not in RIGHTS or not d["origem"]:
             print(f"pendente: {p.name}: preencha direitos ({' ou '.join(RIGHTS)}) e origem em midia/direitos.json")
             continue
-        if hashlib.sha256(p.read_bytes()).hexdigest() in have:
+        sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        if sha in have:  # mesma imagem em outra cena: so registra a cena
+            m = rj(case / "research/media_manifest.json")
+            x = next(x for x in m["items"] if x["sha256"] == sha)
+            if sid not in x["scene_ids"]:
+                x["scene_ids"].append(sid)
+                wj(case / "research/media_manifest.json", m)
             continue
+        have.add(sha)
         cmd = [sys.executable, str(FETCH), "import", "--case", str(case), "--scene", sid, "--file", str(p), "--rights", d["direitos"], "--title", d["origem"]]
         for a, b in (("--author", "autor"), ("--license", "licenca"), ("--source-url", "url")):
             cmd += [a, d[b]] if d.get(b) else []
