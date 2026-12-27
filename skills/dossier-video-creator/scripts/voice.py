@@ -112,7 +112,8 @@ def synth(case, scenes, sel, force):
         from qwen_tts import Qwen3TTSModel
         torch.set_num_threads(os.cpu_count() or 2)
         gpu = torch.cuda.is_available()
-        m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cuda:0" if gpu else "cpu", dtype=torch.bfloat16)
+        local = CACHE / "qwen"  # modelo ja baixado, se houver
+        m = Qwen3TTSModel.from_pretrained(str(local) if (local / "model.safetensors").exists() else "Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cuda:0" if gpu else "cpu", dtype=torch.bfloat16)
         ref, txt = faber_ref()
         def make(s, dst):
             torch.manual_seed(s.get("tts_seed", 7))

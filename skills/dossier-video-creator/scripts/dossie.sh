@@ -21,8 +21,10 @@ A
 cmd=$1; nome=$2; shift 2
 [[ "$nome" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "ERRO: nome do caso só com letras, números, - e _"; exit 1; }
 C="${DOSSIE_DIR:-assets}/$nome"
-P() { python3 "$R/tools/prepare_assets.py" "$@"; }
-D() { python3 "$R/scripts/dossier.py" "$@"; }
+# Python separado para a voz pesada, se existir
+PY="${DOSSIER_CACHE:-$HOME/.cache/dossier}/venv-voz/bin/python"; [ -x "$PY" ] || PY=python3
+P() { "$PY" "$R/tools/prepare_assets.py" "$@"; }
+D() { "$PY" "$R/scripts/dossier.py" "$@"; }
 [ "$cmd" = novo ] || [ -f "$C/roteiro.json" ] || { echo "ERRO: falta $C/roteiro.json"; exit 1; }
 op=${1:-}
 case "$cmd" in
@@ -44,8 +46,8 @@ case "$cmd" in
       *) D voice --case "$C" ;;
     esac
     D audio --case "$C"; P timeline --case "$C" ;;
-  preview) python3 "$R/tools/render_video.py" preview --case "$C" "$@" ;;
+  preview) "$PY" "$R/tools/render_video.py" preview --case "$C" "$@" ;;
   check) if [ "$op" = --visual-ok ]; then D approve-look --case "$C"; else P roteiro --case "$C"; D audio --case "$C"; D preflight --case "$C"; fi ;;
-  render) python3 "$R/tools/render_video.py" final --case "$C" "$@" ;;
+  render) "$PY" "$R/tools/render_video.py" final --case "$C" "$@" ;;
   *) ajuda; exit 1 ;;
 esac
