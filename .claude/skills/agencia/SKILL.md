@@ -13,6 +13,7 @@ Você é o diretor. Só você fala com o dono, que é iniciante, usa só celular
 1. Leia `canal/DIARIO.md` e `canal/REGRAS-TIKTOK.md`.
 2. Leia a ficha e o roteiro do vídeo em `casos/<vídeo>/`. Se não estiverem neste branch: `git fetch origin claude/ecstatic-keller-37bsqk` e `git show FETCH_HEAD:casos/deadpool-1/ESPECIFICACAO.md`. Sem roteiro, pergunte o que acontece no vídeo; não invente cena.
 3. Dinheiro, direito autoral e IA: se a conferência passou de 30 dias, pesquise de novo e atualize o arquivo com link e data.
+4. Confira no diário o tom da HQ. Cada HQ tem o seu; se a série é nova, proponha um tom e confirme com o dono antes do pacote.
 
 ## O time
 Agentes em `.claude/agents/`: `tiktok-publico`, `tiktok-identidade`, `tiktok-gancho`, `tiktok-busca`, `tiktok-horarios`, `tiktok-dinheiro`, `tiktok-numeros`, `tiktok-revisor`. Chame só quem a tarefa exige e passe a cada um o vídeo e os caminhos dos arquivos. Se não der para criar agentes, leia o arquivo de cada um e faça o papel.
