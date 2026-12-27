@@ -56,7 +56,7 @@ Personagens e páginas são da Marvel, e o arquivo é tradução de fã. Resumo 
 
 - **Narrador zoeiro na pegada do Deadpool**: debocha da história, dos personagens e do espectador, quebra a quarta parede. Não é o Deadpool falando, é um narrador com esse humor. Apelido fixo: o Vigia é o "Vigia Cabeçudo".
 - **Voz:** o dono reprovou a Faber (errava palavras: vermelho, cabeçudo, Deadpool). Usar o elenco (`scripts/elenco.py`, VoxCPM2): narrador poliglota, voz própria por personagem, toda fala conferida palavra por palavra.
-- **Voz padrão de todos os vídeos: a do próprio dono, clonada** (aprovada por ele). Ela vem no pacote `voz-raviel.zip`, que fica com ele; peça se não estiver anexado. Este repositório é público: **nunca commitar a voz dele aqui**. Prepare com `scripts/clonar.py` ou siga o LEIA-ME do pacote.
+- **Voz padrão de todos os vídeos: a do próprio dono, clonada** (aprovada por ele). Ela fica no repositório privado `voz-narrador` dele; peça acesso se não estiver na sessão. Este repositório é público: **nunca commitar a voz dele aqui**. Prepare com `scripts/clonar.py` ou siga o README de lá.
 - Tom por frase: `<susp>`, `<riso>`, `<grito>`, `<deboche>`, `<susto>`, `<serio>`, `<curioso>`, `<anima>`, `<triste>` no roteiro. Risada na piada, sussurro no suspense.
 - Roteiro para quem nunca leu a HQ: dizer sempre quem faz, quem fala e com quem. Nada de "ele" solto.
 - O narrador também lê alguns balões engraçados, com o balão na tela. Só falas escolhidas, nunca o gibi inteiro.
