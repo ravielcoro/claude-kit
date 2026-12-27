@@ -51,3 +51,14 @@ Proposta, a confirmar com ele em uma pergunta só: 3 a 4 minutos, tom debochado 
 ## Direitos
 
 Personagens e páginas são da Marvel, e o arquivo é tradução de fã. Resumo comentado com poucos quadros reduz o risco de remoção, mas não elimina. Dizer isso ao dono antes de postar; não publicar por ele. Tirar da imagem a marca do site de tradução é proibido se servir para esconder a origem: prefira quadros onde ela não aparece.
+
+## Decidido pelo dono na produção (vale para os próximos capítulos)
+
+- **Narrador zoeiro na pegada do Deadpool**: debocha da história, dos personagens e do espectador, quebra a quarta parede. Não é o Deadpool falando, é um narrador com esse humor. Apelido fixo: o Vigia é o "Vigia Cabeçudo".
+- Gancho engraçado no começo (modelo: "O Deadpool despirocou de vez") e gancho no fim puxando o capítulo seguinte.
+- Quadro nítido no meio e a mesma imagem ampliada e desfocada no fundo. Sem emoji. A voz não lê título de parte; letreiro curto na tela pode, se ficar bom.
+- Ao mostrar o roteiro para ele, texto corrido, sem títulos nem emojis.
+
+## Como refazer
+
+Roteiro e recortes em `roteiro.py` (gera `roteiro.json`). Copie o JSON para `assets/<caso>/`, ponha as páginas ampliadas 4x em `assets/<caso>/paginas/01.jpg...` (Real-ESRGAN `realesr-animevideov3`) e rode `skills/dossier-video-creator/scripts/hq.py voz|montar|previa|render --case assets/<caso>`. Ensaie com `voz --rascunho` antes da Faber. Para baixar a Faber onde o Xet é bloqueado: `HF_HUB_DISABLE_XET=1`.
