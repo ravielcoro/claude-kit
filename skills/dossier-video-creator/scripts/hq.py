@@ -15,7 +15,7 @@ TELA = 1.12  # sobra de imagem para a camera se mexer sem perder nitidez
 
 def base(case):
     d = rj(case / "roteiro.json") or die("falta roteiro.json")
-    wj(case / "script/narration.json", dict(title=d["titulo"], target_duration_s=d.get("alvo_s"), fiction=True, trilha_lufs=d.get("trilha_lufs", -23), scenes=[
+    wj(case / "script/narration.json", dict(title=d["titulo"], target_duration_s=d.get("alvo_s"), fiction=True, trilha_lufs=d.get("trilha_lufs", -30), scenes=[
         dict(id=c["id"], voiceover_pt=c["fala"], overlay_style="none", on_screen_title="", mood=c.get("clima", "acao"), hold_s=c.get("pausa", 0), sfx=c.get("sfx", []),
              **({"tts_text": c["fala_tts"]} if c.get("fala_tts") else {}), **({"tts_seed": c["semente"]} if c.get("semente") else {})) for c in d["cenas"]]))
     return d
