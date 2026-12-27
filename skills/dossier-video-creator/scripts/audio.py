@@ -54,6 +54,7 @@ def run(case):
     nar = {s["id"]: s for s in rj(case / "script/narration.json")["scenes"]}
     total = tm["total"]
     shots = {s["id"]: s["shots"] for s in (rj(case / "work/props.json") or {"scenes": []})["scenes"]}
+    late = {s["id"]: s.get("delay", 0) / FPS for s in (rj(case / "work/props.json") or {"scenes": []})["scenes"]}
     own = next((f for f in sorted((case / "assets").glob("ambience.*")) if f.stem == "ambience" and f.name != "ambience.wav"), None)
     if own:
         print("Trilha: usando", own.name)
@@ -95,7 +96,7 @@ def run(case):
                 put("paper", at + .05, .3)
         if s["on_screen_title"] and st not in ("stamp", "none"):
             for k in range(min(len(s["on_screen_title"]), 26)):
-                put("key", r["start"] + .2 + k * .045, .10 + .04 * (k % 3))
+                put("key", r["start"] + .2 + late.get(r["id"], 0) + k * .045, .10 + .04 * (k % 3))
     if len(tm["scenes"]) > 1 and tm["scenes"][0]["end"] > 2:
         put("riser", tm["scenes"][0]["end"] - 1.6, .22)
     wav(case / "assets/sfx_track.wav", bus[:int(total * SR)])
