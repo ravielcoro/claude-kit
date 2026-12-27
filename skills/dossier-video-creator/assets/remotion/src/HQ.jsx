@@ -38,11 +38,11 @@ const Shot = ({s, n}) => {
 // Faixa amarela torta, como letreiro de capa
 const Card = ({text, at}) => {
   const g = useCurrentFrame() - at;
-  if (g < 0) return null;
+  if (g < 0 || g > 56) return null; // sai antes de cansar
   const px = Math.min(150, Math.floor(1560 / Math.max(8, text.length + 1)));
-  return <div style={{position: 'absolute', left: 0, right: 0, top: 176, display: 'flex', justifyContent: 'center'}}>
+  return <div style={{position: 'absolute', left: 0, right: 0, top: 1168, display: 'flex', justifyContent: 'center'}}>
     <div style={{background: YEL, border: `9px solid ${INK}`, boxShadow: `12px 12px 0 ${RED}`, padding: '16px 36px 10px', font: `${px}px/1 ${B}`, letterSpacing: 3, color: INK, whiteSpace: 'nowrap',
-      transform: `rotate(-3deg) scale(${lerp(g, [0, 5, 8], [1.9, 0.94, 1])})`, opacity: lerp(g, [0, 2], [0, 1])}}>{text}</div></div>;
+      transform: `rotate(-3deg) scale(${lerp(g, [0, 5, 8], [1.9, 0.94, 1])})`, opacity: lerp(g, [0, 2, 50, 56], [0, 1, 1, 0])}}>{text}</div></div>;
 };
 
 const Captions = ({caps}) => {

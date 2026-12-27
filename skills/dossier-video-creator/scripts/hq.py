@@ -38,7 +38,7 @@ def grupos(words, fim):
         cur.append(w)
         n = sum(len(x["t"]) + 1 for x in cur)
         nx = words[i + 1]["t"] if i + 1 < len(words) else ""
-        if not nx or w["t"][-1] in ".?!:" or (w["t"][-1] == "," and n > 9) or n + len(nx) > 25:
+        if not nx or w["t"][-1] in ".?!:" or (w["t"][-1] == "," and n > 9) or n + len(nx) > (31 if len(nx) <= 7 and nx[-1:] in ".?!,:" else 25):
             out.append(cur)
             cur = []
     return [dict(a=g[0]["at"], b=min(out[k + 1][0]["at"] if k + 1 < len(out) else fim, g[-1]["at"] + 1.3), words=g) for k, g in enumerate(out)]
@@ -57,7 +57,7 @@ def recorte(case, pub, nome, t, esc):
         iw, ih = max(W0, H0 * a), max(H0, W0 / a)
     else:
         W0 = 984
-        H0 = 1010 if pan else round(min(1090, max(620, W0 / a)))
+        H0 = 1010 if pan else round(min(1090, max(480, W0 / a)))
         iw, ih = max(W0, H0 * a), max(H0, W0 / a)
         full, top = False, round(800 - H0 / 2)
     k = min(1, iw * TELA / im.width)
