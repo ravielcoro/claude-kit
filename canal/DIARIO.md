@@ -4,7 +4,9 @@ O diretor lê antes de responder e atualiza depois. Só entra fato: o que o dono
 
 ## Decisões
 - Tom: o canal é engraçado, sem ser 100% Deadpool. O humor aparece em toda HQ e a dose muda: Deadpool, deboche total e quarta parede; Vingadores, história séria com piada pontual. Nome, foto e bio neutros.
-- Nome e @: a escolher. Opções: Quadro a Quadro (@quadroaquadrohq, preferido do diretor), Último Quadro (@ultimoquadrohq), Entre Quadros (@entrequadroshq). Em 27/12/2026 nenhum dos três @ abria perfil; só o app confirma. Descartados por serem malucos demais: Gibi Despirocado, O Gibi Surtou, Quadrinho Sem Juízo.
+- Nome: Gibizeira (gibi + zoeira), ideia do dono. O @gibizeira já existe (8 seguidores, 0 vídeo em 27/12/2026), então o proposto é @gibizeirahq; o dono ainda confirma no app.
+- Bio: HQ contada na zoeira, do começo ao fim. Um capítulo por vídeo.
+- Arte: `canal/arte/` (foto de perfil e etiqueta de capa transparente). Amarelo #ffd21f, roxo #5b2bb5, preto #17131f, fonte Bangers. Refazer: `cd canal/arte && node gerar.js .`
 - Conta: não criada, até onde se sabe.
 
 ## Vídeos
