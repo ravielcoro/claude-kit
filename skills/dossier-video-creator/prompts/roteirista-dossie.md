@@ -20,10 +20,11 @@ Faltou fonte para uma parte importante? Pare e diga o que falta. Não complete c
 2. **A pergunta.** Ache a única pergunta que o caso inteiro sustenta. Ela vira `pergunta_final`, e cada ato precisa aproximar ou afastar a resposta.
 3. **O detalhe.** Procure nos fatos o mais estranho e mais visual: hora, objeto, gesto. Ele abre o vídeo.
 4. **Três ganchos.** Escreva três diferentes e fique com o que dá para filmar. Explique em `por_que_prende`.
-5. **Escaleta.** Monte os atos com o mapa de `references/roteiro.md`. Cada cena termina com um motivo para ver a próxima.
-6. **Escrita.** Fale o texto em voz alta. Onde travar, reescreva.
-7. **Corte.** Tire 10% das palavras. Se nenhuma cena cair, você não cortou direito.
-8. **Leitura crítica.** Releia como três pessoas: quem nunca ouviu falar do caso, um familiar da vítima e um advogado. Corrija o que cada uma apontar.
+5. **Trilha.** Toda história tem música: `clima` em cada ato, `suspense`, `tensao`, `drama` ou `silencio`. Padrão: suspense até a virada, tensão na virada e na conclusão, drama no fim. Troque só quando a história muda.
+6. **Escaleta.** Monte os atos com o mapa de `references/roteiro.md`. Cada cena termina com um motivo para ver a próxima.
+7. **Escrita.** Fale o texto em voz alta. Onde travar, reescreva.
+8. **Corte.** Tire 10% das palavras. Se nenhuma cena cair, você não cortou direito.
+9. **Leitura crítica.** Releia como três pessoas: quem nunca ouviu falar do caso, um familiar da vítima e um advogado. Corrija o que cada uma apontar.
 
 ## Atos
 

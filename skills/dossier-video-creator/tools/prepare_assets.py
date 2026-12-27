@@ -15,6 +15,7 @@ from common import *
 import script_tools as st
 
 FETCH = SKILL.parent / "press-archive-research/scripts/fetch_archive.py"
+MOOD = dict(gancho="suspense", contexto="suspense", virada="tensao", conclusao_oficial="tensao", pontas_soltas="drama", pergunta_final="drama")
 STYLE = dict(nenhum="none", gancho="hook", titulo="title_card", data="date", fato="fact", lista="list", citacao="quote", carimbo="stamp",
              documento="document", ficha="name_card", contador="counter", final="cta")
 STATUS = dict(fato_confirmado="fact", alegacao_nao_concluida="disputed", texto_editorial="editorial")
@@ -65,13 +66,14 @@ def convert(case):
         (case / d).mkdir(parents=True, exist_ok=True)
     old = {s["id"]: s for s in (rj(case / "script/narration.json") or {"scenes": []})["scenes"]}
     man = (rj(case / "research/media_manifest.json") or {"items": []})["items"]
+    mood = {i: a.get("clima") or MOOD[a["nome"]] for a in r["atos"] for i in a["cenas"]}
     sc = []
     for x in r["cenas"]:
         k = x["overlay_card"]
         ids = [m["id"] for m in man if x["id"] in m["scene_ids"] and m["usable_in_render"]]
         s = dict(id=x["id"], start_s=x["inicio_s"], end_s=x["fim_s"], voiceover_pt=x["fala"], on_screen_title=k.get("titulo", ""), visual_query=x["query_ou_prompt_midia"],
                  overlay_style=STYLE[k["tipo"]], source_refs=x["fontes"], claim_status=STATUS[x["status_factual"]], media_ids=ids, move=x["movimento_camera"],
-                 sfx=x["sfx_sugerido"], caption=x["legenda_curta"], label=x["selo_topo"], origin=x["origem_imagem"], media_type=x["tipo_midia"])
+                 sfx=x["sfx_sugerido"], caption=x["legenda_curta"], label=x["selo_topo"], origin=x["origem_imagem"], media_type=x["tipo_midia"], mood=mood[x["id"]])
         opt = dict(kicker=k.get("sobretitulo"), items=k.get("itens"), overlay_at=k.get("entra_em_s"), cta=k.get("botao"), chapter=x.get("capitulo"), layout=x.get("layout"),
                    transition=x.get("transicao"), tts_text=x.get("fala_tts"), hold_s=x.get("pausa_s"), photo_caption=x.get("legenda_foto"),
                    count={"from": k["contagem"]["de"], "to": k["contagem"]["ate"]} if k.get("contagem") else None,

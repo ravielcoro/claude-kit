@@ -50,6 +50,7 @@ O render grava por cena e reaproveita as que não mudaram.
 
 - **Voz:** arquivo pronto, Faber (Qwen3-TTS, baixa do Hugging Face), rota compatível com OpenAI no `.env`, rascunho (Piper). Um novo entra em `synth()` de `scripts/voice.py`.
 - **Imagem:** Wikimedia, Internet Archive, Open Images (só referência), Europeana e Brave com chave. Um novo entra em `PROVIDERS` de `fetch_archive.py`.
+- **Trilha:** original, feita por código em `scripts/score.py`, muda de clima com os atos. Música do usuário entra como `assets/<caso>/assets/trilha_suspense.mp3`, `trilha_tensao` ou `trilha_drama`; só com licença para uso comercial.
 - **Tempo das palavras:** Whisper se já estiver no cache; senão Parakeet, baixado do GitHub.
 
 ## Regras

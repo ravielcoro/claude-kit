@@ -117,6 +117,14 @@
        "pattern": "^[A-Za-z0-9_-]+$"
       },
       "minItems": 1
+     },
+     "clima": {
+      "enum": [
+       "suspense",
+       "tensao",
+       "drama",
+       "silencio"
+      ]
      }
     },
     "additionalProperties": false

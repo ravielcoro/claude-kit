@@ -17,36 +17,22 @@ def band(x, lo, hi):
     return sosfilt(butter(2, [lo, hi], "bandpass", fs=SR, output="sos"), x)
 
 
-def ambience(total, seed=11):
-    rng, n = np.random.default_rng(seed), int(total * SR)
-    t = np.arange(n) / SR
-    L, R = np.zeros(n), np.zeros(n)
-    for f, a in ((55, .30), (82.4, .20), (110, .16), (164.8, .09), (220, .06), (233.1, .025)):
-        lfo = .7 + .3 * np.sin(2 * np.pi * t * rng.uniform(.03, .09) + rng.uniform(0, 6))
-        L += a * lfo * np.sin(2 * np.pi * f * .9985 * t)
-        R += a * lfo * np.sin(2 * np.pi * f * 1.0015 * t + .5)
-    wind = band(rng.standard_normal(n), 180, 900) * (.5 + .5 * np.sin(2 * np.pi * t * .05)) * .10
-    L, R = L * .45 + wind, R * .45 + np.roll(wind, 900)
-    # notas esparsas de piano, em la menor
-    def note(f, d=5.0):
-        x = np.arange(int(d * SR)) / SR
-        return sum(np.sin(2 * np.pi * f * h * x) * np.exp(-x * (1.0 + h * .7)) / h ** 1.6 for h in range(1, 7)) * np.minimum(1, x / .006)
-    seq, k, at = [220, 329.6, 261.6, 246.9, 220, 207.7], 0, 1.2
-    while at < total - 1:
-        x = note(seq[k % 6]) * .16
-        for delay, g in ((0, 1), (.31, .35), (.67, .18)):
-            i = int((at + delay) * SR)
-            m = min(len(x), n - i)
-            if m > 0:
-                L[i:i + m] += x[:m] * g * (.9 if delay == 0 else .5)
-                R[i:i + m] += x[:m] * g * (.7 if delay == 0 else 1)
-        at += 3.4 if k % 3 else 4.6
-        k += 1
-    y = np.stack([L, R], 1)
-    fi, fo = int(.8 * SR), int(1.8 * SR)
-    y[:fi] *= np.linspace(0, 1, fi)[:, None]
-    y[-fo:] *= np.linspace(1, 0, fo)[:, None]
-    return y / np.abs(y).max() * .7
+def ambience(case, scenes, nar, total):
+    """Trilha por clima. Musica do usuario: assets/trilha_suspense.mp3, trilha_tensao, trilha_drama."""
+    import soundfile as sf
+    import score
+    files = {}
+    for m in score.MOODS:
+        f = next(iter(sorted((case / "assets").glob(f"trilha_{m}.*"))), None)
+        if f:
+            w = case / f"work/trilha_{m}.wav"
+            w.parent.mkdir(exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-ar", str(SR), "-ac", "2", str(w)], check=True)
+            files[m] = sf.read(str(w))[0]
+    last = total * 2 / 3
+    x, cues = score.compose(total, [(r["start"], nar[r["id"]].get("mood") or ("drama" if r["start"] > last else "suspense")) for r in scenes], files)
+    print("Trilha:", " > ".join(f"{m} ({a:.0f}s)" for a, m in cues), "| sua musica: " + ", ".join(files) if files else "| original")
+    return x
 
 
 def sfx():
@@ -74,7 +60,7 @@ def run(case):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(own), "-t", str(total), "-ar", str(SR), "-ac", "2",
                         "-af", f"afade=t=out:st={total - 1.8}:d=1.8", str(case / "assets/ambience.wav")], check=True)
     else:
-        wav(case / "assets/ambience.wav", ambience(total))
+        wav(case / "assets/ambience.wav", ambience(case, tm["scenes"], nar, total))
     fx = sfx()
     for k, v in fx.items():
         wav(case / f"assets/sfx/{k}.wav", v)
@@ -116,7 +102,7 @@ def run(case):
     a = case / "assets"
     # a voz empurra a trilha para baixo (ducking); os efeitos descem menos
     flt = ("[0]loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,asplit=3[v][k1][k2];"
-           "[1]loudnorm=I=-24:TP=-5,aresample=48000[am];[2]aformat=channel_layouts=stereo[fx];"
+           "[1]loudnorm=I=-21:TP=-4,aresample=48000[am];[2]aformat=channel_layouts=stereo[fx];"
            "[k1]aformat=channel_layouts=stereo[k1s];[k2]aformat=channel_layouts=stereo[k2s];"
            "[am][k1s]sidechaincompress=threshold=0.03:ratio=3:attack=25:release=450[amd];"
            "[fx][k2s]sidechaincompress=threshold=0.05:ratio=2.5:attack=8:release=200[fxd];"
