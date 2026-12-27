@@ -15,7 +15,7 @@ TELA = 1.12  # sobra de imagem para a camera se mexer sem perder nitidez
 
 def base(case):
     d = rj(case / "roteiro.json") or die("falta roteiro.json")
-    wj(case / "script/narration.json", dict(title=d["titulo"], target_duration_s=d.get("alvo_s"), fiction=True, scenes=[
+    wj(case / "script/narration.json", dict(title=d["titulo"], target_duration_s=d.get("alvo_s"), fiction=True, trilha_lufs=d.get("trilha_lufs", -23), scenes=[
         dict(id=c["id"], voiceover_pt=c["fala"], overlay_style="none", on_screen_title="", mood=c.get("clima", "acao"), hold_s=c.get("pausa", 0), sfx=c.get("sfx", []),
              **({"tts_text": c["fala_tts"]} if c.get("fala_tts") else {}), **({"tts_seed": c["semente"]} if c.get("semente") else {})) for c in d["cenas"]]))
     return d
@@ -94,15 +94,21 @@ def montar(case):
             n += 1
         caps = [dict(**{"from": max(0, fr(g["a"]) - a - 2), "to": min(dur, fr(g["b"]) - a - 2)}, words=[dict(t=w["t"], at=max(0, fr(w["at"]) - a - 2)) for w in g["words"]])
                 for g in grupos(ws, min(r["voice_end"] + .5, r["end"] + .07))]
-        card = fr(ws[acha(ws, c["texto_em"], 0, c["id"])]["at"]) - a - 2 if c.get("texto") else 0
-        cenas.append(dict(id=c["id"], dur=dur, style="none", shots=shots, captions=caps, card=c.get("texto"), cardAt=max(0, card), **{"from": a}))
+        cards = []
+        if c.get("texto"):
+            at = max(0, fr(ws[acha(ws, c["texto_em"], 0, c["id"])]["at"]) - a - 2)
+            cards.append(dict(text=c["texto"], at=at, dur=max(56, cut[1] - at) if c.get("texto_longo") else 56))
+        if c.get("texto_fim"):
+            at = fr(r["voice_end"]) - a - 20
+            cards.append(dict(text=c["texto_fim"], at=at, dur=dur - at + 30))
+        cenas.append(dict(id=c["id"], dur=dur, style="none", shots=shots, captions=caps, cards=cards, **{"from": a}))
     for f in pub.iterdir():
         if f.name not in usados:
             f.unlink()
     wj(case / "work/props.json", dict(comp="HQ", total=cenas[-1]["from"] + cenas[-1]["dur"], scenes=cenas))
     nar = rj(case / "script/narration.json")
     for s, c in zip(nar["scenes"], cenas):
-        s["overlay_at"] = c["cardAt"] / FPS
+        s["overlay_at"] = c["cards"][0]["at"] / FPS if c["cards"] else 0
     wj(case / "script/narration.json", nar)
     audio.run(case)
     todas = [(f"{c['id']}_{i}", x) for c in cenas for i, x in enumerate(c["shots"])]
@@ -141,6 +147,17 @@ def confere(case):
     e = np.sqrt((vo[:k * 1600].reshape(k, 1600) ** 2).mean(1))
     m = -16 - qa.lufs_part(case / "assets/ambience_ducked.wav", e > e.max() * .08)
     ck("Voz acima da trilha", m >= 12, f"{m:.0f} dB")
+    baixo, mudo = [], []
+    tr = voice.pcm(case / "assets/ambience_ducked.wav")
+    db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
+    clima = {c["id"]: c.get("clima") for c in rj(case / "roteiro.json")["cenas"]}
+    for r in tm["scenes"]:  # cena por cena: trilha muda tambem reprova
+        i, j = int(r["voice_start"] * 16000), int(r["voice_end"] * 16000)
+        x = db(vo[i:j]) - db(tr[i:j])
+        if clima[r["id"]] != "silencio":
+            (baixo if x < 10 else mudo if x > 24 else []).append(f"{r['id']} {x:.0f} dB")
+    ck("Trilha não briga com a voz", not baixo, ", ".join(baixo) or "ok")
+    ck("Trilha não some", not mudo, ", ".join(mudo) or "ok")
     ck("Tamanho", f.stat().st_size < 250e6, f"{f.stat().st_size / 1e6:.0f} MB")
     ok = all(x[0] for x in linhas)
     md = f"# Conferência: {'APROVADO' if ok else 'REPROVADO'}\n\n| | Item | Medida |\n|---|---|---|\n" + "".join(f"| {'OK' if o else 'REPROVADO'} | {n} | {i} |\n" for o, n, i in linhas)

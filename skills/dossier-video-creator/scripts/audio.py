@@ -102,8 +102,9 @@ def run(case):
     wav(case / "assets/sfx_track.wav", bus[:int(total * SR)])
     a = case / "assets"
     # a voz empurra a trilha para baixo (ducking); os efeitos descem menos
+    alvo = rj(case / "script/narration.json").get("trilha_lufs", -21)
     flt = ("[0]loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,asplit=3[v][k1][k2];"
-           "[1]loudnorm=I=-21:TP=-4,aresample=48000[am];[2]aformat=channel_layouts=stereo[fx];"
+           f"[1]loudnorm=I={alvo}:TP=-4,aresample=48000[am];[2]aformat=channel_layouts=stereo[fx];"
            "[k1]aformat=channel_layouts=stereo[k1s];[k2]aformat=channel_layouts=stereo[k2s];"
            "[am][k1s]sidechaincompress=threshold=0.03:ratio=3:attack=25:release=450[amd];"
            "[fx][k2s]sidechaincompress=threshold=0.05:ratio=2.5:attack=8:release=200[fxd];"

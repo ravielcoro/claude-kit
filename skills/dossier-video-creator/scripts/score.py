@@ -112,8 +112,8 @@ def layer(mood, total, seed=3):
                 put(heart(), at + d * BEAT, .42 if d in (0, 2) else .28)
         if mood == "acao":                              # 144 por minuto: riff em mi menor e bateria
             e = BEAT / 4
-            for k, n in enumerate((0, 0, 12, 0, 0, 10, 0, 7, 0, 0, 12, 0, 3, 5, 6, 7)):
-                put(bass(c[0] - 12 + n, e * .95), at + k * e, .42 if k % 4 == 0 else .3)
+            for k, iv in enumerate((0, 0, 12, 0, 0, 10, 0, 7, 0, 0, 12, 0, 3, 5, 6, 7)):
+                put(bass(c[0] - 12 + iv, e * .95), at + k * e, .42 if k % 4 == 0 else .3)
             for k in range(16):
                 put(drum("prato", rng), at + k * e, .16 if k % 2 else .26, .65)
             for k in (0, 3, 4, 8, 11, 12):
@@ -124,8 +124,8 @@ def layer(mood, total, seed=3):
                 put(strings(m + 12, .16, rng, 3500, .01, .15), at, .3)
         if mood == "deboche":                           # andar de quem apronta: pizzicato, baixo e estalo
             e = BEAT / 4
-            for k, n in ((0, 0), (4, 7), (8, 0), (10, 3), (12, 7), (14, 6)):
-                put(bass(c[0] - 12 + n, e * 1.6, 1.2), at + k * e, .34)
+            for k, iv in ((0, 0), (4, 7), (8, 0), (10, 3), (12, 7), (14, 6)):
+                put(bass(c[0] - 12 + iv, e * 1.6, 1.2), at + k * e, .34)
             for k, i in ((2, 1), (3, 2), (6, 3), (7, 2), (10, 1), (11, 3), (13, 2)):
                 put(pluck(c[i] + 12, .4), at + k * e, .34, .35 + .1 * i)
             for k in (4, 12):
