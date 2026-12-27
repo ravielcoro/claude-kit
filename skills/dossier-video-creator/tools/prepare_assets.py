@@ -71,7 +71,7 @@ def convert(case):
         ids = [m["id"] for m in man if x["id"] in m["scene_ids"] and m["usable_in_render"]]
         s = dict(id=x["id"], start_s=x["inicio_s"], end_s=x["fim_s"], voiceover_pt=x["fala"], on_screen_title=k.get("titulo", ""), visual_query=x["query_ou_prompt_midia"],
                  overlay_style=STYLE[k["tipo"]], source_refs=x["fontes"], claim_status=STATUS[x["status_factual"]], media_ids=ids, move=x["movimento_camera"],
-                 sfx=x["sfx_sugerido"], caption=x["legenda_curta"], label=x["selo_topo"], origin=x["origem_imagem"])
+                 sfx=x["sfx_sugerido"], caption=x["legenda_curta"], label=x["selo_topo"], origin=x["origem_imagem"], media_type=x["tipo_midia"])
         opt = dict(kicker=k.get("sobretitulo"), items=k.get("itens"), overlay_at=k.get("entra_em_s"), cta=k.get("botao"), chapter=x.get("capitulo"), layout=x.get("layout"),
                    transition=x.get("transicao"), tts_text=x.get("fala_tts"), hold_s=x.get("pausa_s"), photo_caption=x.get("legenda_foto"),
                    count={"from": k["contagem"]["de"], "to": k["contagem"]["ate"]} if k.get("contagem") else None,

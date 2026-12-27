@@ -49,6 +49,7 @@ Faltou fonte para uma parte importante? Pare e diga o que falta. Não complete c
 - `selo_topo` diz o que a imagem é: `ARQUIVO · 1928`, `CÂMERA · 01H28`, `LAUDO · 2014`, `IMAGEM ILUSTRATIVA`.
 - Imagem é sempre foto ou vídeo real. `query_ou_prompt_midia` é busca de acervo, curta e em inglês, com lugar e época. Nada de desenho, nem imagem realista falsa de pessoa ou documento.
 - **Imagem aleatória não entra.** `origem_imagem: caso` é foto, vídeo, documento, matéria ou lugar do próprio caso; pelo menos 70% das cenas. `referencia` é apoio pontual, combina com lugar e época, e leva `IMAGEM ILUSTRATIVA` no selo.
+- **Mistura obrigatória em caso real:** pelo menos 25% das cenas com jornal, manchete ou documento do caso (`print` ou `doc`) e pelo menos 20% com `video` (filme de época do lugar vale, com selo de referência). Foto de banco genérico, no máximo 2 no vídeo inteiro. Abra o vídeo com o recorte ou o filme mais forte.
 - Antes de escrever, liste o material real que existe. Escreva as cenas em volta dele, não o contrário. Se não der 70%, avise e sugira outro caso ou peça as imagens ao usuário.
 
 ## Ritmo

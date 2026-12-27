@@ -59,6 +59,7 @@ O render grava por cena e reaproveita as que não mudaram.
 - Não mostre corpo, violência explícita, método de suicídio nem rosto de menor. Trate a vítima pelo nome, com respeito.
 - Só foto ou vídeo real. Sem desenho, sem imagem gerada de pessoa ou documento.
 - Imagem aleatória é proibida: ou é do caso, com prova, ou é referência pontual com selo IMAGEM ILUSTRATIVA.
+- Caso real leva no mínimo 25% das cenas com jornal, manchete ou documento e 20% com vídeo. Foto de banco genérico, no máximo 2.
 - Foto de pessoa real, só se o usuário anexar.
 - Trecho de TV ou de outro canal só entra se o usuário anexar e assumir o risco. Etiqueta com o nome da emissora não é autorização.
 - Menor apontado como autor não pode ser identificado (ECA, art. 143): recuse o caso ou conte sem nome, rosto, família e endereço.
