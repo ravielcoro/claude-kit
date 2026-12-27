@@ -1,0 +1,505 @@
+{
+ "titulo": "Deadpool Mata o Universo Marvel, edição 1, parte 1",
+ "tema": "hq",
+ "pronuncia": {
+  "Vigia": "Vigía"
+ },
+ "escala": 4,
+ "alvo_s": 140,
+ "cenas": [
+  {
+   "id": "s01",
+   "fala": "O Deadpool despirocou de vez! Foram tratar a cabeça dele, e agora ele tá matando a Marvel inteira! E vai sobrar até pra você.",
+   "tomadas": [
+    {
+     "pg": 8,
+     "r": [
+      385,
+      0,
+      400,
+      420
+     ]
+    },
+    {
+     "pg": 13,
+     "r": [
+      395,
+      640,
+      240,
+      340
+     ],
+     "na": "foram"
+    },
+    {
+     "pg": 20,
+     "r": [
+      225,
+      20,
+      560,
+      995
+     ],
+     "na": "e agora",
+     "entra": "flash"
+    },
+    {
+     "pg": 22,
+     "r": [
+      610,
+      425,
+      300,
+      245
+     ],
+     "na": "e vai",
+     "entra": "flash"
+    }
+   ],
+   "clima": "acao",
+   "sfx": [
+    "impacto"
+   ],
+   "texto": "DESPIROCOU!",
+   "texto_em": "despirocou",
+   "fala_voz": "<grito> O Deadpool despirocou de vez! <deboche> Foram tratar a cabeça dele, e agora ele tá matando a Marvel inteira! <serio> E vai sobrar até pra você."
+  },
+  {
+   "id": "s02",
+   "fala": "Começa com o Deadpool invadindo a base do Quarteto Fantástico. Ele mata o Johnny, o Tocha Humana, e só sobra a irmã dele: a Sue, a Mulher Invisível. Ela tá ali, escondida. Mas o sangue do Johnny espirrou nela! E sangue não fica invisível.",
+   "tomadas": [
+    {
+     "pg": 4,
+     "r": [
+      60,
+      50,
+      960,
+      470
+     ],
+     "mov": "direita"
+    },
+    {
+     "pg": 7,
+     "r": [
+      65,
+      1005,
+      900,
+      480
+     ],
+     "na": "ele mata"
+    },
+    {
+     "pg": 8,
+     "r": [
+      745,
+      470,
+      270,
+      380
+     ],
+     "na": "a sue,"
+    },
+    {
+     "pg": 8,
+     "r": [
+      563,
+      860,
+      297,
+      305
+     ],
+     "na": "mas o sangue"
+    }
+   ],
+   "clima": "acao",
+   "fala_voz": "<serio> Começa com o Deadpool invadindo a base do Quarteto Fantástico. Ele mata o Johnny, o Tocha Humana, e só sobra a irmã dele: a Sue, a Mulher Invisível. Ela tá ali, escondida. Mas o sangue do Johnny espirrou nela! <deboche> E sangue não fica invisível."
+  },
+  {
+   "id": "s03",
+   "fala": "O Deadpool sai do fogo todo torrado, de espada quebrada, e ainda faz piada: Tenho que dizer: cabeça quente! Aí o Deadpool olha pra Sue, pintada de sangue, e solta pra ela: Vermelho definitivamente não é sua cor. É um monstro. Mas com timing.",
+   "tomadas": [
+    {
+     "pg": 8,
+     "r": [
+      160,
+      8,
+      480,
+      412
+     ]
+    },
+    {
+     "pg": 8,
+     "r": [
+      745,
+      470,
+      270,
+      380
+     ],
+     "na": "aí"
+    },
+    {
+     "pg": 8,
+     "r": [
+      130,
+      865,
+      420,
+      300
+     ],
+     "na": "vermelho"
+    },
+    {
+     "pg": 8,
+     "r": [
+      65,
+      1195,
+      300,
+      298
+     ],
+     "na": "é um"
+    }
+   ],
+   "clima": "acao",
+   "fala_voz": "<anima> O Deadpool sai do fogo todo torrado, de espada quebrada, e ainda faz piada: [deadpool: Tenho que dizer: cabeça quente!] <deboche> Aí o Deadpool olha pra Sue, pintada de sangue, e solta pra ela: [deadpool: Vermelho definitivamente não é sua cor.] <deboche> É um monstro. Mas com timing."
+  },
+  {
+   "id": "s04",
+   "fala": "Só que mexer com a Sue é burrice. Ela usa o poder dela, aperta a cabeça do Deadpool por dentro, e... pop!",
+   "tomadas": [
+    {
+     "pg": 9,
+     "r": [
+      380,
+      70,
+      280,
+      255
+     ]
+    },
+    {
+     "pg": 8,
+     "r": [
+      535,
+      1235,
+      400,
+      310
+     ]
+    },
+    {
+     "pg": 9,
+     "r": [
+      300,
+      338,
+      400,
+      205
+     ],
+     "entra": "flash",
+     "na": "pop!",
+     "som": "pop"
+    }
+   ],
+   "pausa": 0.5,
+   "clima": "acao",
+   "fala_voz": "<serio> Só que mexer com a Sue é burrice. Ela usa o poder dela, aperta a cabeça do Deadpool por dentro, e... <grito> pop!"
+  },
+  {
+   "id": "s05",
+   "fala": "Pronto. O Deadpool morreu. Fim do vídeo, curte aí e valeu.",
+   "tomadas": [
+    {
+     "pg": 9,
+     "r": [
+      530,
+      648,
+      440,
+      480
+     ]
+    }
+   ],
+   "clima": "silencio",
+   "pausa": 0.6,
+   "texto": "FIM",
+   "texto_em": "fim",
+   "fala_voz": "<deboche> Pronto. O Deadpool morreu. Fim do vídeo, curte aí e valeu."
+  },
+  {
+   "id": "s06",
+   "fala": "Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. Ele levanta por trás da Sue, bem quietinho, e... Tome espada! E ainda dá lição de moral: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!",
+   "tomadas": [
+    {
+     "pg": 20,
+     "r": [
+      225,
+      20,
+      560,
+      995
+     ]
+    },
+    {
+     "pg": 9,
+     "r": [
+      230,
+      1155,
+      480,
+      338
+     ],
+     "na": "ele levanta"
+    },
+    {
+     "pg": 10,
+     "r": [
+      270,
+      70,
+      270,
+      235
+     ],
+     "na": "tome",
+     "entra": "flash",
+     "som": "espada"
+    },
+    {
+     "pg": 10,
+     "r": [
+      270,
+      70,
+      715,
+      265
+     ],
+     "na": "não corra",
+     "mov": "direita"
+    }
+   ],
+   "clima": "acao",
+   "pausa": 0.3,
+   "fala_voz": "<deboche> Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. <serio> Ele levanta por trás da Sue, bem quietinho, e... <grito> Tome espada! <deboche> E ainda dá lição de moral: [deadpool: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!]"
+  },
+  {
+   "id": "s07",
+   "fala": "Deadpool Mata o Universo Marvel, edição um! O título já é o spoiler.",
+   "tomadas": [
+    {
+     "pg": 1,
+     "r": [
+      50,
+      70,
+      930,
+      960
+     ]
+    },
+    {
+     "pg": 1,
+     "r": [
+      560,
+      610,
+      390,
+      690
+     ]
+    }
+   ],
+   "clima": "acao",
+   "sfx": [
+    "impacto"
+   ],
+   "fala_voz": "<anima> Deadpool Mata o Universo Marvel, edição um! <deboche> O título já é o spoiler."
+  },
+  {
+   "id": "s08",
+   "fala": "E quem conta essa história toda é esse aí: Eu sou... o Vigia! O Vigia Cabeçudo! Um carecão cósmico que assiste a cada desgraça do universo e não ajuda ninguém. Basicamente, você no sofá. Aliás, já que tá aí no sofá: curte e comenta parte dois!",
+   "tomadas": [
+    {
+     "pg": 3,
+     "r": [
+      170,
+      5,
+      390,
+      300
+     ]
+    },
+    {
+     "pg": 3,
+     "r": [
+      10,
+      10,
+      420,
+      710
+     ],
+     "na": "o vigia cabeçudo"
+    },
+    {
+     "pg": 3,
+     "r": [
+      330,
+      730,
+      330,
+      270
+     ],
+     "na": "cada"
+    },
+    {
+     "pg": 3,
+     "r": [
+      0,
+      1010,
+      560,
+      540
+     ],
+     "na": "basicamente,"
+    }
+   ],
+   "clima": "deboche",
+   "texto": "COMENTA: PARTE 2",
+   "texto_em": "comenta",
+   "fala_voz": "<base> E quem conta essa história toda é esse aí: [vigia: Eu sou... o Vigia!] <deboche> O Vigia Cabeçudo! Um carecão cósmico que assiste a cada desgraça do universo e não ajuda ninguém. Basicamente, você no sofá. Aliás, já que tá aí no sofá: curte e comenta parte dois!"
+  },
+  {
+   "id": "s09",
+   "fala": "O Vigia volta um pouquinho e mostra como tava a base antes dessa briga. O Coisa, o grandão de pedra, já tinha virado entulho. O Senhor Fantástico, marido da Sue, tava morrendo no colo dela. E os filhos deles? O Senhor Fantástico mandou os dois pra Zona Negativa, uma outra dimensão, sem passagem de volta.",
+   "tomadas": [
+    {
+     "pg": 4,
+     "r": [
+      60,
+      480,
+      930,
+      480
+     ],
+     "mov": "direita"
+    },
+    {
+     "pg": 5,
+     "r": [
+      62,
+      515,
+      390,
+      270
+     ],
+     "na": "o coisa,"
+    },
+    {
+     "pg": 4,
+     "r": [
+      700,
+      995,
+      260,
+      260
+     ],
+     "na": "o senhor fantástico"
+    },
+    {
+     "pg": 5,
+     "r": [
+      400,
+      540,
+      230,
+      260
+     ],
+     "na": "e os filhos"
+    },
+    {
+     "pg": 5,
+     "r": [
+      660,
+      512,
+      330,
+      272
+     ],
+     "na": "o senhor fantástico mandou"
+    },
+    {
+     "pg": 5,
+     "r": [
+      300,
+      1060,
+      420,
+      205
+     ],
+     "na": "sem"
+    }
+   ],
+   "clima": "drama",
+   "fala_voz": "<base> O Vigia volta um pouquinho e mostra como tava a base antes dessa briga. <serio> O Coisa, o grandão de pedra, já tinha virado entulho. O Senhor Fantástico, marido da Sue, tava morrendo no colo dela. E os filhos deles? O Senhor Fantástico mandou os dois pra Zona Negativa, uma outra dimensão, sem passagem de volta."
+  },
+  {
+   "id": "s10",
+   "fala": "Antes de morrer, o Senhor Fantástico avisa a Sue: roubaram um aparelho do laboratório dele. Guarda essa informação, que esse aparelho ainda vai fazer um estrago.",
+   "tomadas": [
+    {
+     "pg": 4,
+     "r": [
+      300,
+      1285,
+      480,
+      188
+     ]
+    },
+    {
+     "pg": 5,
+     "r": [
+      170,
+      100,
+      370,
+      390
+     ],
+     "na": "roubaram"
+    },
+    {
+     "pg": 5,
+     "r": [
+      250,
+      240,
+      330,
+      250
+     ],
+     "na": "guarda"
+    }
+   ],
+   "clima": "drama",
+   "fala_voz": "<serio> Antes de morrer, o Senhor Fantástico avisa a Sue: roubaram um aparelho do laboratório dele. Guarda essa informação, que esse aparelho ainda vai fazer um estrago."
+  },
+  {
+   "id": "p1fim",
+   "fala": "Mas por que o Deadpool surtou desse jeito? Porque internaram ele num hospício, pra tratar a cabeça. Só que o médico era pior que os pacientes. E o que ele fez com a cabeça do Deadpool, você vê na próxima. Continua na parte dois!",
+   "tomadas": [
+    {
+     "pg": 12,
+     "r": [
+      690,
+      1290,
+      230,
+      240
+     ]
+    },
+    {
+     "pg": 11,
+     "r": [
+      255,
+      350,
+      420,
+      260
+     ],
+     "na": "porque internaram"
+    },
+    {
+     "pg": 15,
+     "r": [
+      393,
+      545,
+      244,
+      285
+     ],
+     "na": "só que"
+    },
+    {
+     "pg": 15,
+     "r": [
+      540,
+      170,
+      440,
+      330
+     ],
+     "na": "e o que"
+    }
+   ],
+   "clima": "acao",
+   "pausa": 1.4,
+   "texto": "CONTINUA NA PARTE 2",
+   "texto_em": "continua",
+   "texto_longo": true,
+   "texto_fim": "PARTE 2",
+   "fala_voz": "<base> Mas por que o Deadpool surtou desse jeito? Porque internaram ele num hospício, pra tratar a cabeça. <serio> Só que o médico era pior que os pacientes. E o que ele fez com a cabeça do Deadpool, você vê na próxima. <anima> Continua na parte dois!"
+  }
+ ]
+}

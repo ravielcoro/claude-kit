@@ -1,0 +1,523 @@
+{
+ "titulo": "Deadpool Mata o Universo Marvel, edição 1, parte 3",
+ "tema": "hq",
+ "pronuncia": {
+  "Vigia": "Vigía"
+ },
+ "escala": 4,
+ "alvo_s": 140,
+ "cenas": [
+  {
+   "id": "p3ini",
+   "fala": "O Deadpool abriu a cabeça do próprio psiquiatra! E ela tava ocupada. Na parte dois, um falso doutor bagunçou a mente do Deadpool, e nasceu lá dentro uma voz vermelha. Agora é ela que vai dar as ordens.",
+   "tomadas": [
+    {
+     "pg": 17,
+     "r": [
+      65,
+      180,
+      385,
+      640
+     ]
+    },
+    {
+     "pg": 17,
+     "r": [
+      470,
+      465,
+      495,
+      305
+     ],
+     "na": "e ela tava",
+     "entra": "flash"
+    },
+    {
+     "pg": 14,
+     "r": [
+      60,
+      1235,
+      740,
+      270
+     ],
+     "na": "na parte",
+     "mov": "direita"
+    },
+    {
+     "pg": 16,
+     "r": [
+      510,
+      120,
+      310,
+      385
+     ],
+     "na": "e nasceu"
+    },
+    {
+     "pg": 16,
+     "r": [
+      575,
+      1040,
+      300,
+      270
+     ],
+     "na": "agora"
+    }
+   ],
+   "clima": "acao",
+   "sfx": [
+    "impacto"
+   ],
+   "texto": "PARTE 3",
+   "texto_em": "psiquiatra",
+   "fala_voz": "<anima> O Deadpool abriu a cabeça do próprio psiquiatra! <deboche> E ela tava ocupada. <base> Na parte dois, um falso doutor bagunçou a mente do Deadpool, e nasceu lá dentro uma voz vermelha. Agora é ela que vai dar as ordens."
+  },
+  {
+   "id": "s20",
+   "fala": "O corpo do doutor era um robô! E lá dentro tem um homenzinho pilotando: o verdadeiro Homem Psíquico. O grande vilão do hospício é do tamanho de um boneco de bolo!",
+   "tomadas": [
+    {
+     "pg": 17,
+     "r": [
+      470,
+      465,
+      495,
+      305
+     ]
+    },
+    {
+     "pg": 17,
+     "r": [
+      310,
+      1090,
+      480,
+      330
+     ],
+     "na": "lá dentro"
+    },
+    {
+     "pg": 18,
+     "r": [
+      10,
+      150,
+      340,
+      370
+     ],
+     "na": "o grande"
+    }
+   ],
+   "clima": "acao",
+   "fala_voz": "<base> O corpo do doutor era um robô! E lá dentro tem um homenzinho pilotando: o verdadeiro Homem Psíquico. <deboche> O grande vilão do hospício é do tamanho de um boneco de bolo!"
+  },
+  {
+   "id": "s21",
+   "fala": "O tampinha berra pro Deadpool: Obedeça seu mestre! E o Deadpool responde: Foi mal, doutor. Não posso fazer isso. Ainda preciso de você. Precisa mesmo: ele usa o vilão de carimbo, pra assinar a própria alta do hospício! Cinco carimbadas. Aprovado!",
+   "tomadas": [
+    {
+     "pg": 17,
+     "r": [
+      470,
+      1090,
+      400,
+      300
+     ]
+    },
+    {
+     "pg": 18,
+     "r": [
+      560,
+      110,
+      405,
+      405
+     ],
+     "na": "foi mal,"
+    },
+    {
+     "pg": 18,
+     "r": [
+      170,
+      540,
+      730,
+      228
+     ],
+     "na": "precisa mesmo"
+    },
+    {
+     "pg": 18,
+     "r": [
+      62,
+      772,
+      905,
+      420
+     ],
+     "na": "alta",
+     "entra": "flash"
+    }
+   ],
+   "clima": "acao",
+   "texto": "ALTA APROVADA",
+   "texto_em": "aprovado.",
+   "sfx": [
+    "carimbo"
+   ],
+   "fala_voz": "<anima> O tampinha berra pro Deadpool: [vilao: Obedeça seu mestre!] <deboche> E o Deadpool responde: [deadpool: Foi mal, doutor. Não posso fazer isso. Ainda preciso de você.] <deboche> Precisa mesmo: ele usa o vilão de carimbo, pra assinar a própria alta do hospício! Cinco carimbadas. Aprovado!"
+  },
+  {
+   "id": "s22",
+   "fala": "Só que o Deadpool não vai embora. A voz vermelha manda ele terminar o serviço. Os vilões presos imploram pra sair. E o Deadpool espalha gasolina pelo corredor.",
+   "tomadas": [
+    {
+     "pg": 19,
+     "r": [
+      330,
+      560,
+      390,
+      230
+     ]
+    },
+    {
+     "pg": 19,
+     "r": [
+      360,
+      312,
+      420,
+      224
+     ],
+     "na": "os vilões"
+    },
+    {
+     "pg": 19,
+     "r": [
+      330,
+      890,
+      520,
+      560
+     ],
+     "na": "o deadpool"
+    }
+   ],
+   "clima": "tensao",
+   "fala_voz": "<serio> Só que o Deadpool não vai embora. A voz vermelha manda ele terminar o serviço. Os vilões presos imploram pra sair. E o Deadpool espalha gasolina pelo corredor."
+  },
+  {
+   "id": "s23",
+   "fala": "E o Deadpool manda o hospício pelos ares! Aí o Deadpool percebe que as outras vozes da cabeça dele sumiram. E a voz vermelha explica: Não se preocupe com elas. Não precisa mais delas. E eu estava com fome.",
+   "tomadas": [
+    {
+     "pg": 20,
+     "r": [
+      200,
+      20,
+      620,
+      1090
+     ],
+     "entra": "flash",
+     "som": "explosao"
+    },
+    {
+     "pg": 20,
+     "r": [
+      400,
+      60,
+      230,
+      260
+     ],
+     "na": "aí o"
+    },
+    {
+     "pg": 20,
+     "r": [
+      680,
+      940,
+      250,
+      220
+     ],
+     "na": "não se"
+    },
+    {
+     "pg": 20,
+     "r": [
+      60,
+      1170,
+      460,
+      310
+     ],
+     "na": "e eu estava"
+    }
+   ],
+   "clima": "acao",
+   "pausa": 0.8,
+   "sfx": [
+    "impacto"
+   ],
+   "fala_voz": "<grito> E o Deadpool manda o hospício pelos ares! <base> Aí o Deadpool percebe que as outras vozes da cabeça dele sumiram. E a voz vermelha explica: [vermelha: Não se preocupe com elas. Não precisa mais delas. E eu estava com fome.]"
+  },
+  {
+   "id": "s24",
+   "fala": "Entendeu? A voz vermelha comeu as outras! Agora é ela que manda no Deadpool. Confere aí se na tua cabeça ainda é só você. E se tiver mais alguém, manda ele curtir também!",
+   "tomadas": [
+    {
+     "pg": 20,
+     "r": [
+      480,
+      1170,
+      280,
+      240
+     ]
+    },
+    {
+     "pg": 12,
+     "r": [
+      690,
+      1290,
+      230,
+      240
+     ],
+     "na": "confere"
+    }
+   ],
+   "clima": "silencio",
+   "pausa": 0.5,
+   "fala_voz": "<base> Entendeu? A voz vermelha comeu as outras! Agora é ela que manda no Deadpool. <deboche> Confere aí se na tua cabeça ainda é só você. E se tiver mais alguém, manda ele curtir também!"
+  },
+  {
+   "id": "s25",
+   "fala": "De volta ao presente. O Quarteto Fantástico já morreu, e o Vigia Cabeçudo só lamenta, parado, como sempre. Até que toma um choque! Quem atirou foi o Deadpool. Lembra do aparelho roubado do laboratório, lá na parte um? Foi o Deadpool que levou. Era uma arma do Senhor Fantástico, o doutor Richard, contra o Vigia. O Deadpool explica: Deve ser um chute nas bolas intergalácticas descobrir que o doutor Richard estava construindo um tipo de taser cósmico pra te derrubar, hã?",
+   "tomadas": [
+    {
+     "pg": 21,
+     "r": [
+      240,
+      40,
+      390,
+      385
+     ]
+    },
+    {
+     "pg": 21,
+     "r": [
+      530,
+      570,
+      430,
+      330
+     ],
+     "na": "até que toma",
+     "entra": "flash",
+     "som": "choque"
+    },
+    {
+     "pg": 21,
+     "r": [
+      505,
+      1185,
+      190,
+      170
+     ],
+     "na": "quem atirou"
+    },
+    {
+     "pg": 5,
+     "r": [
+      170,
+      100,
+      370,
+      390
+     ],
+     "na": "lembra"
+    },
+    {
+     "pg": 21,
+     "r": [
+      505,
+      1185,
+      190,
+      170
+     ],
+     "na": "o deadpool explica"
+    },
+    {
+     "pg": 21,
+     "r": [
+      285,
+      1185,
+      330,
+      250
+     ],
+     "na": "deve"
+    },
+    {
+     "pg": 21,
+     "r": [
+      60,
+      915,
+      740,
+      240
+     ],
+     "na": "taser"
+    }
+   ],
+   "clima": "tensao",
+   "fala_voz": "<base> De volta ao presente. O Quarteto Fantástico já morreu, e o Vigia Cabeçudo só lamenta, parado, como sempre. <anima> Até que toma um choque! Quem atirou foi o Deadpool. <base> Lembra do aparelho roubado do laboratório, lá na parte um? Foi o Deadpool que levou. Era uma arma do Senhor Fantástico, o doutor Richard, contra o Vigia. O Deadpool explica: [deadpool: Deve ser um chute nas bolas intergalácticas descobrir que o doutor Richard estava construindo um tipo de taser cósmico pra te derrubar, hã?]"
+  },
+  {
+   "id": "s26",
+   "fala": "O Deadpool encosta na cara do Vigia e pergunta: Agora, só quero saber uma coisa. Com quem estava falando? Pensa bem. O Vigia passou o vídeo inteiro contando essa história pra quem?",
+   "tomadas": [
+    {
+     "pg": 22,
+     "r": [
+      60,
+      80,
+      900,
+      320
+     ],
+     "mov": "direita"
+    },
+    {
+     "pg": 22,
+     "r": [
+      560,
+      230,
+      270,
+      170
+     ],
+     "na": "agora,"
+    },
+    {
+     "pg": 22,
+     "r": [
+      62,
+      425,
+      480,
+      245
+     ],
+     "na": "pensa"
+    }
+   ],
+   "clima": "suspense",
+   "pausa": 0.5,
+   "fala_voz": "<serio> O Deadpool encosta na cara do Vigia e pergunta: [deadpool: Agora, só quero saber uma coisa. Com quem estava falando?] <serio> Pensa bem. O Vigia passou o vídeo inteiro contando essa história pra quem?"
+  },
+  {
+   "id": "s27",
+   "fala": "Pra você.",
+   "tomadas": [
+    {
+     "pg": 22,
+     "r": [
+      610,
+      430,
+      300,
+      240
+     ]
+    }
+   ],
+   "clima": "silencio",
+   "pausa": 1.1,
+   "texto": "VOCÊ",
+   "texto_em": "você.",
+   "fala_voz": "<serio> Pra você."
+  },
+  {
+   "id": "s28",
+   "fala": "O Deadpool desce a espada! E o Vigia Cabeçudo perde logo a cabeça! Aí o Deadpool olha pra quem tá assistindo e avisa: Vão querer ver o que acontece a seguir. Vão querer ver esse mundo queimar!",
+   "tomadas": [
+    {
+     "pg": 22,
+     "r": [
+      330,
+      695,
+      520,
+      185
+     ],
+     "entra": "flash",
+     "som": "espada"
+    },
+    {
+     "pg": 22,
+     "r": [
+      290,
+      930,
+      400,
+      330
+     ],
+     "na": "aí o deadpool"
+    },
+    {
+     "pg": 22,
+     "r": [
+      45,
+      910,
+      480,
+      320
+     ],
+     "na": "vão querer"
+    }
+   ],
+   "clima": "acao",
+   "pausa": 0.4,
+   "fala_voz": "<grito> O Deadpool desce a espada! <deboche> E o Vigia Cabeçudo perde logo a cabeça! <serio> Aí o Deadpool olha pra quem tá assistindo e avisa: [deadpool: Vão querer ver o que acontece a seguir. Vão querer ver esse mundo queimar!]"
+  },
+  {
+   "id": "s29",
+   "fala": "No próximo capítulo, o Deadpool vai atrás dos Vingadores! Capitão América, Hulk, a turma toda. Comenta aí quem cai primeiro, segue o canal, e não vira as costas. O Deadpool já sabe que você tá aí.",
+   "tomadas": [
+    {
+     "pg": 23,
+     "r": [
+      135,
+      170,
+      755,
+      1150
+     ]
+    },
+    {
+     "pg": 23,
+     "r": [
+      580,
+      700,
+      190,
+      260
+     ],
+     "na": "capitão"
+    },
+    {
+     "pg": 23,
+     "r": [
+      540,
+      310,
+      350,
+      480
+     ],
+     "na": "hulk,"
+    },
+    {
+     "pg": 23,
+     "r": [
+      135,
+      170,
+      755,
+      1150
+     ],
+     "na": "comenta"
+    },
+    {
+     "pg": 1,
+     "r": [
+      590,
+      625,
+      280,
+      500
+     ],
+     "na": "o deadpool já"
+    }
+   ],
+   "clima": "acao",
+   "pausa": 1.6,
+   "texto": "CAPÍTULO 2: VINGADORES",
+   "texto_em": "vingadores.",
+   "texto_longo": true,
+   "texto_fim": "CAPÍTULO 2",
+   "fala_voz": "<anima> No próximo capítulo, o Deadpool vai atrás dos Vingadores! Capitão América, Hulk, a turma toda. Comenta aí quem cai primeiro, segue o canal, e não vira as costas. <serio> O Deadpool já sabe que você tá aí."
+  }
+ ]
+}

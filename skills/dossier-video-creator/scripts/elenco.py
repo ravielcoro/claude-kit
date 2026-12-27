@@ -18,30 +18,24 @@ import numpy as np, soundfile as sf
 
 CACHE, AQUI = Path.home() / ".cache/dossier", Path(__file__).resolve().parent.parent / "vozes"
 MINHAS = Path("/nao-existe")  # <caso>/vozes: voz clonada do dono, fica fora do git e vence a de fabrica
-# tom: (instrucao para o modelo, volume final). Em ingles onde o efeito medido foi mais forte
-TOM = {"susp": ("whispering very softly, suspenseful, breathy", -21), "grito": ("shouting, extremely excited, loud and high energy", -15),
-       "riso": ("rindo enquanto fala, achando muita graça)[laughing](", -17), "anima": ("muito empolgado, animado e rápido", -17),
-       "deboche": ("debochado e irônico, com um sorriso na voz", -18), "serio": ("sério e grave, um pouco mais devagar", -18),
-       "susto": ("assustado, espantado, voz aguda", -16), "curioso": ("curioso e intrigado, tom de quem conta uma fofoca", -18),
-       "triste": ("triste, com pena, voz caída", -19), "choro": ("crying, sobbing, whiny sad voice", -17),
-       "deadpool": ("travesso, elétrico, voz mais aguda, segurando a risada", -16), "vigia": ("solemn, very deep voice, slow and majestic", -17),
-       "vilao": ("furious tiny villain, screaming orders in a shrill high voice", -15), "vermelha": ("sinister, calm, slow, low whispery voice", -19),
-       "wolverine": ("rouco, mal-humorado, falando entre os dentes", -17)}
-CLIMA = {"acao": "anima", "deboche": "deboche", "drama": "triste", "suspense": "susp", "silencio": "deboche", "tensao": "serio"}
+# tom -> volume final. A emocao vem de um trecho real do narrador naquele tom (vozes/tons/<tom>.wav + .txt), nao de instrucao: soa natural e nao muda a pessoa
+TOM = {"base": -18, "deboche": -18, "anima": -17, "grito": -16, "serio": -18.5}
+CLIMA = {"acao": "anima", "deboche": "deboche", "suspense": "serio", "tensao": "serio", "drama": "serio"}
+PERSONAGEM = {"deadpool": "deadpool", "vigia": "serio", "vilao": "grito", "vermelha": "serio", "wolverine": "serio"}  # tom de partida de cada um
 FILTRO = {"vigia": "asetrate=48000*0.86,aresample=48000,atempo=1.1,aecho=0.8:0.6:70:0.25", "vermelha": "aecho=0.8:0.7:45|90:0.3|0.18",
-          "wolverine": "asetrate=48000*0.92,aresample=48000,atempo=1.05"}
+          "wolverine": "asetrate=48000*0.92,aresample=48000,atempo=1.05", "vilao": "asetrate=48000*1.18,aresample=48000,atempo=0.9"}
 PRONUNCIA = {}
 _m = _w = None
 
 
 def partes(fala, clima="acao"):
     """[(quem, tom, texto)] a partir de '<susp> narra [deadpool: fala] <riso> narra'."""
-    out, tom = [], CLIMA.get(clima, "deboche")
+    out, tom = [], CLIMA.get(clima, "base")
     for q, t, a, n, b in re.findall(r"\[(\w+)(?:/(\w+))?: ([^\]]+)\]|<(\w+)>|([^\[\]<>]+)", fala):
         if n:
             tom = n
         elif (a or b).strip():
-            out.append((q, t or (q if q in TOM else "deboche"), a.strip()) if q else ("narrador", tom, b.strip()))
+            out.append((q, t or PERSONAGEM.get(q, "base"), a.strip()) if q else ("narrador", tom, b.strip()))
     return out
 
 
@@ -83,38 +77,43 @@ def erros(texto, ouvido):
     return [(" ".join(a[i:j]), " ".join(b[k:l])) for o, i, j, k, l in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o != "equal"]
 
 
-def referencia(quem, narrador="narrador"):
-    """Voz do dono para o personagem; senao a voz do dono mudando o tom; senao a de fabrica."""
-    for f in (MINHAS / f"{quem}.wav", MINHAS / "narrador.wav"):
-        if f.exists():
+def referencia(quem, tom, narrador="narrador"):
+    """Trecho que ensina a voz: o personagem gravado pelo dono, o tom gravado pelo dono, a voz dele, ou a de fabrica."""
+    for f in (MINHAS / f"{quem}.wav" if quem != "narrador" else None, MINHAS / f"tons/{tom}.wav", MINHAS / "narrador.wav"):
+        if f and f.exists():
             return f
     return AQUI / f"{narrador if quem == 'narrador' else quem}.wav"
 
 
-def fala(quem, texto, tom, dst, semente=1, tentativas=4, narrador="narrador"):
-    """Grava ate sair sem erro; fica com a melhor tentativa."""
-    ref = referencia(quem, narrador)
-    est, alvo = TOM[tom]
-    pre = f"({est})" if not est.endswith("(") else f"({est[:-1]}"
+def fala(quem, texto, tom, dst, semente=1, tentativas=5, narrador="narrador"):
+    """Grava ate sair com as palavras certas e a cara do narrador; fica com a melhor tentativa. Devolve as medidas."""
+    import medidor
+    ref, alvo = referencia(quem, tom, narrador), TOM.get(tom, -17)
+    dono = MINHAS / "narrador.wav" if (MINHAS / "narrador.wav").exists() else ref
+    txt = ref.with_suffix(".txt")
+    kw = dict(prompt_wav_path=str(ref), prompt_text=txt.read_text("utf-8").strip()) if txt.exists() else {}
     best = None
     for k in range(tentativas):
         torch.manual_seed(semente * 100 + k)
-        w = modelo().generate(text=pre + voz(texto), reference_wav_path=str(ref), cfg_value=2.0, inference_timesteps=10)
+        w = modelo().generate(text=voz(texto), reference_wav_path=str(ref), cfg_value=2.0, inference_timesteps=10, **kw)
         tmp = dst.with_suffix(".tmp.wav")
         sf.write(tmp, w, modelo().tts_model.sample_rate)
         corta = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", ",".join(filter(None, [f"aresample=48000,{corta},areverse,{corta},areverse", FILTRO.get(quem), f"loudnorm=I={alvo}:TP=-1.5:LRA=9,aresample=48000"])),
                         "-ar", "48000", "-ac", "1", str(dst)], check=True)
-        tmp.unlink()
         ritmo = len(texto.split()) / (sf.info(dst).duration + .01)
         e = erros(texto, ouve(dst))
-        nota = sum(max(len(a.split()), len(b.split())) for a, b in e) + (0 if 1.2 < ritmo < 5 else 2)
+        med = medidor.compara(dono, tmp)  # antes do filtro de personagem
+        tmp.unlink()
+        piso = .78 if len(texto.split()) > 8 else .7  # fala curta mede pior ate na gravacao real
+        st = med["semitons"] or 0
+        nota = max(0, piso - med["semelhanca"]) * 12 + max(0, st - 9, -4 - st) * .4 + sum(max(len(a.split()), len(b.split())) for a, b in e) + (0 if 1.2 < ritmo < 5 else 2)
         if best is None or nota < best[0]:
-            best = (nota, e, dst.read_bytes(), k)
+            best = (nota, dict(med, erros=e, nota=round(nota, 2), tentativa=k + 1), dst.read_bytes())
         if nota == 0:
             break
     dst.write_bytes(best[2])
-    return best[1], best[3]
+    return best[1]
 
 
 def cena(case, c, narrador="narrador"):
@@ -127,14 +126,15 @@ def cena(case, c, narrador="narrador"):
     tmp.mkdir(parents=True, exist_ok=True)
     peda, ruim = [], []
     for quem, tom, texto in partes(c.get("fala_voz") or c["fala"], c.get("clima")):
-        minha = referencia(quem)
-        h = hashlib.sha256((minha.read_bytes() if minha.parent == MINHAS else b"") + json.dumps(["v3", quem, tom, voz(texto), c.get("semente", 1), narrador, FILTRO.get(quem), TOM[tom]]).encode()).hexdigest()[:12]
+        ref = referencia(quem, tom, narrador)
+        chave = ["v4", quem, tom, voz(texto), c.get("semente", 1), FILTRO.get(quem), TOM.get(tom, -17)]
+        h = hashlib.sha256(ref.read_bytes() + json.dumps(chave).encode()).hexdigest()[:12]
         f, j = tmp / f"{h}.wav", tmp / f"{h}.json"
         if not j.exists():
-            e, k = fala(quem, texto, tom, f, c.get("semente", 1), narrador=narrador)
-            j.write_text(json.dumps(e, ensure_ascii=False))
-            print(f"  {c['id']} {quem}/{tom}: {'ok' if not e else e} (tentativa {k + 1})", flush=True)
-        ruim += json.loads(j.read_text())
+            j.write_text(json.dumps(fala(quem, texto, tom, f, c.get("semente", 1), narrador=narrador), ensure_ascii=False))
+        r = dict(cena=c["id"], quem=quem, tom=tom, texto=texto, **json.loads(j.read_text()))
+        print(f"  {r['cena']} {quem}/{tom}: semelhanca {r['semelhanca']} tom {r['semitons']} {r['erros'] or 'ok'} ({r['tentativa']}x)", flush=True)
+        ruim.append(r)
         x, sr = sf.read(f)
         if peda:
             peda.append(np.zeros(int(.16 * sr)))
@@ -157,4 +157,6 @@ if __name__ == "__main__":
             print("voz", c["id"], flush=True)
             if r:
                 ruins[c["id"]] = r
-    print("Palavras a conferir:", ruins or "nenhuma")
+    if len(sys.argv) < 3:  # relatorio para o agente diretor-voz
+        (case / "work/voz.json").write_text(json.dumps([x for r in ruins.values() for x in r], ensure_ascii=False, indent=1))
+    print("A conferir:", [(x["cena"], x["tom"], x["semelhanca"], x["semitons"], x["erros"]) for r in ruins.values() for x in r if x["nota"] > 0] or "nada")

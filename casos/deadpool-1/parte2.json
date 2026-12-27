@@ -1,0 +1,480 @@
+{
+ "titulo": "Deadpool Mata o Universo Marvel, edição 1, parte 2",
+ "tema": "hq",
+ "pronuncia": {
+  "Vigia": "Vigía"
+ },
+ "escala": 4,
+ "alvo_s": 140,
+ "cenas": [
+  {
+   "id": "p2ini",
+   "fala": "O Deadpool foi parar no hospício! E o psiquiatra dele conseguiu a proeza de piorar o paciente. Na parte um, o Deadpool matou o Quarteto Fantástico. Agora você vai ver como foi que ele surtou.",
+   "tomadas": [
+    {
+     "pg": 12,
+     "r": [
+      570,
+      105,
+      330,
+      275
+     ]
+    },
+    {
+     "pg": 15,
+     "r": [
+      393,
+      545,
+      244,
+      285
+     ],
+     "na": "e o psiquiatra"
+    },
+    {
+     "pg": 10,
+     "r": [
+      270,
+      70,
+      270,
+      235
+     ],
+     "na": "na parte",
+     "entra": "flash"
+    },
+    {
+     "pg": 16,
+     "r": [
+      390,
+      530,
+      290,
+      480
+     ],
+     "na": "agora"
+    }
+   ],
+   "clima": "acao",
+   "sfx": [
+    "impacto"
+   ],
+   "texto": "PARTE 2",
+   "texto_em": "hospício",
+   "fala_voz": "<anima> O Deadpool foi parar no hospício! <deboche> E o psiquiatra dele conseguiu a proeza de piorar o paciente. <base> Na parte um, o Deadpool matou o Quarteto Fantástico. Agora você vai ver como foi que ele surtou."
+  },
+  {
+   "id": "s11",
+   "fala": "O Vigia Cabeçudo volta a fita, pra antes de toda essa matança. Noite, raio, portão de ferro. É o Asilo Ravenscroft, um hospício de supervilão. Lugar ótimo pra levar a sogra!",
+   "tomadas": [
+    {
+     "pg": 10,
+     "r": [
+      550,
+      335,
+      250,
+      165
+     ]
+    },
+    {
+     "pg": 10,
+     "r": [
+      90,
+      460,
+      400,
+      260
+     ],
+     "na": "noite,"
+    },
+    {
+     "pg": 19,
+     "r": [
+      370,
+      55,
+      380,
+      230
+     ],
+     "na": "lugar"
+    }
+   ],
+   "clima": "deboche",
+   "texto": "ALGUM TEMPO ANTES",
+   "texto_em": "fita,",
+   "fala_voz": "<serio> O Vigia Cabeçudo volta a fita, pra antes de toda essa matança. Noite, raio, portão de ferro. É o Asilo Ravenscroft, um hospício de supervilão. <deboche> Lugar ótimo pra levar a sogra!"
+  },
+  {
+   "id": "s12",
+   "fala": "Os X-Men internam o Deadpool lá, amarrado numa maca, igual encomenda. Eles querem que ele se trate e pare de matar gente. O Wolverine até avisa: Tenho um mau pressentimento sobre isso, Charles. Mas o Professor Xavier, o chefe careca dos X-Men, acha que vai dar certo. Adivinha quem tinha razão.",
+   "tomadas": [
+    {
+     "pg": 11,
+     "r": [
+      255,
+      350,
+      420,
+      260
+     ]
+    },
+    {
+     "pg": 11,
+     "r": [
+      350,
+      118,
+      300,
+      550
+     ],
+     "na": "wolverine"
+    },
+    {
+     "pg": 11,
+     "r": [
+      60,
+      930,
+      180,
+      280
+     ],
+     "na": "professor"
+    },
+    {
+     "pg": 11,
+     "r": [
+      500,
+      350,
+      175,
+      250
+     ],
+     "na": "adivinha"
+    }
+   ],
+   "clima": "deboche",
+   "fala_voz": "<base> Os X-Men internam o Deadpool lá, amarrado numa maca, igual encomenda. Eles querem que ele se trate e pare de matar gente. O Wolverine até avisa: [wolverine: Tenho um mau pressentimento sobre isso, Charles.] <deboche> Mas o Professor Xavier, o chefe careca dos X-Men, acha que vai dar certo. Adivinha quem tinha razão."
+  },
+  {
+   "id": "s13",
+   "fala": "Quem recebe o Deadpool é o doutor Brighton, o psiquiatra. Óculos redondo, cavanhaque, sorriso de quem vende curso.",
+   "tomadas": [
+    {
+     "pg": 12,
+     "r": [
+      640,
+      450,
+      320,
+      355
+     ]
+    },
+    {
+     "pg": 15,
+     "r": [
+      393,
+      545,
+      244,
+      285
+     ],
+     "na": "sorriso"
+    }
+   ],
+   "clima": "deboche",
+   "texto": "VENDE CURSO",
+   "texto_em": "curso.",
+   "fala_voz": "<base> Quem recebe o Deadpool é o doutor Brighton, o psiquiatra. <deboche> Óculos redondo, cavanhaque, sorriso de quem vende curso."
+  },
+  {
+   "id": "s14",
+   "fala": "Na terapia, o Deadpool reclama da comida do hospício: Aquilo não pode ser chamado de bolo de carne se você bebe ele com um canudo! E ainda desabafa com o doutor: Minha mãe nunca me amamentou no peito. De fato, nenhuma das mães da vizinhança me deu atenção.",
+   "tomadas": [
+    {
+     "pg": 12,
+     "r": [
+      465,
+      850,
+      270,
+      300
+     ]
+    },
+    {
+     "pg": 12,
+     "r": [
+      315,
+      105,
+      575,
+      275
+     ],
+     "na": "aquilo"
+    },
+    {
+     "pg": 13,
+     "r": [
+      330,
+      120,
+      420,
+      395
+     ],
+     "na": "e ainda"
+    },
+    {
+     "pg": 13,
+     "r": [
+      60,
+      672,
+      310,
+      312
+     ],
+     "na": "minha"
+    }
+   ],
+   "clima": "deboche",
+   "fala_voz": "<base> Na terapia, o Deadpool reclama da comida do hospício: [deadpool: Aquilo não pode ser chamado de bolo de carne se você bebe ele com um canudo!] <base> E ainda desabafa com o doutor: [deadpool: Minha mãe nunca me amamentou no peito. De fato, nenhuma das mães da vizinhança me deu atenção.]"
+  },
+  {
+   "id": "s15",
+   "fala": "O doutor nem anota, e o Deadpool se ofende: Ei, não está escrevendo nada? Acredite em mim, essa coisa é ouro! Só que aquele doutor não é doutor coisa nenhuma. É um vilão disfarçado: o Homem Psíquico, que controla a mente dos outros.",
+   "tomadas": [
+    {
+     "pg": 13,
+     "r": [
+      330,
+      1040,
+      340,
+      440
+     ]
+    },
+    {
+     "pg": 13,
+     "r": [
+      392,
+      545,
+      245,
+      435
+     ],
+     "na": "ei,"
+    },
+    {
+     "pg": 14,
+     "r": [
+      215,
+      385,
+      185,
+      200
+     ],
+     "na": "só que"
+    },
+    {
+     "pg": 14,
+     "r": [
+      150,
+      15,
+      300,
+      250
+     ],
+     "na": "homem"
+    }
+   ],
+   "clima": "suspense",
+   "fala_voz": "<deboche> O doutor nem anota, e o Deadpool se ofende: [deadpool: Ei, não está escrevendo nada? Acredite em mim, essa coisa é ouro!] <serio> Só que aquele doutor não é doutor coisa nenhuma. É um vilão disfarçado: o Homem Psíquico, que controla a mente dos outros."
+  },
+  {
+   "id": "s16",
+   "fala": "E o plano do Homem Psíquico é bom, vai. Os heróis internam os vilões ali, achando que é tratamento. Ele quebra a mente de cada um e monta um exército particular. Se tu já teve um chefe assim, curte e comenta parte três!",
+   "tomadas": [
+    {
+     "pg": 15,
+     "r": [
+      0,
+      1010,
+      1024,
+      380
+     ],
+     "mov": "direita"
+    },
+    {
+     "pg": 15,
+     "r": [
+      370,
+      930,
+      360,
+      290
+     ],
+     "na": "ele quebra"
+    },
+    {
+     "pg": 15,
+     "r": [
+      240,
+      1170,
+      480,
+      380
+     ],
+     "na": "exército"
+    }
+   ],
+   "clima": "suspense",
+   "texto": "COMENTA: PARTE 3",
+   "texto_em": "comenta",
+   "fala_voz": "<deboche> E o plano do Homem Psíquico é bom, vai. Os heróis internam os vilões ali, achando que é tratamento. <serio> Ele quebra a mente de cada um e monta um exército particular. <deboche> Se tu já teve um chefe assim, curte e comenta parte três!"
+  },
+  {
+   "id": "s17",
+   "fala": "O vilão liga uma máquina pra controlar a mente do Deadpool. Só que a cabeça do Deadpool, que já não era grande coisa, quebra de vez!",
+   "tomadas": [
+    {
+     "pg": 14,
+     "r": [
+      60,
+      1235,
+      740,
+      270
+     ],
+     "mov": "direita"
+    },
+    {
+     "pg": 15,
+     "r": [
+      540,
+      170,
+      440,
+      330
+     ],
+     "na": "a cabeça"
+    },
+    {
+     "pg": 16,
+     "r": [
+      390,
+      530,
+      290,
+      480
+     ],
+     "na": "quebra",
+     "entra": "flash"
+    }
+   ],
+   "clima": "acao",
+   "fala_voz": "<serio> O vilão liga uma máquina pra controlar a mente do Deadpool. Só que a cabeça do Deadpool, que já não era grande coisa, <grito> quebra de vez!"
+  },
+  {
+   "id": "s18",
+   "fala": "Dentro da cabeça do Deadpool já moravam duas vozes. E agora aparece uma terceira. Vermelha. Calminha. Olá, Wade. Wade é o nome do Deadpool.",
+   "tomadas": [
+    {
+     "pg": 16,
+     "r": [
+      510,
+      120,
+      310,
+      385
+     ]
+    },
+    {
+     "pg": 16,
+     "r": [
+      575,
+      1040,
+      300,
+      270
+     ],
+     "na": "olá,",
+     "mov": "recuar"
+    }
+   ],
+   "clima": "silencio",
+   "pausa": 1.0,
+   "fala_voz": "<base> Dentro da cabeça do Deadpool já moravam duas vozes. <serio> E agora aparece uma terceira. Vermelha. Calminha. [vermelha: Olá, Wade.] <base> Wade é o nome do Deadpool."
+  },
+  {
+   "id": "s19",
+   "fala": "O Homem Psíquico acha que funcionou. E o Deadpool responde: Doutor, você pode querer uma segunda opinião!",
+   "tomadas": [
+    {
+     "pg": 16,
+     "r": [
+      65,
+      1080,
+      290,
+      410
+     ]
+    },
+    {
+     "pg": 16,
+     "r": [
+      575,
+      1040,
+      300,
+      270
+     ],
+     "na": "deadpool"
+    }
+   ],
+   "clima": "acao",
+   "fala_voz": "<deboche> O Homem Psíquico acha que funcionou. E o Deadpool responde: [deadpool: Doutor, você pode querer uma segunda opinião!]"
+  },
+  {
+   "id": "s19b",
+   "fala": "O Deadpool voa no pescoço do falso doutor e ainda dá bronca: Você realmente devia ensinar sua equipe como prender uma camisa de força do jeito certo!",
+   "tomadas": [
+    {
+     "pg": 17,
+     "r": [
+      65,
+      180,
+      385,
+      640
+     ],
+     "entra": "flash",
+     "som": "soco"
+    },
+    {
+     "pg": 17,
+     "r": [
+      480,
+      62,
+      480,
+      375
+     ],
+     "na": "ainda"
+    }
+   ],
+   "clima": "acao",
+   "fala_voz": "<anima> O Deadpool voa no pescoço do falso doutor e ainda dá bronca: [deadpool: Você realmente devia ensinar sua equipe como prender uma camisa de força do jeito certo!]"
+  },
+  {
+   "id": "p2fim",
+   "fala": "E aí o Deadpool abre a cabeça do doutor no meio! E tem alguém lá dentro. Quem é, e o que o Deadpool faz com ele, você vê na próxima. Continua na parte três!",
+   "tomadas": [
+    {
+     "pg": 17,
+     "r": [
+      470,
+      465,
+      495,
+      305
+     ],
+     "entra": "flash"
+    },
+    {
+     "pg": 17,
+     "r": [
+      480,
+      62,
+      480,
+      375
+     ],
+     "na": "e tem"
+    },
+    {
+     "pg": 16,
+     "r": [
+      510,
+      120,
+      310,
+      385
+     ],
+     "na": "e o que"
+    }
+   ],
+   "clima": "acao",
+   "pausa": 1.4,
+   "texto": "CONTINUA NA PARTE 3",
+   "texto_em": "continua",
+   "texto_longo": true,
+   "texto_fim": "PARTE 3",
+   "fala_voz": "<anima> E aí o Deadpool abre a cabeça do doutor no meio! <serio> E tem alguém lá dentro. Quem é, e o que o Deadpool faz com ele, você vê na próxima. <anima> Continua na parte três!"
+  }
+ ]
+}
