@@ -79,15 +79,23 @@ def erros(texto, ouvido):
     return [(" ".join(a[i:j]), " ".join(b[k:l])) for o, i, j, k, l in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o != "equal"]
 
 
+def referencia(quem, narrador="narrador"):
+    """Voz do dono para o personagem; senao a voz do dono mudando o tom; senao a de fabrica."""
+    for f in (MINHAS / f"{quem}.wav", MINHAS / "narrador.wav"):
+        if f.exists():
+            return f
+    return AQUI / f"{narrador if quem == 'narrador' else quem}.wav"
+
+
 def fala(quem, texto, clima, dst, semente=1, tentativas=4, narrador="narrador"):
     """Grava ate sair sem erro; fica com a melhor tentativa."""
-    ref = MINHAS / f"{quem}.wav" if (MINHAS / f"{quem}.wav").exists() else AQUI / f"{narrador if quem == 'narrador' else quem}.wav"
+    ref = referencia(quem, narrador)
     est = CLIMA[clima] if quem == "narrador" else ESTILO.get(quem, "natural")
     best = None
     for k in range(tentativas):
         torch.manual_seed(semente * 100 + k)
         txt = ref.with_suffix(".txt")
-        if quem == "narrador" and txt.exists():  # continua a gravacao de referencia: diccao bem melhor que so com estilo
+        if txt.exists() and ref.stem in (quem, narrador) and (quem == "narrador" or ref.stem == quem):  # continua a gravacao de referencia: diccao bem melhor que so com estilo
             w = modelo().generate(text=voz(texto), prompt_wav_path=str(ref), prompt_text=txt.read_text().strip(), reference_wav_path=str(ref), cfg_value=2.0, inference_timesteps=10)
         else:
             w = modelo().generate(text=f"({est}){voz(texto)}", reference_wav_path=str(ref), cfg_value=2.0, inference_timesteps=10)
@@ -109,12 +117,17 @@ def fala(quem, texto, clima, dst, semente=1, tentativas=4, narrador="narrador"):
 
 
 def cena(case, c, narrador="narrador"):
+    real = case / f"vozes/real/{c['id']}.wav"  # cena que o dono gravou de verdade
+    if real.exists():
+        (case / "assets/voice").mkdir(parents=True, exist_ok=True)
+        (case / f"assets/voice/{c['id']}.wav").write_bytes(real.read_bytes())
+        return []
     tmp = case / "work/partes"
     tmp.mkdir(parents=True, exist_ok=True)
     peda, ruim = [], []
     for quem, texto in partes(c.get("fala_voz") or c["fala"]):
-        minha = MINHAS / f"{quem}.wav"
-        h = hashlib.sha256((minha.read_bytes() if minha.exists() else b"") + json.dumps(["v2", quem, voz(texto), c.get("clima"), c.get("semente", 1), narrador, FILTRO.get(quem), CLIMA.get(c.get("clima")), ESTILO.get(quem)]).encode()).hexdigest()[:12]
+        minha = referencia(quem)
+        h = hashlib.sha256((minha.read_bytes() if minha.parent == MINHAS else b"") + json.dumps(["v2", quem, voz(texto), c.get("clima"), c.get("semente", 1), narrador, FILTRO.get(quem), CLIMA.get(c.get("clima")), ESTILO.get(quem)]).encode()).hexdigest()[:12]
         f, j = tmp / f"{h}.wav", tmp / f"{h}.json"
         if not j.exists():
             e, k = fala(quem, texto, c.get("clima", "acao"), f, c.get("semente", 1), narrador=narrador)
