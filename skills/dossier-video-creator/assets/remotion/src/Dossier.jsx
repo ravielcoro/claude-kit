@@ -115,7 +115,7 @@ const Overlay = ({s, brand}) => {
     {s.kicker && <div style={{font: `34px/1.2 ${T}`, letterSpacing: 4, color: C.ink, marginTop: 40, textShadow: SH}}>{s.kicker}</div>}
   </div>;
   if (st === 'cta' && title) return <div style={{...center, top: 560}}>
-    <Type text={title} cursor from={(s.delay || 0) + 6} style={{font: `${size(title, 117, 820)}px/1.16 ${T}`, color: C.ink, textShadow: SH, padding: '0 40px'}} />
+    <Type text={title} cursor={f >= (s.delay || 0)} from={(s.delay || 0) + 6} style={{font: `${size(title, 117, 820)}px/1.16 ${T}`, color: C.ink, textShadow: SH, padding: '0 40px'}} />
     <Rule from={(s.delay || 0) + 8} style={{margin: '26px 0 40px'}} />
     {s.cta && <div style={{padding: '30px 44px 20px', background: C.button, color: '#fff', font: `54px/1 ${T}`, transform: `scale(${1 + 0.018 * Math.sin(f / 7)})`, opacity: lerp(f, [s.ctaAt, s.ctaAt + 8], [0, 1])}}>{s.cta}</div>}
     {s.support && <div style={{marginTop: 50, font: `36px/1.35 ${T}`, color: C.ink, textShadow: SH, maxWidth: 800, opacity: lerp(f, [s.ctaAt, s.ctaAt + 12], [0, 1])}}>{s.support}</div>}
