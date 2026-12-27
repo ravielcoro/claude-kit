@@ -245,7 +245,7 @@
   },
   {
    "id": "s08",
-   "fala": "Quem conta tudo é esse cabeçudo aí, o Vigia. Um carecão cósmico que assiste a cada desgraça do universo e não ajuda ninguém. Basicamente, você no sofá.",
+   "fala": "Quem conta tudo é esse aí, o Vigia Cabeçudo. Um carecão cósmico que assiste a cada desgraça do universo e não ajuda ninguém. Basicamente, você no sofá.",
    "tomadas": [
     {
      "pg": 3,
@@ -363,7 +363,7 @@
   },
   {
    "id": "s11",
-   "fala": "Mas por que o Deadpool surtou? O cabeçudo volta a fita. Noite, raio, portão de ferro: Asilo Ravenscroft. Lugar ótimo pra levar a sogra.",
+   "fala": "Mas por que o Deadpool surtou? O Vigia Cabeçudo volta a fita. Noite, raio, portão de ferro: Asilo Ravenscroft. Lugar ótimo pra levar a sogra.",
    "tomadas": [
     {
      "pg": 10,
@@ -398,7 +398,7 @@
    "clima": "deboche",
    "texto": "ALGUM TEMPO ANTES",
    "texto_em": "fita.",
-   "fala_tts": "Mas por que o Dédpul surtou? O cabeçudo volta a fita. Noite, raio, portão de ferro: Asilo Rêivenscroft. Lugar ótimo pra levar a sogra."
+   "fala_tts": "Mas por que o Dédpul surtou? O Vigia Cabeçudo volta a fita. Noite, raio, portão de ferro: Asilo Rêivenscroft. Lugar ótimo pra levar a sogra."
   },
   {
    "id": "s12",
@@ -877,7 +877,7 @@
   },
   {
    "id": "s25",
-   "fala": "De volta ao presente. O cabeçudo lamenta, parado, como sempre. E toma um choque. Lembra do negócio roubado? Era uma arma pra derrubar careca desse tamanho.",
+   "fala": "De volta ao presente. O Vigia Cabeçudo lamenta, parado, como sempre. E toma um choque. Lembra do negócio roubado? Era uma arma pra derrubar careca desse tamanho.",
    "tomadas": [
     {
      "pg": 21,
