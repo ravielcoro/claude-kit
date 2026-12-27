@@ -18,9 +18,9 @@ const Media = ({s, bg, style}) => s.kind === 'video'
   ? <OffthreadVideo muted src={staticFile(bg ? s.bg : s.src)} trimBefore={s.trim} style={{...COVER, ...style}} />
   : <Img src={staticFile(bg ? s.bg : s.src)} style={{...COVER, ...style}} />;
 
-const Label = ({s, top}) => {
+const Label = ({s, top, left = 34}) => {
   const f = useCurrentFrame();
-  return s.label ? <div style={{position: 'absolute', left: 34, top, maxWidth: 900, display: 'flex', alignItems: 'center', gap: 12, background: '#0009', padding: '11px 14px 5px', font: `26px/1 ${T}`, letterSpacing: 3, color: C.ink, opacity: lerp(f, [4, 12], [0, 1])}}>
+  return s.label ? <div style={{position: 'absolute', left, top, maxWidth: 900, display: 'flex', alignItems: 'center', gap: 12, background: '#0009', padding: '11px 14px 5px', font: `26px/1 ${T}`, letterSpacing: 3, color: C.ink, opacity: lerp(f, [4, 12], [0, 1])}}>
     <i style={{width: 12, height: 12, borderRadius: 6, background: C.button, marginTop: -6, flex: 'none'}} />{s.label}</div> : null;
 };
 
@@ -44,11 +44,11 @@ const Polaroid = ({s}) => {
 };
 
 // Print de materia: papel inteiro na faixa e marca-texto linha por linha
+const clip = (s) => { const w = Math.min(910, 690 * s.aspect); return [w, w / s.aspect]; };
 const Clipping = ({s}) => {
-  const f = useCurrentFrame();
-  const w = Math.min(980, 700 * s.aspect), h = w / s.aspect;
+  const f = useCurrentFrame(), [w, h] = clip(s);
   return <div style={{position: 'absolute', left: 540 - w / 2, top: BAND.top + BAND.height / 2 - h / 2, width: w, height: h, background: '#fff', boxShadow: '0 20px 70px #000e',
-    transform: `rotate(${lerp(f, [0, 10], [-3, -0.8], {easing: out})}deg) scale(${lerp(f, [0, 10], [1.08, 1], {easing: out}) + f * 0.0005})`}}>
+    transform: `rotate(${lerp(f, [0, 10], [-3, -0.8], {easing: out})}deg) scale(${lerp(f, [0, 10], [1.08, 1], {easing: out}) + Math.min(0.045, f * 0.0004)})`}}>
     <Media s={s} style={{filter: 'sepia(.18) contrast(1.02)'}} />
     {(s.marks || []).map((m, i) => <div key={i} style={{position: 'absolute', left: `${m.x * 100 - 0.6}%`, top: `${m.y * 100 - 0.4}%`, height: `${m.h * 100 + 0.8}%`, width: `${lerp(f, [14 + i * 9, 23 + i * 9], [0, m.w * 100 + 1.2])}%`, background: '#ff6b70', mixBlendMode: 'multiply', opacity: 0.75}} />)}
   </div>;
@@ -65,8 +65,8 @@ const Shot = ({s}) => {
     {s.layout !== 'blur' && <Label s={s} top={150} />}
   </AbsoluteFill>;
   return <AbsoluteFill>
-    <AbsoluteFill style={{transform: 'scale(1.08)'}}><Media s={s} bg /></AbsoluteFill>
-    {s.layout === 'polaroid' ? <Polaroid s={s} /> : s.layout === 'print' ? <><Clipping s={s} /><Label s={s} top={BAND.top - 74} /></> :
+    <AbsoluteFill style={{transform: s.real ? `scale(${1.02 + 0.0006 * f}) translateX(${s.move % 2 ? 8 - f * 0.08 : f * 0.08 - 8}px)` : 'scale(1.08)'}}><Media s={s} bg /></AbsoluteFill>
+    {s.layout === 'polaroid' ? <Polaroid s={s} /> : s.layout === 'print' ? <><Clipping s={s} /><Label s={s} left={540 - clip(s)[0] / 2 + 4} top={Math.min(BAND.top + BAND.height / 2 + clip(s)[1] / 2 + 24, 1340)} /></> :
       <div style={{position: 'absolute', left: 0, right: 0, top: BAND.top, height: BAND.height, overflow: 'hidden', background: '#000', boxShadow: '0 -1px 0 #ffffff1f, 0 1px 0 #ffffff1f'}}>
         <AbsoluteFill style={tf}><Media s={s} style={{objectPosition: s.position}} /></AbsoluteFill>
         <Scan />
@@ -97,7 +97,7 @@ const size = (t, big, w = 846) => Math.min(big, Math.floor(w / Math.max(5, Math.
 
 const Chapter = ({text}) => {
   const f = useCurrentFrame();
-  return <div style={{display: 'flex', alignItems: 'center', gap: 14, font: `30px/1 ${T}`, letterSpacing: 5, color: C.dim, marginBottom: 26, textShadow: SH}}>
+  return <div style={{display: 'flex', alignItems: 'center', gap: 14, font: `36px/1 ${T}`, letterSpacing: 5, color: C.ink, marginBottom: 26, textShadow: SH}}>
     <i style={{width: 16, height: 16, borderRadius: 8, background: C.button, marginTop: -6, opacity: f % 40 < 28 ? 1 : 0.35}} />{text}</div>;
 };
 
@@ -136,13 +136,14 @@ const Overlay = ({s, brand}) => {
   // titulos pequenos: crescem para cima a partir da faixa, sem invadir a imagem
   if (!s.chapter && (!title || ['none', 'stamp'].includes(st))) return null;
   const big = {hook: 150, date: 126, counter: 126, document: 88, fact: 92, list: 66}[st] || 92;
-  const n = s.count && Math.round(lerp(f, [8, 38], [s.count.from ?? 1, s.count.to]));
+  const d = s.delay || 0; // o cartao espera a voz; o capitulo nao
+  const n = s.count && Math.round(lerp(f, [d + 8, d + 38], [s.count.from ?? 1, s.count.to]));
   return <div style={{position: 'absolute', left: SAFE.left, right: SAFE.right, bottom: 1920 - BAND.top + 26, maxHeight: 420}}>
     {s.chapter && <Chapter text={s.chapter} />}
-    {s.kicker && st !== 'none' && <div style={{font: `34px/1 ${T}`, letterSpacing: 4, color: C.ink, textShadow: SH, opacity: lerp(f, [0, 6], [0, 1])}}>{s.kicker}</div>}
-    {title && st !== 'none' && <><Rule style={{margin: '10px 0 24px'}} />
-      {st === 'counter' && s.count ? <div style={{font: `${big}px/1 ${T}`, color: n >= s.count.to ? C.red : C.ink, textShadow: SH}}>{n} {title}</div>
-        : <Type text={title} style={{font: `${size(title, big)}px/1.06 ${T}`, color: C.ink, textShadow: SH}} />}</>}
+    {s.kicker && st !== 'none' && <div style={{font: `34px/1 ${T}`, letterSpacing: 4, color: C.ink, textShadow: SH, opacity: lerp(f, [d, d + 6], [0, 1])}}>{s.kicker}</div>}
+    {title && st !== 'none' && <><Rule from={d + 8} style={{margin: '10px 0 24px'}} />
+      {st === 'counter' && s.count ? <div style={{font: `${big}px/1 ${T}`, color: n >= s.count.to ? C.red : C.ink, textShadow: SH, opacity: lerp(f, [d, d + 6], [0, 1])}}>{n} {title}</div>
+        : <Type text={title} from={d + 6} style={{font: `${size(title, big)}px/1.06 ${T}`, color: C.ink, textShadow: SH}} />}</>}
     {st === 'list' && (s.items || []).map((t, i) => <div key={i} style={{font: `56px/1.35 ${T}`, color: C.ink, textShadow: SH, opacity: lerp(f, [s.itemsAt[i], s.itemsAt[i] + 7], [0, 1])}}>{i + 1}. {t}</div>)}
   </div>;
 };

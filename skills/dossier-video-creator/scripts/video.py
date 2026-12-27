@@ -56,6 +56,22 @@ def prep_image(case, item, pub):
     return dict(kind="image", src=f"{item['id']}.jpg", bg=f"{item['id']}_bg.jpg", aspect=round(im.width / im.height, 4), marks=marks)
 
 
+def backdrops(case, pub):
+    """Fotos reais do caso (midia/fundos) que aparecem escurecidas atras dos recortes de jornal."""
+    from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+    rights, res = rj(case / "midia/direitos.json", {}) or {}, []
+    for f in sorted((case / "midia/fundos").glob("*.jpg")):
+        d = rights.get(f"fundos/{f.name}") or {}
+        if d.get("relacao") != "caso" or len(d.get("prova", "")) < 15 or not d.get("direitos") or not d.get("autor"):
+            die(f"midia/fundos/{f.name}: preencha direitos, autor, relacao=caso e prova em midia/direitos.json (chave fundos/{f.name})")
+        im = ImageOps.fit(Image.open(f).convert("L"), (1188, 2112), Image.LANCZOS, centering=(d.get("foco_x", .5), .5))
+        im = ImageOps.autocontrast(im, cutoff=1).filter(ImageFilter.GaussianBlur(2.2))
+        im = ImageOps.colorize(ImageEnhance.Brightness(im).enhance(.46), "#050404", "#efe6d8")
+        im.save(pub / f"fundo_{f.stem}.jpg", quality=92)
+        res.append((f"fundo_{f.stem}.jpg", f"{d['origem']} ({d['autor']}) {d.get('url', '')}".strip()))
+    return res
+
+
 def prep_video(case, item, pub, sid, start, need):
     """Corta o trecho, tira o audio, corrige a cor e cria a copia desfocada. Repete se o clipe for curto."""
     src = case / item["local_file"]
@@ -106,6 +122,13 @@ def layout_of(s, v):
     return "full" if st == "quote" or v.get("aspect", 1.5) < .75 else "band"
 
 
+def word_at(s, r):
+    """Quadro em que a voz diz a palavra do cartao (entra_na_palavra)."""
+    n = lambda t: re.sub(r"\W", "", t.lower())
+    w = next((w for w in r["words"] if n(w["t"]) == n(s["overlay_word"])), None) or die(f"{s['id']}: a fala nao tem a palavra {s['overlay_word']!r}")
+    return max(0, round((w["at"] - r["start"]) * FPS) - 3)
+
+
 def build(case):
     nar, tm = rj(case / "script/narration.json"), rj(case / "script/timing.json") or die("rode a voz antes")
     man = {x["id"]: x for x in rj(case / "research/media_manifest.json", {"items": []})["items"]}
@@ -114,6 +137,8 @@ def build(case):
     textures(pub)
     fr = lambda s: round(s * FPS)
     scenes, credits, move, keep = [], [], 0, {"grain.png", "stamp.png"}
+    back, nb = backdrops(case, pub), 0
+    keep |= {x[0] for x in back}
     for n, (s, r) in enumerate(zip(nar["scenes"], tm["scenes"])):
         a, b = fr(r["start"]), fr(r["end"])
         dur, vis = b - a, []
@@ -142,6 +167,12 @@ def build(case):
             near = [m for m in marks if abs(m - want) < 24 and m - cut[-1] > 24]
             cut.append(min(near, key=lambda m: abs(m - want)) if near else round(want))
         cut.append(dur)
+        if back and any(v.get("marks") for v in vis):  # um fundo por cena de recorte
+            g, cred = back[nb % len(back)]
+            nb += 1
+            vis = [dict(v, bg=g, real=True) if v.get("marks") else v for v in vis]
+            if cred not in credits:
+                credits.append(cred)
         shots = []
         for i in range(k):
             v = vis[i % len(vis)]
@@ -149,7 +180,7 @@ def build(case):
             if i == 0 and enter == "whip":
                 enter = "flash"  # cada cena e gravada separada: nao ha imagem anterior para empurrar
             lay = layout_of(s, v)
-            again = v["kind"] == "image" and lay in ("band", "full") and not v.get("focus") and (i // len(vis)) % 2 == 1
+            again = v["kind"] == "image" and lay in ("band", "full") and not v.get("focus") and k > len(vis) and (-(-k // len(vis)) - 1 - i // len(vis)) % 2 == 0  # a ultima passada e a mais fechada
             shots.append(dict(v, zoom=1.38 if again else 1, layout=lay, enter=enter, trim=cut[i], **{"from": cut[i], "dur": cut[i + 1] - cut[i], "move": MOVES[s["move"]] if s.get("move") in MOVES else move % 4}))
             move += 1
         caps = [dict(**{"from": max(0, fr(c["a"]) - a - 2), "to": fr(c["b"]) - a - 2}, words=[dict(w, at=max(0, fr(w["at"]) - a - 2)) for w in c["words"]])
@@ -157,8 +188,8 @@ def build(case):
         items = s.get("items") or []
         last = n == len(nar["scenes"]) - 1
         scenes.append(dict(id=s["id"], first=n == 0, dur=dur, style=s["overlay_style"], title=s["on_screen_title"], kicker=s.get("kicker"), chapter=s.get("chapter"), count=s.get("count"),
-                           at=fr(s.get("overlay_at", .9)), items=items, itemsAt=[round(dur * (.12 + .5 * i / max(1, len(items)))) for i in range(len(items))],
-                           cta=s.get("cta"), ctaAt=round(dur * .3), support=nar.get("support_note") if last else None, shots=shots, captions=caps, **{"from": a}))
+                           at=fr(s.get("overlay_at", .9)), delay=word_at(s, r) if s.get("overlay_word") else fr(s.get("overlay_at") or 0), items=items, itemsAt=[round(dur * (.12 + .5 * i / max(1, len(items)))) for i in range(len(items))],
+                           cta=s.get("cta"), ctaAt=min(fr(r["voice_end"]) - a + 12, dur - 40), support=nar.get("support_note") if last else None, shots=shots, captions=caps, **{"from": a}))
     for f in pub.iterdir():
         if f.name not in keep:
             f.unlink()

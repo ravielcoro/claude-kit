@@ -193,7 +193,7 @@ def media(R, case, nar, pr):
                 left = x["duration"] - float((s.get("clip_start") or {}).get(m, 0))
                 if left < need[s["id"]]:
                     soft.append(f"{s['id']}: {m} tem {left:.1f}s para cena de {need[s['id']]:.1f}s, vai repetir")
-            if min(x["width"], x["height"]) < 360:
+            if (x["width"] < 900 if x.get("marks") else min(x["width"], x["height"]) < 360):  # recorte de jornal ocupa a largura da tela
                 bad.append(f"{m}: {x['width']}x{x['height']}, resolucao baixa demais")
             elif x["width"] < 800:
                 soft.append(f"{m}: {x['width']}px de largura, pode ficar borrado")

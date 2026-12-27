@@ -341,6 +341,11 @@
        },
        "botao": {
         "type": "string"
+       },
+       "entra_na_palavra": {
+        "type": "string",
+        "minLength": 1,
+        "description": "O cartao aparece quando a voz diz esta palavra da fala (melhor que entra_em_s)"
        }
       },
       "additionalProperties": false,

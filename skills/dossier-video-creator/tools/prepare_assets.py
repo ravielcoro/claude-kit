@@ -68,13 +68,15 @@ def convert(case):
     man = (rj(case / "research/media_manifest.json") or {"items": []})["items"]
     mood = {i: a.get("clima") or MOOD[a["nome"]] for a in r["atos"] for i in a["cenas"]}
     sc = []
+    # ordem das imagens na cena = ordem dos nomes em midia/ (s10_0_, s10_1_)
+    pos = {hashlib.sha256(p.read_bytes()).hexdigest() + p.stem.split("_")[0]: i for i, p in enumerate(sorted(p for p in (case / "midia").iterdir() if p.is_file()))}
     for x in r["cenas"]:
         k = x["overlay_card"]
-        ids = [m["id"] for m in man if x["id"] in m["scene_ids"] and m["usable_in_render"]]
+        ids = [m["id"] for m in sorted(man, key=lambda m: pos.get(m["sha256"] + x["id"], 9999)) if x["id"] in m["scene_ids"] and m["usable_in_render"]]
         s = dict(id=x["id"], start_s=x["inicio_s"], end_s=x["fim_s"], voiceover_pt=x["fala"], on_screen_title=k.get("titulo", ""), visual_query=x["query_ou_prompt_midia"],
                  overlay_style=STYLE[k["tipo"]], source_refs=x["fontes"], claim_status=STATUS[x["status_factual"]], media_ids=ids, move=x["movimento_camera"],
                  sfx=x["sfx_sugerido"], caption=x["legenda_curta"], label=x["selo_topo"], origin=x["origem_imagem"], media_type=x["tipo_midia"], mood=mood[x["id"]])
-        opt = dict(kicker=k.get("sobretitulo"), items=k.get("itens"), overlay_at=k.get("entra_em_s"), cta=k.get("botao"), chapter=x.get("capitulo"), layout=x.get("layout"),
+        opt = dict(kicker=k.get("sobretitulo"), items=k.get("itens"), overlay_at=k.get("entra_em_s"), overlay_word=k.get("entra_na_palavra"), cta=k.get("botao"), chapter=x.get("capitulo"), layout=x.get("layout"),
                    transition=x.get("transicao"), tts_text=x.get("fala_tts"), hold_s=x.get("pausa_s"), photo_caption=x.get("legenda_foto"),
                    count={"from": k["contagem"]["de"], "to": k["contagem"]["ate"]} if k.get("contagem") else None,
                    focus={i: x["foco"] for i in ids} if x.get("foco") else None, clip_start=old.get(x["id"], {}).get("clip_start"),
@@ -138,13 +140,14 @@ def media(case):
             subprocess.run([sys.executable, str(FETCH), "relate", "--case", str(case), "--ids", i, "--type", "caso", "--proof", d.get("prova", "")], check=True)
         new += 1
     wj(f, rights)
-    # rotulo de cada imagem = selo_topo da cena
+    # rotulo de cada imagem = "selo" em direitos.json, senao o selo_topo da cena
+    selo = {hashlib.sha256((case / "midia" / k).read_bytes()).hexdigest(): v["selo"] for k, v in rights.items() if v.get("selo") and (case / "midia" / k).exists()}
     mf = case / "research/media_manifest.json"
     if mf.exists():
         m = rj(mf)
         for x in m["items"]:
             if x["scene_ids"] and x["scene_ids"][0] in ids and not x.get("label"):
-                x["label"] = ids[x["scene_ids"][0]]["selo_topo"]
+                x["label"] = selo.get(x["sha256"]) or ids[x["scene_ids"][0]]["selo_topo"]
         wj(mf, m)
     convert(case)
     miss = missing(case)

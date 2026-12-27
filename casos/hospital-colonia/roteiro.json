@@ -289,6 +289,7 @@
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
     "h01",
+    "32497",
     "g01"
    ],
    "movimento_camera": "fechar",
@@ -335,7 +336,7 @@
    "legenda_curta": "Hospital Colônia de Barbacena",
    "selo_topo": "ARQUIVO PÚBLICO MINEIRO · SEM DATA",
    "overlay_card": {
-    "tipo": "titulo",
+    "tipo": "fato",
     "titulo": "HOSPITAL COLÔNIA",
     "sobretitulo": "BARBACENA · MINAS GERAIS"
    },
@@ -441,7 +442,7 @@
     "tipo": "fato",
     "titulo": "(indigentes)",
     "sobretitulo": "ANOTAÇÃO DO ARQUIVO",
-    "entra_em_s": 5.2
+    "entra_na_palavra": "Indigentes"
    },
    "tipo_midia": "doc",
    "query_ou_prompt_midia": [
@@ -522,11 +523,12 @@
    "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
     "tipo": "data",
-    "titulo": "14 de abril, 1961",
+    "titulo": "14/04/1961",
     "sobretitulo": "DIÁRIO DA TARDE"
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
+    "32480",
     "g10"
    ],
    "movimento_camera": "recuar",
@@ -582,6 +584,7 @@
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
+    "32474",
     "g12"
    ],
    "movimento_camera": "aproximar",
@@ -605,12 +608,13 @@
    "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
     "tipo": "fato",
-    "titulo": "quase 1.900 corpos",
-    "sobretitulo": "17 FACULDADES · 1969 A 1981",
-    "entra_em_s": 3
+    "titulo": "quase 1.900",
+    "sobretitulo": "CORPOS · 17 FACULDADES · 1969–1981",
+    "entra_na_palavra": "quase"
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
+    "h02",
     "g13"
    ],
    "movimento_camera": "fechar",
@@ -708,8 +712,8 @@
    "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
     "tipo": "contador",
-    "titulo": "mil mortes",
-    "sobretitulo": "ESTIMATIVA",
+    "titulo": "mil",
+    "sobretitulo": "MORTES · ESTIMATIVA",
     "contagem": {
      "de": 1,
      "ate": 60
@@ -742,10 +746,11 @@
     "tipo": "fato",
     "titulo": "24 mil",
     "sobretitulo": "DE 40 MIL · 1942 A 2020",
-    "entra_em_s": 6
+    "entra_na_palavra": "24"
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
+    "h01",
     "g18"
    ],
    "movimento_camera": "fechar",
@@ -768,7 +773,7 @@
    "selo_topo": "ARQUIVO PÚBLICO MINEIRO · SEM DATA",
    "overlay_card": {
     "tipo": "final",
-    "titulo": "Você conhecia essa história?",
+    "titulo": "Quantos deles ainda não têm nome?",
     "botao": "COMENTA AQUI"
    },
    "tipo_midia": "foto",
@@ -782,6 +787,7 @@
    "origem_imagem": "caso",
    "status_factual": "texto_editorial",
    "fontes": [],
+   "layout": "full",
    "pausa_s": 2.5,
    "id": "s19",
    "inicio_s": 136.5,
