@@ -73,11 +73,11 @@ def script(case):
     real = [s for s in sc if s["overlay_style"] not in ("title_card", "cta")]
     if not nar.get("fiction") and any("origin" in s for s in sc):
         own = sum(s.get("origin") == "caso" for s in real)
-        R.add("Imagem", "Imagens do proprio caso", own >= .7 * len(real), f"{own} de {len(real)} cenas pedem imagem do caso, minimo 70%. Sem material real suficiente, troque de caso ou peca ao usuario")
+        R.add("Imagem", "Imagens do proprio caso", own >= .9 * len(real), f"{own} de {len(real)} cenas pedem imagem do caso, minimo 90%. Sem material real suficiente, troque de caso ou peca ao usuario")
         # padrao pedido pelo usuario: recorte de jornal e video de verdade, foto generica so de apoio
         press = sum(s.get("media_type") in ("print", "doc") and s.get("origin") == "caso" for s in real)
         clips = sum(s.get("media_type") == "video" for s in real)
-        R.add("Imagem", "Jornal, manchete e documento", press >= .25 * len(real), f"{press} de {len(real)} cenas com material do caso, minimo 25%")
+        R.add("Imagem", "Jornal, manchete e documento", press >= .4 * len(real), f"{press} de {len(real)} cenas com material do caso, minimo 40%")
         R.add("Imagem", "Video de verdade", clips >= .2 * len(real), f"{clips} de {len(real)} cenas, minimo 20%" + (f". Excecao: {nar['video_exception']}" if nar.get("video_exception") else ""), bool(nar.get("video_exception")))
     # leitura critica: programa nao julga historia, entao quem revisa assina com nota e motivo
     rv = rj(case / "script/review.json", {}) or {}
@@ -205,7 +205,7 @@ def media(R, case, nar, pr):
         lack = [s["id"] for s in nar["scenes"] if s.get("media_type") == "video" and not any(x.get("kind") == "video" for x in kind[s["id"]])]
         R.add("Imagens", "Cena de video tem video", not lack, "sem arquivo de video: " + ", ".join(lack) if lack else "ok")
         stock = {x["id"] for v in kind.values() for x in v if x.get("provider") == "openimages"}
-        R.add("Imagens", "Foto de banco generico", len(stock) <= 2, f"{len(stock)} no video, maximo 2")
+        R.add("Imagens", "Foto de banco generico", len(stock) <= 1, f"{len(stock)} no video, maximo 1")
     R.add("Imagens", "Nada aleatorio passando por real", not fake, "; ".join(dict.fromkeys(fake)) or "ok")
     R.add("Imagens", "Arquivos integros", not bad, "; ".join(dict.fromkeys(bad)) or "todos abrem")
     R.add("Imagens", "Qualidade", not soft, "; ".join(dict.fromkeys(soft)) or "ok", True)

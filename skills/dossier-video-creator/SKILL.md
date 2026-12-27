@@ -34,9 +34,10 @@ Reprovou, conserte a causa e rode de novo a etapa barata. Não preencha nota nem
 ## Fluxo
 
 1. **Criar.** `$X novo <caso>`. Na primeira vez, `python3 scripts/dossier.py install --case assets/<caso>`.
-2. **Pesquisar fatos e imagens juntos.** Siga a skill `press-archive-research`. Caso recente ou sem julgamento: avise antes de escrever. Liste as imagens reais **do caso** que existem. Se não cobrirem 70% das cenas, diga ao usuário o que falta ou sugira outro caso.
+2. **Pesquisar fatos e imagens juntos.** Siga a skill `press-archive-research`. Caso recente ou sem julgamento: avise antes de escrever. Liste as imagens reais **do caso** que existem. Se não cobrirem 90% das cenas, diga ao usuário o que falta ou sugira outro caso.
 3. **Escrever.** Assuma o papel de `prompts/roteirista-dossie.md`, leia `references/roteiro.md` e grave `assets/<caso>/roteiro.json`.
 4. **Revisar.** `$X roteiro <caso>`. O programa confere fontes, gancho, frases prontas, virada, pergunta e imagens. Depois leia o roteiro como quem nunca ouviu falar do caso e preencha nota e motivo em `script/review.json`. Abaixo de 8, reescreva em vez de subir a nota. Mudou a fala, a ficha zera.
+   **Redação.** Antes do ok, passe o caso pelo agente `editor-manchetes` (com o texto integral das matérias) e depois pelo `narrador-jornalista`, ambos em `agents/` do kit. Confira cada mudança contra a fonte, aplique e rode `$X roteiro <caso>` de novo.
 5. **Ok do usuário.** Mostre `script/script_draft.md`. Aprovou, `$X roteiro <caso> --ok`.
 6. **Mídia.** Ponha arquivos em `midia/` com o id da cena no nome (`s03_fachada.jpg`), rode `$X assets <caso>` e preencha `midia/direitos.json`: direitos, origem, `relacao` (`caso` ou `referencia`) e `prova`. `$X assets <caso> --buscar` procura foto livre. **Olhe** `research/contact_sheet.html` e tire o que não combina.
 7. **Ensaio barato.** `$X voz <caso> --rascunho` narra tudo em segundos com voz provisória. `$X preview <caso>` mostra 20 s em 720p e `$X check <caso>` faz o ensaio geral. Conserte tudo aqui.
@@ -60,7 +61,7 @@ O render grava por cena e reaproveita as que não mudaram.
 - Não mostre corpo, violência explícita, método de suicídio nem rosto de menor. Trate a vítima pelo nome, com respeito.
 - Só foto ou vídeo real. Sem desenho, sem imagem gerada de pessoa ou documento.
 - Imagem aleatória é proibida: ou é do caso, com prova, ou é referência pontual com selo IMAGEM ILUSTRATIVA.
-- Caso real leva no mínimo 25% das cenas com jornal, manchete ou documento e 20% com vídeo. Foto de banco genérico, no máximo 2.
+- Caso real leva no mínimo 40% das cenas com jornal, manchete ou documento e 20% com vídeo. Foto de banco genérico, no máximo 1. Use o máximo de manchetes e recortes grifados que a apuração permitir.
 - Foto de pessoa real, só se o usuário anexar.
 - Trecho de TV ou de outro canal só entra se o usuário anexar e assumir o risco. Etiqueta com o nome da emissora não é autorização.
 - Menor apontado como autor não pode ser identificado (ECA, art. 143): recuse o caso ou conte sem nome, rosto, família e endereço.

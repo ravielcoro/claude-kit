@@ -66,6 +66,8 @@ def main():
     if a.cmd == "approve-look":
         return review.approve_look(case)
     if a.cmd == "approve":
+        if not review.script_gate(case):
+            die("roteiro reprovado na revisao: corrija antes de aprovar")
         st.approve(case, "usuario")
         return print("Roteiro aprovado")
     if a.auto and not st.approved(case):

@@ -6,7 +6,7 @@
  "ficcao": false,
  "tom": "sóbrio, respeitoso, sem espetáculo",
  "cautela": "alta",
- "duracao_alvo_s": 110,
+ "duracao_alvo_s": 144,
  "legenda_modo": "fala",
  "hook": {
   "texto": "Em maio de 2026, quatorze idosos saíram deste hospital.",
@@ -72,9 +72,9 @@
  ],
  "excecao_video": "Nao ha filme livre do hospital; o caso usa fotos do Arquivo Publico Mineiro e materias reais",
  "narracao": {
-  "palavras": 239,
-  "wpm": 130,
-  "duracao_estimada_s": 109.9
+  "palavras": 303,
+  "wpm": 126,
+  "duracao_estimada_s": 143.8
  },
  "fontes": [
   {
@@ -205,7 +205,7 @@
   },
   {
    "id": "a9",
-   "afirmacao": "De 1961 a 1979, 18 anos até as novas denúncias",
+   "afirmacao": "Por 18 anos nenhum outro jornalista entrou",
    "status": "fato_confirmado",
    "fontes": [
     "f6"
@@ -222,7 +222,7 @@
   },
   {
    "id": "a11",
-   "afirmacao": "105 corpos vendidos a uma faculdade entre 1971 e 1975, a 50 cruzeiros novos",
+   "afirmacao": "Pelo menos 105 corpos vendidos a uma faculdade entre 1971 e 1975, a 50 cruzeiros novos",
    "status": "alegacao_nao_concluida",
    "fontes": [
     "f2",
@@ -232,7 +232,7 @@
   },
   {
    "id": "a12",
-   "afirmacao": "Feluma não antecipa conclusões e apresentará defesa no processo",
+   "afirmacao": "Feluma diz que não foi citada, não antecipa conclusões e apresentará defesa no processo",
    "status": "alegacao_nao_concluida",
    "fontes": [
     "f2",
@@ -260,6 +260,14 @@
    "de_quem": "estimativa repetida pela imprensa"
   },
   {
+   "id": "a16",
+   "afirmacao": "Quase 1.900 corpos vendidos a 17 faculdades entre 1969 e 1981, segundo dados citados pelo jornal",
+   "status": "fato_confirmado",
+   "fontes": [
+    "f2"
+   ]
+  },
+  {
    "id": "a15",
    "afirmacao": "24 mil mortes entre 1942 e 2020, 40 mil internados",
    "status": "fato_confirmado",
@@ -272,15 +280,16 @@
  "em_aberto": "O número real de mortos",
  "cenas": [
   {
-   "fala": "Em maio de 2026, quatorze idosos saíram deste hospital. Eles moraram ali, em média, por 49 anos.",
-   "legenda_curta": "49 anos lá dentro",
+   "fala": "Em maio de 2026, quatorze idosos saíram deste hospital. Eles viveram internados, em média, 49 anos.",
+   "legenda_curta": "49 anos internados",
    "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
     "tipo": "nenhum"
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
-    "p1 manchete"
+    "h01",
+    "g01"
    ],
    "movimento_camera": "fechar",
    "sfx_sugerido": [
@@ -291,20 +300,21 @@
    "fontes": [
     "a1"
    ],
+   "pausa_s": 0.6,
    "id": "s01",
    "inicio_s": 0,
    "fim_s": 7.5
   },
   {
    "fala": "Três deles entraram antes de completar 15 anos.",
-   "legenda_curta": "Entraram ainda adolescentes",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "legenda_curta": "Antes dos 15 anos",
+   "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
     "tipo": "nenhum"
    },
-   "tipo_midia": "foto",
+   "tipo_midia": "print",
    "query_ou_prompt_midia": [
-    "32496"
+    "g02"
    ],
    "movimento_camera": "aproximar",
    "sfx_sugerido": [
@@ -315,14 +325,15 @@
    "fontes": [
     "a2"
    ],
+   "pausa_s": 0.8,
    "id": "s02",
    "inicio_s": 7.5,
-   "fim_s": 11.2
+   "fim_s": 11.7
   },
   {
    "fala": "Este é o Hospital Colônia de Barbacena.",
    "legenda_curta": "Hospital Colônia de Barbacena",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "selo_topo": "ARQUIVO PÚBLICO MINEIRO · SEM DATA",
    "overlay_card": {
     "tipo": "titulo",
     "titulo": "HOSPITAL COLÔNIA",
@@ -341,13 +352,13 @@
    ],
    "pausa_s": 1.2,
    "id": "s03",
-   "inicio_s": 11.2,
-   "fim_s": 15.2
+   "inicio_s": 11.7,
+   "fim_s": 15.7
   },
   {
-   "fala": "A casa abriu em 1903. Oito anos depois, virou o primeiro hospital psiquiátrico público de Minas.",
+   "fala": "Abriu em 1903, como sanatório. Em 1911, já era o Hospital Colônia, o primeiro hospital psiquiátrico público de Minas.",
    "legenda_curta": "Aberto em 1903",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "selo_topo": "ARQUIVO PÚBLICO MINEIRO · SEM DATA",
    "overlay_card": {
     "tipo": "data",
     "titulo": "1903",
@@ -368,14 +379,15 @@
     "a3"
    ],
    "capitulo": "A FACHADA",
+   "pausa_s": 0.3,
    "id": "s04",
-   "inicio_s": 15.2,
-   "fim_s": 22.3
+   "inicio_s": 15.7,
+   "fim_s": 24.3
   },
   {
-   "fala": "Nas fotos oficiais, tudo é limpo. Mesa posta, com flores.",
+   "fala": "Nas fotos oficiais, tudo é limpo. A mesa está posta. Com flores.",
    "legenda_curta": "A versão oficial",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "selo_topo": "ARQUIVO PÚBLICO MINEIRO · SEM DATA",
    "overlay_card": {
     "tipo": "nenhum"
    },
@@ -390,14 +402,15 @@
    "fontes": [
     "a4"
    ],
+   "pausa_s": 0.4,
    "id": "s05",
-   "inicio_s": 22.3,
-   "fim_s": 26.9
+   "inicio_s": 24.3,
+   "fim_s": 30.0
   },
   {
-   "fala": "Um depósito cheio de batatas. Sala de cirurgia pronta.",
+   "fala": "O depósito, cheio de batatas. A sala de cirurgia, pronta.",
    "legenda_curta": "Comida e sala pronta",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "selo_topo": "ARQUIVO PÚBLICO MINEIRO · SEM DATA",
    "overlay_card": {
     "tipo": "nenhum"
    },
@@ -415,18 +428,20 @@
    "fontes": [
     "a4"
    ],
+   "pausa_s": 0.4,
    "id": "s06",
-   "inicio_s": 26.9,
-   "fim_s": 31.1
+   "inicio_s": 30.0,
+   "fim_s": 34.8
   },
   {
-   "fala": "Repare na legenda deste prédio: pavilhão de indigentes.",
-   "legenda_curta": "Pavilhão de indigentes",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "fala": "No arquivo do Estado, este prédio tem nome: Antônio Carlos. E, entre parênteses, uma palavra. Indigentes.",
+   "legenda_curta": "Entre parênteses: indigentes",
+   "selo_topo": "ARQUIVO PÚBLICO MINEIRO · SEM DATA",
    "overlay_card": {
     "tipo": "fato",
-    "titulo": "indigentes",
-    "sobretitulo": "ANOTAÇÃO DA FOTO"
+    "titulo": "(indigentes)",
+    "sobretitulo": "ANOTAÇÃO DO ARQUIVO",
+    "entra_em_s": 5.2
    },
    "tipo_midia": "doc",
    "query_ou_prompt_midia": [
@@ -441,22 +456,22 @@
    "fontes": [
     "a5"
    ],
+   "pausa_s": 0.9,
    "id": "s07",
-   "inicio_s": 31.1,
-   "fim_s": 34.8
+   "inicio_s": 34.8,
+   "fim_s": 42.5
   },
   {
-   "fala": "Em abril de 1961, um fotógrafo entrou. Luiz Alfredo, da revista O Cruzeiro, ficou seis horas lá dentro.",
+   "fala": "Em abril de 1961, um fotógrafo entrou. Luiz Alfredo, da revista O Cruzeiro. Ficou seis horas lá dentro.",
    "legenda_curta": "Seis horas lá dentro",
    "selo_topo": "TRIBUNA DE MINAS",
    "overlay_card": {
-    "tipo": "ficha",
-    "titulo": "Luiz Alfredo",
-    "sobretitulo": "FOTÓGRAFO · O CRUZEIRO"
+    "tipo": "nenhum"
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
-    "p3 manchete"
+    "h03",
+    "g08"
    ],
    "movimento_camera": "aproximar",
    "sfx_sugerido": [
@@ -468,14 +483,15 @@
     "a6"
    ],
    "capitulo": "1961",
+   "pausa_s": 0.4,
    "id": "s08",
-   "inicio_s": 34.8,
-   "fim_s": 42.8
+   "inicio_s": 42.5,
+   "fim_s": 50.7
   },
   {
-   "fala": "Ele disse: “Aqui era um campo de concentração”.",
+   "fala": "Em 2015, ele voltou ao hospital e disse: “Aqui era um campo de concentração”.",
    "legenda_curta": "“Um campo de concentração”",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "selo_topo": "ARQUIVO PÚBLICO MINEIRO · SEM DATA",
    "overlay_card": {
     "tipo": "citacao",
     "titulo": "“Aqui era um campo de concentração.”",
@@ -495,23 +511,19 @@
     "a7"
    ],
    "layout": "full",
+   "pausa_s": 1,
    "id": "s09",
-   "inicio_s": 42.8,
-   "fim_s": 46.5
+   "inicio_s": 50.7,
+   "fim_s": 57.6
   },
   {
-   "fala": "O Diário da Tarde estampou cinco palavras: fome, doença, desolação, pavor e morte.",
+   "fala": "Ainda em 1961, o Diário da Tarde abriu a manchete com cinco palavras: fome, doença, desolação, pavor e morte.",
    "legenda_curta": "Cinco palavras na manchete",
    "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
-    "tipo": "lista",
-    "titulo": "a manchete",
-    "sobretitulo": "DIÁRIO DA TARDE, 14/04/1961",
-    "itens": [
-     "fome, doença",
-     "desolação, pavor",
-     "e morte"
-    ]
+    "tipo": "data",
+    "titulo": "14 de abril, 1961",
+    "sobretitulo": "DIÁRIO DA TARDE"
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
@@ -526,27 +538,28 @@
    "fontes": [
     "a8"
    ],
+   "pausa_s": 0.8,
    "id": "s10",
-   "inicio_s": 46.5,
-   "fim_s": 52.3
+   "inicio_s": 57.6,
+   "fim_s": 66.5
   },
   {
-   "fala": "E nada fechou. Passaram-se 18 anos.",
-   "legenda_curta": "18 anos depois",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "fala": "O hospital seguiu aberto. Segundo a Tribuna de Minas, por 18 anos, nenhum outro jornalista conseguiu entrar.",
+   "legenda_curta": "18 anos de portas fechadas",
+   "selo_topo": "TRIBUNA DE MINAS",
    "overlay_card": {
     "tipo": "contador",
     "titulo": "anos",
-    "sobretitulo": "DEPOIS DA DENÚNCIA",
+    "sobretitulo": "SEM OUTRO JORNALISTA",
     "contagem": {
      "de": 1,
      "ate": 18
     }
    },
-   "tipo_midia": "foto",
+   "tipo_midia": "print",
    "query_ou_prompt_midia": [
     "32495",
-    "32484"
+    "g11"
    ],
    "movimento_camera": "deslizar",
    "sfx_sugerido": [],
@@ -555,12 +568,13 @@
    "fontes": [
     "a9"
    ],
+   "pausa_s": 0.7,
    "id": "s11",
-   "inicio_s": 52.3,
-   "fim_s": 55.6
+   "inicio_s": 66.5,
+   "fim_s": 74.5
   },
   {
-   "fala": "Em 1979, o psiquiatra italiano Franco Basaglia visitou o lugar. A comparação dele foi a mesma: campo de concentração.",
+   "fala": "Em 1979, o psiquiatra italiano Franco Basaglia visitou o lugar. E fez a mesma comparação: campo de concentração.",
    "legenda_curta": "A mesma comparação",
    "selo_topo": "TRIBUNA DE MINAS",
    "overlay_card": {
@@ -568,7 +582,7 @@
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
-    "p4 manchete"
+    "g12"
    ],
    "movimento_camera": "aproximar",
    "sfx_sugerido": [
@@ -580,44 +594,51 @@
     "a10"
    ],
    "capitulo": "1979",
+   "pausa_s": 0.6,
    "id": "s12",
-   "inicio_s": 55.6,
-   "fim_s": 64.0
+   "inicio_s": 74.5,
+   "fim_s": 82.8
   },
   {
-   "fala": "Só que o pior não acabava com a morte.",
-   "legenda_curta": "E depois da morte?",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "fala": "Mas a história não acabava com a morte. O jornal Estado de Minas cita quase 1.900 corpos vendidos a 17 faculdades.",
+   "legenda_curta": "Quase 1.900 corpos",
+   "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
-    "tipo": "nenhum"
+    "tipo": "fato",
+    "titulo": "quase 1.900 corpos",
+    "sobretitulo": "17 FACULDADES · 1969 A 1981",
+    "entra_em_s": 3
    },
-   "tipo_midia": "foto",
+   "tipo_midia": "print",
    "query_ou_prompt_midia": [
-    "32479"
+    "g13"
    ],
    "movimento_camera": "fechar",
    "sfx_sugerido": [
     "tensao"
    ],
    "origem_imagem": "caso",
-   "status_factual": "texto_editorial",
-   "fontes": [],
+   "status_factual": "fato_confirmado",
+   "fontes": [
+    "a16"
+   ],
+   "capitulo": "OS CORPOS",
+   "pausa_s": 0.9,
    "id": "s13",
-   "inicio_s": 64.0,
-   "fim_s": 68.2
+   "inicio_s": 82.8,
+   "fim_s": 93.0
   },
   {
-   "fala": "Segundo o Ministério Público Federal, uma faculdade comprou 105 corpos de internos. Preço de cada um: 50 cruzeiros novos.",
-   "legenda_curta": "105 corpos, 50 cruzeiros cada",
+   "fala": "Segundo o Ministério Público Federal, pelo menos 105 foram para uma única faculdade. O preço de cada corpo: 50 cruzeiros novos.",
+   "legenda_curta": "Pelo menos 105 corpos",
    "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
-    "tipo": "fato",
-    "titulo": "50 cruzeiros",
-    "sobretitulo": "POR CORPO, SEGUNDO O MPF"
+    "tipo": "nenhum"
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
-    "p2 manchete"
+    "g14",
+    "g14b"
    ],
    "movimento_camera": "fechar",
    "sfx_sugerido": [
@@ -628,13 +649,13 @@
    "fontes": [
     "a11"
    ],
-   "capitulo": "OS CORPOS",
+   "pausa_s": 1.2,
    "id": "s14",
-   "inicio_s": 68.2,
-   "fim_s": 76.6
+   "inicio_s": 93.0,
+   "fim_s": 102.9
   },
   {
-   "fala": "O processo é de agosto de 2026. Segundo a faculdade, a defesa será feita na Justiça, sem antecipar conclusões.",
+   "fala": "O caso foi parar na Justiça em 2026. Segundo a faculdade, ela ainda não tinha sido citada, não antecipa conclusões e vai se defender no processo.",
    "legenda_curta": "A faculdade responde",
    "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
@@ -642,6 +663,7 @@
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
+    "h02",
     "g15"
    ],
    "movimento_camera": "deslizar",
@@ -651,12 +673,13 @@
    "fontes": [
     "a12"
    ],
+   "pausa_s": 0.4,
    "id": "s15",
-   "inicio_s": 76.6,
-   "fim_s": 85.0
+   "inicio_s": 102.9,
+   "fim_s": 114.5
   },
   {
-   "fala": "Outra universidade, a UFMG, reconheceu a prática. E pediu desculpas em público.",
+   "fala": "Outra instituição, a UFMG, reconheceu a prática. E pediu desculpas em público.",
    "legenda_curta": "A UFMG pediu desculpas",
    "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
@@ -673,27 +696,28 @@
    "fontes": [
     "a13"
    ],
+   "pausa_s": 0.5,
+   "fala_tts": "Outra instituição, a u efe eme gê, reconheceu a prática. E pediu desculpas em público.",
    "id": "s16",
-   "inicio_s": 85.0,
-   "fim_s": 90.4
+   "inicio_s": 114.5,
+   "fim_s": 120.2
   },
   {
-   "fala": "Quantos morreram? Segundo a estimativa mais repetida, 60 mil.",
+   "fala": "Quantos morreram? Segundo a estimativa que a imprensa repete, 60 mil.",
    "legenda_curta": "60 mil?",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
     "tipo": "contador",
     "titulo": "mil mortes",
-    "sobretitulo": "A ESTIMATIVA MAIS REPETIDA",
+    "sobretitulo": "ESTIMATIVA",
     "contagem": {
      "de": 1,
      "ate": 60
     }
    },
-   "tipo_midia": "foto",
+   "tipo_midia": "print",
    "query_ou_prompt_midia": [
-    "32494",
-    "32473"
+    "g17"
    ],
    "movimento_camera": "aproximar",
    "sfx_sugerido": [
@@ -705,18 +729,20 @@
     "a14"
    ],
    "capitulo": "O NÚMERO",
+   "pausa_s": 0.6,
    "id": "s17",
-   "inicio_s": 90.4,
-   "fim_s": 94.6
+   "inicio_s": 120.2,
+   "fim_s": 125.6
   },
   {
-   "fala": "Mas o jornal Estado de Minas publicou outra conta: cerca de 24 mil mortes, entre 1942 e 2020.",
-   "legenda_curta": "24 mil, em outro período",
+   "fala": "Mas o Estado de Minas também publicou outra conta. Entre 1942 e 2020, passaram por ali 40 mil pessoas. Cerca de 24 mil morreram.",
+   "legenda_curta": "24 mil, de 1942 a 2020",
    "selo_topo": "ESTADO DE MINAS",
    "overlay_card": {
     "tipo": "fato",
     "titulo": "24 mil",
-    "sobretitulo": "ENTRE 1942 E 2020"
+    "sobretitulo": "DE 40 MIL · 1942 A 2020",
+    "entra_em_s": 6
    },
    "tipo_midia": "print",
    "query_ou_prompt_midia": [
@@ -731,22 +757,23 @@
    "fontes": [
     "a15"
    ],
+   "pausa_s": 0.6,
    "id": "s18",
-   "inicio_s": 94.6,
-   "fim_s": 102.6
+   "inicio_s": 125.6,
+   "fim_s": 136.5
   },
   {
    "fala": "Nem o número de mortos é certo. Quantos deles ainda não têm nome?",
    "legenda_curta": "Quantos ainda sem nome?",
-   "selo_topo": "ARQUIVO PÚBLICO MINEIRO",
+   "selo_topo": "ARQUIVO PÚBLICO MINEIRO · SEM DATA",
    "overlay_card": {
     "tipo": "final",
-    "titulo": "Você já tinha ouvido falar disso?",
+    "titulo": "Você conhecia essa história?",
     "botao": "COMENTA AQUI"
    },
    "tipo_midia": "foto",
    "query_ou_prompt_midia": [
-    "32500"
+    "32496"
    ],
    "movimento_camera": "recuar",
    "sfx_sugerido": [
@@ -757,8 +784,8 @@
    "fontes": [],
    "pausa_s": 2.5,
    "id": "s19",
-   "inicio_s": 102.6,
-   "fim_s": 109.9
+   "inicio_s": 136.5,
+   "fim_s": 143.8
   }
  ]
 }
