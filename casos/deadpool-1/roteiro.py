@@ -9,7 +9,7 @@ c("s01", "O Deadpool despirocou de vez. Foram tratar a cabeça dele, e agora ele
   [t(8, 385, 0, 400, 420), t(13, 395, 640, 240, 340, na="foram"), t(20, 225, 20, 560, 995, na="e agora", entra="flash"), t(22, 610, 425, 300, 245, na="e vai", entra="flash")], clima="acao", sfx=["impacto"], texto="DESPIROCOU!", texto_em="despirocou")
 c("s02", "Do Quarteto Fantástico, só sobrou a Sue, a Mulher Invisível. Mas o sangue espirrou nela. E sangue não fica invisível.",
   [t(7, 65, 1005, 900, 480), t(8, 745, 470, 270, 380), t(8, 563, 860, 297, 305)], clima="acao")
-c("s03", "Ele tá queimado, de espada quebrada, e ainda faz piada com a cor dela. É um monstro. Mas com timing.",
+c("s03", "Ele tá todo torrado, de espada quebrada, e ainda avisa que vermelho não combina com ela. É um monstro. Mas com timing.",
   [t(8, 160, 8, 480, 412), t(8, 65, 1195, 300, 298)], clima="acao")
 c("s04", "Só que mexer com a Sue é burrice. Ela mira na cabeça dele. E... pop.", pausa=.5, tomadas=[t(9, 380, 70, 280, 255), t(8, 535, 1235, 400, 310), t(9, 300, 338, 400, 205, entra="flash", na="pop.")], clima="acao")
 c("s05", "Pronto. Morreu. Fim do vídeo, curte aí e valeu.",
@@ -18,15 +18,15 @@ c("s06", "Mentira. O Deadpool se cura de tudo, até de ficar sem cabeça. Ele le
   [t(9, 530, 648, 440, 480), t(10, 270, 70, 270, 235, na="levanta"), t(10, 375, 76, 135, 130, na="nunca")], clima="acao", pausa=.3)
 c("s07", "Deadpool Mata o Universo Marvel, edição um. O título já é o spoiler.",
   [t(1, 50, 70, 930, 960), t(1, 560, 610, 390, 690)], clima="acao", sfx=["impacto"])
-c("s08", "Quem conta tudo é o Vigia. Um careca cósmico que assiste a cada desgraça do universo e não ajuda ninguém. Basicamente, você no sofá.",
+c("s08", "Quem conta tudo é esse cabeçudo aí, o Vigia. Um carecão cósmico que assiste a cada desgraça do universo e não ajuda ninguém. Basicamente, você no sofá.",
   [t(3, 10, 10, 420, 710), t(3, 330, 730, 330, 270), t(3, 0, 1010, 560, 540, na="basicamente,")], clima="deboche")
-c("s09", "Ele mostra a base do Quarteto. O Coisa virou entulho. O Senhor Fantástico tá morrendo no colo da Sue. E as crianças? Mandadas pra Zona Negativa, sem passagem de volta.",
+c("s09", "O cabeçudo mostra a base do Quarteto. O Coisa virou entulho. O Senhor Fantástico tá esticadão, morrendo no colo da Sue. E as crianças? Mandadas pra Zona Negativa, sem passagem de volta.",
   [t(4, 60, 480, 930, 480, mov="direita"), t(4, 700, 995, 260, 260, na="senhor"), t(5, 400, 540, 230, 260, na="crianças?"), t(5, 300, 1060, 420, 205, na="sem")], clima="drama")
 c("s10", "Antes de morrer, o marido avisa: roubaram um negócio do laboratório. Guarda isso, que volta.",
   [t(5, 0, 1270, 720, 225), t(5, 700, 595, 260, 190), t(5, 250, 240, 330, 250, na="guarda")], clima="drama")
-c("s11", "Mas por que o Deadpool surtou? O Vigia volta a fita. Noite, raio, portão de ferro: Asilo Ravenscroft. Lugar ótimo.",
+c("s11", "Mas por que o Deadpool surtou? O cabeçudo volta a fita. Noite, raio, portão de ferro: Asilo Ravenscroft. Lugar ótimo pra levar a sogra.",
   [t(10, 550, 335, 250, 165), t(10, 90, 460, 400, 260, na="noite,"), t(19, 370, 55, 380, 230, na="lugar")], clima="deboche", texto="ALGUM TEMPO ANTES", texto_em="fita.")
-c("s12", "Os X-Men levam ele pra lá, amarrado numa maca. O Professor Xavier acha que é tratamento. O Wolverine acha que vai dar ruim. Adivinha quem tinha razão.",
+c("s12", "Os X-Men largam ele lá, amarrado numa maca, igual encomenda. O Professor Xavier, outro careca, acha que é tratamento. O Wolverine acha que vai dar ruim. Adivinha quem tinha razão.",
   [t(11, 255, 350, 420, 260), t(11, 60, 930, 180, 280, na="professor"), t(11, 485, 355, 150, 245, na="wolverine"), t(11, 455, 1000, 230, 215, na="adivinha")], clima="deboche")
 c("s13", "Esse é o doutor Brighton. Oclinho redondo, cavanhaque, sorriso de quem vende curso.",
   [t(12, 640, 450, 320, 355), t(15, 393, 545, 244, 285, na="sorriso")], clima="deboche", texto="VENDE CURSO", texto_em="curso.")
@@ -42,9 +42,9 @@ c("s18", "No meio dos cacos, aparece uma voz nova. Vermelha. Calminha. Olá, Wad
   [t(16, 510, 120, 310, 385), t(16, 575, 1040, 300, 270, na="olá,", mov="recuar")], clima="silencio", pausa=1.0)
 c("s19", "O doutor acha que deu certo. Tão certo que o paciente parte pra cima dele.",
   [t(16, 65, 1080, 290, 410), t(17, 65, 180, 385, 640, na="paciente", entra="flash")], clima="acao")
-c("s20", "E aí a cabeça do médico abre. Lá dentro tem um homenzinho pilotando. O grande vilão cabe na palma da mão.",
+c("s20", "E aí a cabeça do médico abre igual lata de sardinha. Lá dentro tem um homenzinho pilotando. O grande vilão da história é do tamanho de um boneco de bolo.",
   [t(17, 470, 465, 495, 305), t(17, 310, 1090, 480, 330, na="dentro"), t(18, 10, 150, 340, 370, na="grande")], clima="acao")
-c("s21", "Ele berra pro Deadpool obedecer. O Deadpool usa ele de carimbo, na própria alta médica. Cinco vezes. Aprovado.",
+c("s21", "O tampinha berra pro Deadpool obedecer. O Deadpool usa ele de carimbo, na própria alta médica. Cinco vezes. Aprovado.",
   [t(18, 560, 62, 340, 300), t(18, 170, 540, 730, 228, na="deadpool usa"), t(18, 62, 772, 905, 420, na="alta", entra="flash")], clima="acao", texto="ALTA APROVADA", texto_em="aprovado.", sfx=["carimbo"])
 c("s22", "Aí a voz vermelha manda terminar o serviço. Os presos imploram. Ele espalha gasolina.",
   [t(19, 330, 560, 390, 230), t(19, 360, 312, 420, 224, na="presos"), t(19, 330, 890, 520, 560, na="ele")], clima="tensao")
@@ -52,13 +52,13 @@ c("s23", "E o Ravenscroft vai pelos ares. Só que as outras vozes sumiram, e a v
   [t(20, 200, 20, 620, 1090, entra="flash"), t(20, 680, 940, 250, 220, na="só que"), t(20, 300, 1170, 460, 310, na="vermelha")], clima="acao", pausa=.8, sfx=["impacto"])
 c("s24", "Ela comeu as outras. Confere aí se na tua cabeça ainda é só você.",
   [t(20, 480, 1170, 280, 240), t(12, 690, 1290, 230, 240, na="confere")], clima="silencio", pausa=.5)
-c("s25", "De volta ao presente. O Vigia lamenta, parado, como sempre. E toma um choque. Lembra do negócio roubado? Era uma arma pra derrubar gente como ele.",
+c("s25", "De volta ao presente. O cabeçudo lamenta, parado, como sempre. E toma um choque. Lembra do negócio roubado? Era uma arma pra derrubar careca desse tamanho.",
   [t(21, 240, 40, 390, 385), t(21, 530, 570, 430, 330, na="e toma", entra="flash"), t(21, 505, 1185, 190, 170, na="lembra"), t(21, 510, 1190, 330, 300, na="arma")], clima="tensao")
-c("s26", "E o Deadpool só quer saber uma coisa: com quem ele tava falando? Pensa bem. Quem é que tá ouvindo o Vigia desde o começo?",
+c("s26", "E o Deadpool só quer saber uma coisa: com quem ele tava falando? Pensa bem. Quem é que tá ouvindo o cabeçudo desde o começo?",
   [t(22, 60, 80, 900, 320, mov="direita"), t(22, 62, 425, 480, 245, na="pensa")], clima="suspense", pausa=.5)
 c("s27", "É. Você.",
   [t(22, 610, 430, 300, 240)], clima="silencio", pausa=1.1, texto="VOCÊ", texto_em="você.")
-c("s28", "A espada desce. O Vigia já era. E o recado é pra quem tá olhando: vão querer ver esse mundo queimar.",
+c("s28", "A espada desce. O cabeçudo perde logo a cabeça. E o recado é pra quem tá olhando: vão querer ver esse mundo queimar.",
   [t(22, 330, 695, 520, 185, entra="flash"), t(22, 290, 930, 400, 330, na="recado")], clima="acao", pausa=.4)
 c("s29", "Próximo capítulo: Vingadores. Assassinados. Capitão, Hulk, a turma toda. Quem cai primeiro? Comenta, segue, e não vira as costas. Ele já sabe que você tá aí.",
   [t(23, 135, 170, 755, 1150), t(23, 540, 310, 350, 480, na="hulk,"), t(23, 580, 700, 190, 260, na="quem"), t(1, 590, 625, 280, 500, na="ele já")], clima="acao", pausa=1.6, texto="CAPÍTULO 2: VINGADORES", texto_em="vingadores.", texto_longo=True, texto_fim="CAPÍTULO 2")

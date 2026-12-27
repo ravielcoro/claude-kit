@@ -95,7 +95,7 @@
   },
   {
    "id": "s03",
-   "fala": "Ele tá queimado, de espada quebrada, e ainda faz piada com a cor dela. É um monstro. Mas com timing.",
+   "fala": "Ele tá todo torrado, de espada quebrada, e ainda avisa que vermelho não combina com ela. É um monstro. Mas com timing.",
    "tomadas": [
     {
      "pg": 8,
@@ -117,7 +117,7 @@
     }
    ],
    "clima": "acao",
-   "fala_tts": "Ele tá queimado, de espada quebrada, e ainda faz piada com a cor dela. É um monstro. Mas com táimin."
+   "fala_tts": "Ele tá todo torrado, de espada quebrada, e ainda avisa que vermelho não combina com ela. É um monstro. Mas com táimin."
   },
   {
    "id": "s04",
@@ -245,7 +245,7 @@
   },
   {
    "id": "s08",
-   "fala": "Quem conta tudo é o Vigia. Um careca cósmico que assiste a cada desgraça do universo e não ajuda ninguém. Basicamente, você no sofá.",
+   "fala": "Quem conta tudo é esse cabeçudo aí, o Vigia. Um carecão cósmico que assiste a cada desgraça do universo e não ajuda ninguém. Basicamente, você no sofá.",
    "tomadas": [
     {
      "pg": 3,
@@ -280,7 +280,7 @@
   },
   {
    "id": "s09",
-   "fala": "Ele mostra a base do Quarteto. O Coisa virou entulho. O Senhor Fantástico tá morrendo no colo da Sue. E as crianças? Mandadas pra Zona Negativa, sem passagem de volta.",
+   "fala": "O cabeçudo mostra a base do Quarteto. O Coisa virou entulho. O Senhor Fantástico tá esticadão, morrendo no colo da Sue. E as crianças? Mandadas pra Zona Negativa, sem passagem de volta.",
    "tomadas": [
     {
      "pg": 4,
@@ -324,7 +324,7 @@
     }
    ],
    "clima": "drama",
-   "fala_tts": "Ele mostra a base do Quarteto. O Coisa virou entulho. O Senhor Fantástico tá morrendo no colo da Su. E as crianças? Mandadas pra Zona Negativa, sem passagem de volta."
+   "fala_tts": "O cabeçudo mostra a base do Quarteto. O Coisa virou entulho. O Senhor Fantástico tá esticadão, morrendo no colo da Su. E as crianças? Mandadas pra Zona Negativa, sem passagem de volta."
   },
   {
    "id": "s10",
@@ -363,7 +363,7 @@
   },
   {
    "id": "s11",
-   "fala": "Mas por que o Deadpool surtou? O Vigia volta a fita. Noite, raio, portão de ferro: Asilo Ravenscroft. Lugar ótimo.",
+   "fala": "Mas por que o Deadpool surtou? O cabeçudo volta a fita. Noite, raio, portão de ferro: Asilo Ravenscroft. Lugar ótimo pra levar a sogra.",
    "tomadas": [
     {
      "pg": 10,
@@ -398,11 +398,11 @@
    "clima": "deboche",
    "texto": "ALGUM TEMPO ANTES",
    "texto_em": "fita.",
-   "fala_tts": "Mas por que o Dédpul surtou? O Vigia volta a fita. Noite, raio, portão de ferro: Asilo Rêivenscroft. Lugar ótimo."
+   "fala_tts": "Mas por que o Dédpul surtou? O cabeçudo volta a fita. Noite, raio, portão de ferro: Asilo Rêivenscroft. Lugar ótimo pra levar a sogra."
   },
   {
    "id": "s12",
-   "fala": "Os X-Men levam ele pra lá, amarrado numa maca. O Professor Xavier acha que é tratamento. O Wolverine acha que vai dar ruim. Adivinha quem tinha razão.",
+   "fala": "Os X-Men largam ele lá, amarrado numa maca, igual encomenda. O Professor Xavier, outro careca, acha que é tratamento. O Wolverine acha que vai dar ruim. Adivinha quem tinha razão.",
    "tomadas": [
     {
      "pg": 11,
@@ -445,7 +445,7 @@
     }
    ],
    "clima": "deboche",
-   "fala_tts": "Os Éks Mén levam ele pra lá, amarrado numa maca. O Professor Xavier acha que é tratamento. O Vulverine acha que vai dar ruim. Adivinha quem tinha razão."
+   "fala_tts": "Os Éks Mén largam ele lá, amarrado numa maca, igual encomenda. O Professor Xavier, outro careca, acha que é tratamento. O Vulverine acha que vai dar ruim. Adivinha quem tinha razão."
   },
   {
    "id": "s13",
@@ -693,7 +693,7 @@
   },
   {
    "id": "s20",
-   "fala": "E aí a cabeça do médico abre. Lá dentro tem um homenzinho pilotando. O grande vilão cabe na palma da mão.",
+   "fala": "E aí a cabeça do médico abre igual lata de sardinha. Lá dentro tem um homenzinho pilotando. O grande vilão da história é do tamanho de um boneco de bolo.",
    "tomadas": [
     {
      "pg": 17,
@@ -729,7 +729,7 @@
   },
   {
    "id": "s21",
-   "fala": "Ele berra pro Deadpool obedecer. O Deadpool usa ele de carimbo, na própria alta médica. Cinco vezes. Aprovado.",
+   "fala": "O tampinha berra pro Deadpool obedecer. O Deadpool usa ele de carimbo, na própria alta médica. Cinco vezes. Aprovado.",
    "tomadas": [
     {
      "pg": 18,
@@ -768,7 +768,7 @@
    "sfx": [
     "carimbo"
    ],
-   "fala_tts": "Ele berra pro Dédpul obedecer. O Dédpul usa ele de carimbo, na própria alta médica. Cinco vezes. Aprovado."
+   "fala_tts": "O tampinha berra pro Dédpul obedecer. O Dédpul usa ele de carimbo, na própria alta médica. Cinco vezes. Aprovado."
   },
   {
    "id": "s22",
@@ -877,7 +877,7 @@
   },
   {
    "id": "s25",
-   "fala": "De volta ao presente. O Vigia lamenta, parado, como sempre. E toma um choque. Lembra do negócio roubado? Era uma arma pra derrubar gente como ele.",
+   "fala": "De volta ao presente. O cabeçudo lamenta, parado, como sempre. E toma um choque. Lembra do negócio roubado? Era uma arma pra derrubar careca desse tamanho.",
    "tomadas": [
     {
      "pg": 21,
@@ -924,7 +924,7 @@
   },
   {
    "id": "s26",
-   "fala": "E o Deadpool só quer saber uma coisa: com quem ele tava falando? Pensa bem. Quem é que tá ouvindo o Vigia desde o começo?",
+   "fala": "E o Deadpool só quer saber uma coisa: com quem ele tava falando? Pensa bem. Quem é que tá ouvindo o cabeçudo desde o começo?",
    "tomadas": [
     {
      "pg": 22,
@@ -949,7 +949,7 @@
    ],
    "clima": "suspense",
    "pausa": 0.5,
-   "fala_tts": "E o Dédpul só quer saber uma coisa: com quem ele tava falando? Pensa bem. Quem é que tá ouvindo o Vigia desde o começo?"
+   "fala_tts": "E o Dédpul só quer saber uma coisa: com quem ele tava falando? Pensa bem. Quem é que tá ouvindo o cabeçudo desde o começo?"
   },
   {
    "id": "s27",
@@ -972,7 +972,7 @@
   },
   {
    "id": "s28",
-   "fala": "A espada desce. O Vigia já era. E o recado é pra quem tá olhando: vão querer ver esse mundo queimar.",
+   "fala": "A espada desce. O cabeçudo perde logo a cabeça. E o recado é pra quem tá olhando: vão querer ver esse mundo queimar.",
    "tomadas": [
     {
      "pg": 22,
