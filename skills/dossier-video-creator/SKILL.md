@@ -41,8 +41,8 @@ Reprovou, conserte a causa e rode de novo a etapa barata. Não preencha nota nem
 6. **Mídia.** Ponha arquivos em `midia/` com o id da cena no nome (`s03_fachada.jpg`), rode `$X assets <caso>` e preencha `midia/direitos.json`: direitos, origem, `relacao` (`caso` ou `referencia`) e `prova`. `$X assets <caso> --buscar` procura foto livre. **Olhe** `research/contact_sheet.html` e tire o que não combina.
 7. **Ensaio barato.** `$X voz <caso> --rascunho` narra tudo em segundos com voz provisória. `$X preview <caso>` mostra 20 s em 720p e `$X check <caso>` faz o ensaio geral. Conserte tudo aqui.
 8. **Voz definitiva.** Gravação do usuário em `assets/<caso>/assets/voice_full.m4a` (ponha `"voz_humana": true` no roteiro), ou `$X voz <caso> --teste` para ele ouvir uma cena e, aprovada, `$X voz <caso>`.
-9. **Check final.** `$X check <caso>` de novo. Olhe `work/preview.jpg` inteira. Tudo certo, `$X check <caso> --visual-ok`.
-10. **Render.** `$X render <caso>` em segundo plano. Leia `out/qa_report.md`, olhe `out/qa_frames.jpg` e só então entregue vídeo e créditos.
+9. **Check final.** `$X check <caso>` de novo. Olhe `work/preview.jpg` inteira. Chame o agente `diretor-edicao` (arquivo `agents/diretor-edicao.md` do kit) com a pasta do caso, corrija todo item `BLOQUEIA` e chame de novo. Com a aprovação dele, `$X check <caso> --visual-ok`.
+10. **Render.** `$X render <caso>` em segundo plano. Leia `out/qa_report.md`, olhe `out/qa_frames.jpg`, passe o vídeo pronto pelo `diretor-edicao` e só então entregue vídeo e créditos. Entregue sempre em 1080x1920, nunca uma cópia reduzida.
 
 O render grava por cena e reaproveita as que não mudaram.
 

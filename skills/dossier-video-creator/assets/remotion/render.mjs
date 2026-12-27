@@ -14,7 +14,7 @@ const exe = process.env.REMOTION_BROWSER || null;
 const code = ['src/Dossier.jsx', 'src/theme.js', 'render.mjs'].map((f) => readFileSync(path.join(here, f))).join('');
 const serveUrl = await bundle({entryPoint: path.join(here, 'src/index.jsx'), publicDir: path.join(dir, 'work/public')});
 const common = {serveUrl, inputProps: props, browserExecutable: exe, chromeMode: 'headless-shell'};
-const video = {codec: 'h264', muted: true, crf: 21, x264Preset: 'veryfast', pixelFormat: 'yuv420p', colorSpace: 'bt709', imageFormat: 'jpeg', jpegQuality: 92, logLevel: 'error', concurrency: Math.max(1, +(process.env.DOSSIER_CONCURRENCY || Math.min(8, availableParallelism())))};
+const video = {codec: 'h264', muted: true, crf: 16, x264Preset: 'medium', pixelFormat: 'yuv420p', colorSpace: 'bt709', imageFormat: 'jpeg', jpegQuality: 98, logLevel: 'error', concurrency: Math.max(1, +(process.env.DOSSIER_CONCURRENCY || Math.min(8, availableParallelism())))};
 const composition = await selectComposition({...common, id: 'Dossier'});
 if (process.argv[3] === '--range') { // previa rapida em 720p: --range inicio fim arquivo.mp4
   const [a, b, dst] = process.argv.slice(4);
