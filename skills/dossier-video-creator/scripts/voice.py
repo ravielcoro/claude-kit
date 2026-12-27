@@ -27,6 +27,7 @@ def scan(case):
         found.append(dict(provider="openai_compat", voice=env.get("TTS_VOICE", "alloy"), where="rota de TTS no .env"))
     names = sorted(k for k in env if re.search(r"TTS|VOICE|ELEVEN|OMNIROUTE", k))
     found.append(dict(provider="faber", voice="Faber (pt-BR)", where="padrao da skill"))
+    found.append(dict(provider="elenco", voice="Elenco", where="narrador poliglota e personagens"))
     found.append(dict(provider="rascunho", voice="Rascunho", where="voz rapida, so para ensaio"))
     uniq = []
     for f in found:
@@ -100,6 +101,9 @@ def synth(case, scenes, sel, force):
     todo = [s for s in scenes if force or meta.get(s["id"]) != key(s) or not (out / f"{s['id']}.wav").exists()]
     if not todo:
         return print("Narracao: tudo pronto")
+    if sel["provider"] == "elenco":  # tem conferencia palavra por palavra e cache proprio
+        r = subprocess.run([str(CACHE / "venv-vox/bin/python"), str(SKILL / "scripts/elenco.py"), str(case)])
+        return die("a narracao do elenco falhou") if r.returncode else None
     if sel["provider"] == "rascunho":
         import wave
         from piper import PiperVoice, SynthesisConfig

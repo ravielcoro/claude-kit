@@ -55,10 +55,13 @@ Personagens e páginas são da Marvel, e o arquivo é tradução de fã. Resumo 
 ## Decidido pelo dono na produção (vale para os próximos capítulos)
 
 - **Narrador zoeiro na pegada do Deadpool**: debocha da história, dos personagens e do espectador, quebra a quarta parede. Não é o Deadpool falando, é um narrador com esse humor. Apelido fixo: o Vigia é o "Vigia Cabeçudo".
+- **Voz:** o dono reprovou a Faber (errava palavras: vermelho, cabeçudo, Deadpool). Usar o elenco (`scripts/elenco.py`, VoxCPM2): narrador poliglota, voz própria por personagem, toda fala conferida palavra por palavra.
+- O narrador também lê alguns balões engraçados, com o balão na tela. Só falas escolhidas, nunca o gibi inteiro.
+- Som em golpe, tiro e explosão (`som=` na tomada).
 - Gancho engraçado no começo (modelo: "O Deadpool despirocou de vez") e gancho no fim puxando o capítulo seguinte.
 - Quadro nítido no meio e a mesma imagem ampliada e desfocada no fundo. Sem emoji. A voz não lê título de parte; letreiro curto na tela pode, se ficar bom.
 - Ao mostrar o roteiro para ele, texto corrido, sem títulos nem emojis.
 
 ## Como refazer
 
-Roteiro e recortes em `roteiro.py` (gera `roteiro.json`). Copie o JSON para `assets/<caso>/`, ponha as páginas ampliadas 4x em `assets/<caso>/paginas/01.jpg...` (Real-ESRGAN `realesr-animevideov3`) e rode `skills/dossier-video-creator/scripts/hq.py voz|montar|previa|render --case assets/<caso>`. Ensaie com `voz --rascunho` antes da Faber. Para baixar a Faber onde o Xet é bloqueado: `HF_HUB_DISABLE_XET=1`.
+Roteiro e recortes em `roteiro.py` (gera `roteiro.json`). Copie o JSON para `assets/<caso>/`, ponha as páginas ampliadas 4x em `assets/<caso>/paginas/01.jpg...` (Real-ESRGAN `realesr-animevideov3`) e rode `skills/dossier-video-creator/scripts/hq.py voz|montar|previa|render --case assets/<caso>`. Para o elenco: ambiente `~/.cache/dossier/venv-vox` com `voxcpm`, `sherpa-onnx` e torch; modelo `openbmb/VoxCPM2` em `~/.cache/dossier/voxcpm2`; Whisper turbo (`csukuangfj/sherpa-onnx-whisper-turbo`, int8) em `~/.cache/dossier/whisper`. Onde o Xet é bloqueado: `HF_HUB_DISABLE_XET=1`.

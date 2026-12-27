@@ -90,7 +90,7 @@ def montar(case):
             v = recorte(case, pub, f"{c['id']}_{i}", t, d.get("escala", 1))
             usados |= {v["src"], v["bg"]}
             enter = t.get("entra") or ("cut" if i == 0 or n % 3 else "whip")
-            shots.append(dict(v, enter=enter, mov=t.get("mov") or ("recuar" if n % 2 else "aproximar"), **{"from": cut[i], "dur": cut[i + 1] - cut[i]}))
+            shots.append(dict(v, enter=enter, som=t.get("som"), mov=t.get("mov") or ("recuar" if n % 2 else "aproximar"), **{"from": cut[i], "dur": cut[i + 1] - cut[i]}))
             n += 1
         caps = [dict(**{"from": max(0, fr(g["a"]) - a - 2), "to": min(dur, fr(g["b"]) - a - 2)}, words=[dict(t=w["t"], at=max(0, fr(w["at"]) - a - 2)) for w in g["words"]])
                 for g in grupos(ws, min(r["voice_end"] + .5, r["end"] + .07))]
@@ -175,7 +175,7 @@ def main():
     case = Path(a.case).resolve()
     import video, voice
     if a.cmd == "voz":
-        os.environ["DOSSIER_VOICE"] = "rascunho" if a.rascunho else os.environ.get("DOSSIER_VOICE", "faber")
+        os.environ["DOSSIER_VOICE"] = "rascunho" if a.rascunho else os.environ.get("DOSSIER_VOICE", "elenco")
         base(case)
         voice.run(case)
     elif a.cmd == "montar":

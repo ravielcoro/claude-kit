@@ -46,7 +46,15 @@ def sfx():
     paper = band(w(.35), 1500, 7000) * np.abs(np.sin(x(.35) * 40)) * np.sin(np.pi * x(.35) / .35)
     riser = band(w(1.6), 250, 1800) * (x(1.6) / 1.6) ** 3
     boom = np.sin(2 * np.pi * (70 - 14 * x(1.6)) * x(1.6)) * e(1.6, 3) + band(w(1.6), 90, 420) * e(1.6, 7) * .5
-    return {k: v / np.abs(v).max() * .9 for k, v in dict(whoosh=whoosh, stamp=stamp, key=key, paper=paper, riser=riser, boom=boom).items()}
+    aco = sum(np.sin(2 * np.pi * f * x(1.1)) * g for f, g in ((2310, 1), (3470, .8), (4890, .6), (6120, .5), (7350, .3))) * e(1.1, 6)
+    espada = aco * .5
+    espada[:int(.42 * SR)] += whoosh * 1.2  # corte no ar, tinido e carne
+    espada[int(.16 * SR):int(.46 * SR)] += band(w(.3), 200, 1400) * e(.3, 14) * 1.3
+    pop = np.sin(2 * np.pi * (520 * np.exp(-x(.5) * 22) + 60) * x(.5)) * e(.5, 12) + band(w(.5), 400, 3000) * e(.5, 11) * .7
+    choque = np.sign(np.sin(2 * np.pi * 58 * x(.9))) * band(w(.9), 1200, 8000) * (.5 + .5 * np.sin(x(.9) * 71) ** 2) * e(.9, 2.5)
+    explosao = np.sin(2 * np.pi * (58 - 16 * x(2.2)) * x(2.2)) * e(2.2, 2) + band(w(2.2), 60, 900) * e(2.2, 3) * 1.3
+    soco = np.sin(2 * np.pi * (130 * np.exp(-x(.35) * 9) + 45) * x(.35)) * e(.35, 11) + band(w(.35), 300, 2400) * e(.35, 40)
+    return {k: v / np.abs(v).max() * .9 for k, v in dict(espada=espada, pop=pop, choque=choque, explosao=explosao, soco=soco, whoosh=whoosh, stamp=stamp, key=key, paper=paper, riser=riser, boom=boom).items()}
 
 
 def run(case):
@@ -88,9 +96,11 @@ def run(case):
             put(name, r["start"] + at, g)
         for x in shots.get(r["id"], []):
             at = r["start"] + x["from"] / FPS
+            if x.get("som"):
+                put(x["som"], at, .5)
             if x["enter"] == "whip":
                 put("whoosh", at - .12, .3)
-            if x["enter"] == "flash":
+            if x["enter"] == "flash" and not x.get("som"):
                 put("boom", at, .2)
             if x["layout"] in ("polaroid", "print"):
                 put("paper", at + .05, .3)
