@@ -12,7 +12,7 @@ const Root = () => (
     defaultProps={{brand: 'DOSSIÊ', total: 300, scenes: []}}
     calculateMetadata={({props}) => ({durationInFrames: Math.max(1, props.total)})} />
     <Composition id="HQ" component={HQ} width={1080} height={1920} fps={30} durationInFrames={300}
-    defaultProps={{brand: 'DOSSIÊ', total: 300, scenes: []}}
+    defaultProps={{brand: '', total: 300, scenes: []}}
     calculateMetadata={({props}) => ({durationInFrames: Math.max(1, props.total)})} />
   </>
 );

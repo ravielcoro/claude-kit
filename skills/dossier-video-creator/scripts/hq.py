@@ -2,6 +2,7 @@
 """Video de historia em quadrinhos, com o mesmo motor de voz, trilha e render do dossie.
 
   hq.py mapa   --case assets/<caso> [--ok]         cada quadro com a frase que toca nele; --ok libera a voz depois de revisar
+  hq.py teste  --case assets/<caso> [--inicio 0]   20 s em 720p com som, para sentir antes do render
   hq.py voz    --case assets/<caso> [--rascunho]   narra e mede o tempo de cada palavra
   hq.py montar --case assets/<caso>                recorta os quadros, monta as tomadas e mixa o som
   hq.py previa --case assets/<caso>                um quadro de cada tomada em work/preview
@@ -66,6 +67,70 @@ def recorte(case, pub, nome, t, esc):
     bg = ImageOps.fit(im, (270, 480)).filter(ImageFilter.GaussianBlur(7))
     ImageEnhance.Brightness(bg).enhance(.72).resize((1240, 2200), Image.BICUBIC).save(pub / f"{nome}_bg.jpg", quality=86)
     return dict(kind="image", src=f"{nome}.jpg", bg=f"{nome}_bg.jpg", full=full, layout="full" if full else "quadro", w=W0, h=H0, top=top, imgW=round(iw, 1), imgH=round(ih, 1), zoom=round(iw / w, 1))
+
+
+def checa(case):
+    """Erro de roteiro que o programa enxerga sozinho, antes de gastar com voz. Gosto continua sendo de gente."""
+    d, ruim, aviso = base(case), [], []
+    C = d["cenas"]
+    pal = [len(c["fala"].split()) for c in C]
+    tot = sum(pal)
+    marca = " ".join(c.get("fala_voz", "") for c in C)
+    (ruim if tot > 440 or tot < 200 else aviso if not 320 <= tot <= 410 else []).append(f"{tot} palavras: o alvo e 340 a 400 (2 a 2,5 min)")
+    if len(re.split(r"[.!?]", C[0]["fala"])[0].split()) > 14:
+        ruim.append("gancho: a primeira frase passa de 14 palavras")
+    if d.get("continua"):
+        if not re.search(r"comenta parte", " ".join(c["fala"] for c in C[1:-1])):
+            ruim.append("falta o convite no meio: curte e comenta parte X")
+        if "ontinua na parte" not in C[-1]["fala"]:
+            ruim.append("o final nao diz 'continua na parte X'")
+    if len(re.findall("<grito>", marca)) > 5:
+        ruim.append("mais de 5 gritos")
+    if re.search(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]", marca):
+        ruim.append("emoji no roteiro")
+    ant = None
+    for c in C:
+        v = c.get("fala_voz", "")
+        tons = re.findall(r"<(\w+)>", v)
+        if set(tons) - {"base", "deboche", "anima", "grito", "serio"}:
+            ruim.append(f"{c['id']}: tom desconhecido {tons}")
+        if len(set(tons)) > 3:
+            ruim.append(f"{c['id']}: mais de 3 tons")
+        for q, antes in ((m[1], v[max(0, m.start() - 160):m.start()]) for m in re.finditer(r"\[(\w+)", v)):
+            nome = {"vilao": "tampinha|vilão|homem psíquico", "vermelha": "vermelha"}.get(q, q)
+            if not re.search(nome, antes, re.I) and q != "vigia":
+                ruim.append(f"{c['id']}: a fala de {q} entra sem dizer quem fala")
+        for f in re.split(r"[.!?]", c["fala"]):
+            if len(f.split()) > 28:
+                aviso.append(f"{c['id']}: frase de {len(f.split())} palavras")
+        for i, t in enumerate(c["tomadas"]):
+            k = (t["pg"], *t["r"])
+            if k == ant:
+                ruim.append(f"{c['id']}_{i}: mesmo recorte duas vezes seguidas")
+            ant = k
+    for x in ruim:
+        print("  REPROVADO", x)
+    for x in aviso:
+        print("  aviso", x)
+    print("Roteiro:", "REPROVADO" if ruim else "sem erro de regra")
+    return not ruim
+
+
+def srt(case, cenas):
+    st = lambda s: "%02d:%02d:%02d,%03d" % (s // 3600, s % 3600 // 60, s % 60, s * 1000 % 1000)
+    L = [((c["from"] + x["from"]) / FPS, (c["from"] + x["to"]) / FPS, " ".join(w["t"] for w in x["words"])) for c in cenas for x in c["captions"]]
+    (case / "out").mkdir(exist_ok=True)
+    (case / "out/legendas.srt").write_text("\n".join(f"{i}\n{st(a)} --> {st(b)}\n{t}\n" for i, (a, b, t) in enumerate(L, 1)), "utf-8")
+
+
+def teste(case, ini, dur=20):
+    import video
+    tot = rj(case / "work/props.json")["total"]
+    a, tmp, out = round(ini * FPS), case / "work/teste_mudo.mp4", case / "out/teste_720p.mp4"
+    out.parent.mkdir(exist_ok=True)
+    video.node(case, "--range", a, min(a + dur * FPS, tot) - 1, tmp)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-ss", str(ini), "-i", str(case / "assets/mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-shortest", str(out)], check=True)
+    print("Teste:", out)
 
 
 def selo(case):
@@ -143,12 +208,13 @@ def montar(case):
     for f in pub.iterdir():
         if f.name not in usados:
             f.unlink()
-    wj(case / "work/props.json", dict(comp="HQ", total=cenas[-1]["from"] + cenas[-1]["dur"], scenes=cenas))
+    wj(case / "work/props.json", dict(comp="HQ", brand=d.get("selo", ""), total=cenas[-1]["from"] + cenas[-1]["dur"], scenes=cenas))
     nar = rj(case / "script/narration.json")
     for s, c in zip(nar["scenes"], cenas):
         s["overlay_at"] = c["cards"][0]["at"] / FPS if c["cards"] else 0
     wj(case / "script/narration.json", nar)
     audio.run(case)
+    srt(case, cenas)
     todas = [(f"{c['id']}_{i}", x) for c in cenas for i, x in enumerate(c["shots"])]
     print(f"{len(cenas)} cenas, {len(todas)} tomadas, {cenas[-1]['from'] / FPS + cenas[-1]['dur'] / FPS:.1f}s")
     for rot, x in todas:
@@ -206,15 +272,23 @@ def confere(case):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("cmd", choices=["mapa", "voz", "montar", "previa", "render", "confere"])
+    p.add_argument("cmd", choices=["checa", "mapa", "teste", "voz", "montar", "previa", "render", "confere"])
     p.add_argument("--case", required=True)
     p.add_argument("--rascunho", action="store_true")
     p.add_argument("--ok", action="store_true")
+    p.add_argument("--inicio", type=float, default=0)
     a = p.parse_args()
     case = Path(a.case).resolve()
     import video, voice
-    if a.cmd == "mapa":
+    if a.cmd == "checa":
+        sys.exit(0 if checa(case) else 2)
+    elif a.cmd == "teste":
+        teste(case, a.inicio)
+    elif a.cmd == "mapa":
+        bom = checa(case)
         mapa(case)
+        if a.ok and not bom:
+            die("conserte os itens reprovados antes de liberar a voz")
         if a.ok:
             wj(case / "work/aprovado.json", dict(roteiro=selo(case)))
             print("Voz liberada para este roteiro")

@@ -13,12 +13,12 @@ c("s01", "<grito> O Deadpool despirocou de vez! <deboche> Foram tratar a cabeça
   [t(8, 385, 0, 400, 420), t(13, 395, 640, 240, 340, na="foram"), t(20, 225, 20, 560, 995, na="e agora", entra="flash"), t(22, 610, 425, 300, 245, na="e vai", entra="flash")], clima="acao", sfx=["impacto"], texto="DESPIROCOU!", texto_em="despirocou")
 c("s02", "<serio> Começa com o Deadpool invadindo a base do Quarteto Fantástico. Ele mata o Johnny, o Tocha Humana, e só sobra a irmã dele: a Sue, a Mulher Invisível. Ela tá ali, escondida. Mas o sangue do Johnny espirrou nela! <deboche> E sangue não fica invisível.",
   [t(4, 60, 50, 960, 470, mov="direita"), t(7, 65, 1005, 900, 480, na="ele mata"), t(8, 745, 470, 270, 380, na="a sue,"), t(8, 563, 860, 297, 305, na="mas o sangue")], clima="acao")
-c("s03", "<anima> O Deadpool sai do fogo todo torrado, de espada quebrada, e ainda faz piada: [deadpool: Tenho que dizer: cabeça quente!] <deboche> Aí o Deadpool olha pra Sue, pintada de sangue, e solta pra ela: [deadpool: Vermelho definitivamente não é sua cor.] <deboche> É um monstro. Mas com timing.",
-  [t(8, 160, 8, 480, 412), t(8, 745, 470, 270, 380, na="aí"), t(8, 130, 865, 420, 300, na="vermelho"), t(8, 65, 1195, 300, 298, na="é um")], clima="acao")
+c("s03", "<anima> O Deadpool sai do fogo todo torrado, de espada quebrada, e ainda faz piada: [deadpool: Tenho que dizer: cabeça quente!] <deboche> Aí o Deadpool olha pra Sue, pintada de sangue, e solta pra ela: [deadpool: Vermelho definitivamente não é sua cor.] <deboche> O cara é um monstro. Mas com timing.",
+  [t(8, 160, 8, 480, 412), t(8, 745, 470, 270, 380, na="aí"), t(8, 130, 865, 420, 300, na="vermelho"), t(8, 65, 1195, 300, 298, na="o cara")], clima="acao")
 c("s04", "<serio> Só que mexer com a Sue é burrice. Ela usa o poder dela, aperta a cabeça do Deadpool por dentro, e... <grito> pop!", pausa=.5, tomadas=[t(9, 380, 70, 280, 255), t(8, 535, 1235, 400, 310), t(9, 300, 338, 400, 205, entra="flash", na="pop!", som="pop")], clima="acao")
 c("s05", "<deboche> Pronto. O Deadpool morreu. Fim do vídeo, curte aí e valeu.",
   [t(9, 530, 648, 440, 480)], clima="silencio", pausa=.6, texto="FIM", texto_em="fim")
-c("s06", "<deboche> Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. <serio> Ele levanta por trás da Sue, bem quietinho, e... <grito> Tome espada! <deboche> E ainda dá lição de moral: [deadpool: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!]",
+c("s06", "<deboche> Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. <serio> Ele levanta por trás da Sue, bem quietinho, e... <grito> Tome espada! <deboche> E o Deadpool ainda dá lição de moral: [deadpool: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!]",
   [t(20, 225, 20, 560, 995), t(9, 230, 1155, 480, 338, na="ele levanta"), t(10, 270, 70, 270, 235, na="tome", entra="flash", som="espada"), t(10, 270, 70, 715, 265, na="não corra", mov="direita")], clima="acao", pausa=.3)
 c("s07", "<anima> Deadpool Mata o Universo Marvel, edição um! <deboche> O título já é o spoiler.",
   [t(1, 50, 70, 930, 960), t(1, 560, 610, 390, 690)], clima="acao", sfx=["impacto"])
@@ -89,6 +89,6 @@ for k, C in P.items():
     for x in C:
         x["fala_voz"] = x["fala"]
         x["fala"] = " ".join(re.sub(r"\[[\w/]+: ([^\]]+)\]", r"\1", re.sub(r"<\w+>", "", x["fala"])).split())
-    json.dump(dict(titulo=f"Deadpool Mata o Universo Marvel, edição 1, parte {k}", tema="hq", pronuncia=PRONUNCIA, escala=4, alvo_s=140, cenas=C), open(f"{sys.argv[1]}/parte{k}.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(dict(titulo=f"Deadpool Mata o Universo Marvel, edição 1, parte {k}", tema="hq", pronuncia=PRONUNCIA, escala=4, selo=f"PARTE {k} DE 3", continua=k < 3, alvo_s=140, cenas=C), open(f"{sys.argv[1]}/parte{k}.json", "w"), ensure_ascii=False, indent=1)
     n = sum(len(x["fala"].split()) for x in C)
     print("parte", k, len(C), "cenas", sum(len(x["tomadas"]) for x in C), "tomadas", n, "palavras, ~%ds" % (n / 160 * 60))

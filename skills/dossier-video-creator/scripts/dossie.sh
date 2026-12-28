@@ -27,6 +27,19 @@ P() { "$PY" "$R/tools/prepare_assets.py" "$@"; }
 D() { "$PY" "$R/scripts/dossier.py" "$@"; }
 [ "$cmd" = novo ] || [ -f "$C/roteiro.json" ] || { echo "ERRO: falta $C/roteiro.json"; exit 1; }
 op=${1:-}
+# Caso de quadrinho usa o motor de HQ com os mesmos nomes de comando
+if [ "$cmd" != novo ] && grep -q '"tema": *"hq"' "$C/roteiro.json"; then
+  H() { "$PY" "$R/scripts/hq.py" "$1" --case "$C" "${@:2}"; }
+  case "$cmd" in
+    roteiro) H mapa "$@" ;;
+    voz) H voz "$@"; H montar ;;
+    preview) H teste "$@" ;;
+    check) H checa; H montar; H previa; echo "Olhe work/preview.jpg e passe pelo agente diretor-edicao" ;;
+    render) H render ;;
+    *) echo "Em HQ: roteiro [--ok], voz [--rascunho], preview [--inicio N], check, render"; exit 1 ;;
+  esac
+  exit
+fi
 case "$cmd" in
   novo)
     mkdir -p "$C/midia"

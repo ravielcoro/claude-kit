@@ -5,6 +5,8 @@
   "Vigia": "Vigía"
  },
  "escala": 4,
+ "selo": "PARTE 1 DE 3",
+ "continua": true,
  "alvo_s": 140,
  "cenas": [
   {
@@ -111,7 +113,7 @@
   },
   {
    "id": "s03",
-   "fala": "O Deadpool sai do fogo todo torrado, de espada quebrada, e ainda faz piada: Tenho que dizer: cabeça quente! Aí o Deadpool olha pra Sue, pintada de sangue, e solta pra ela: Vermelho definitivamente não é sua cor. É um monstro. Mas com timing.",
+   "fala": "O Deadpool sai do fogo todo torrado, de espada quebrada, e ainda faz piada: Tenho que dizer: cabeça quente! Aí o Deadpool olha pra Sue, pintada de sangue, e solta pra ela: Vermelho definitivamente não é sua cor. O cara é um monstro. Mas com timing.",
    "tomadas": [
     {
      "pg": 8,
@@ -150,11 +152,11 @@
       300,
       298
      ],
-     "na": "é um"
+     "na": "o cara"
     }
    ],
    "clima": "acao",
-   "fala_voz": "<anima> O Deadpool sai do fogo todo torrado, de espada quebrada, e ainda faz piada: [deadpool: Tenho que dizer: cabeça quente!] <deboche> Aí o Deadpool olha pra Sue, pintada de sangue, e solta pra ela: [deadpool: Vermelho definitivamente não é sua cor.] <deboche> É um monstro. Mas com timing."
+   "fala_voz": "<anima> O Deadpool sai do fogo todo torrado, de espada quebrada, e ainda faz piada: [deadpool: Tenho que dizer: cabeça quente!] <deboche> Aí o Deadpool olha pra Sue, pintada de sangue, e solta pra ela: [deadpool: Vermelho definitivamente não é sua cor.] <deboche> O cara é um monstro. Mas com timing."
   },
   {
    "id": "s04",
@@ -217,7 +219,7 @@
   },
   {
    "id": "s06",
-   "fala": "Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. Ele levanta por trás da Sue, bem quietinho, e... Tome espada! E ainda dá lição de moral: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!",
+   "fala": "Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. Ele levanta por trás da Sue, bem quietinho, e... Tome espada! E o Deadpool ainda dá lição de moral: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!",
    "tomadas": [
     {
      "pg": 20,
@@ -264,7 +266,7 @@
    ],
    "clima": "acao",
    "pausa": 0.3,
-   "fala_voz": "<deboche> Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. <serio> Ele levanta por trás da Sue, bem quietinho, e... <grito> Tome espada! <deboche> E ainda dá lição de moral: [deadpool: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!]"
+   "fala_voz": "<deboche> Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. <serio> Ele levanta por trás da Sue, bem quietinho, e... <grito> Tome espada! <deboche> E o Deadpool ainda dá lição de moral: [deadpool: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!]"
   },
   {
    "id": "s07",
