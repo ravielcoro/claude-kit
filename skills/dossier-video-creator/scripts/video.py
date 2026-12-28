@@ -264,6 +264,7 @@ def grid(files, dst):
 def render(case):
     node(case)
     out = case / "out/final_9x16.mp4"
+    fim = rj(case / "script/timing.json")["total"]  # som completa com silencio; -shortest comia o fim da imagem
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(case / "work/parts.txt"), "-i", str(case / "assets/mix.wav"),
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-shortest", str(out)], check=True)
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"apad=whole_dur={fim}", "-t", str(fim), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out)], check=True)
     print("Video: out/final_9x16.mp4")
