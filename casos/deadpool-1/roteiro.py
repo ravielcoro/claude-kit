@@ -38,25 +38,25 @@ c("p2ini", "<anima> O Deadpool foi parar no hospício! <deboche> E o psiquiatra 
 c("s11", "<serio> O Vigia Cabeçudo volta a fita, pra antes de toda essa matança. Noite, raio, portão de ferro. É o Asilo Ravenscroft, um hospício de supervilão. <deboche> Lugar ótimo pra levar a sogra!",
   [t(10, 550, 335, 250, 165), t(10, 90, 460, 400, 260, na="noite,"), t(19, 370, 55, 380, 230, na="lugar")], clima="deboche", texto="ALGUM TEMPO ANTES", texto_em="fita,")
 c("s12", "<base> Os X-Men internam o Deadpool lá, amarrado numa maca, igual encomenda. Eles querem que ele se trate e pare de matar gente. O Wolverine até avisa: [wolverine: Tenho um mau pressentimento sobre isso, Charles.] <deboche> Mas o Professor Xavier, o chefe careca dos X-Men, acha que vai dar certo. Adivinha quem tinha razão.",
-  [t(11, 255, 350, 420, 260), t(11, 350, 118, 300, 550, na="wolverine"), t(11, 60, 930, 180, 280, na="professor"), t(11, 500, 350, 175, 250, na="adivinha")], clima="deboche")
+  [t(11, 255, 350, 420, 260), t(11, 370, 440, 200, 170, na="amarrado"), t(11, 350, 118, 300, 550, na="wolverine"), t(11, 60, 930, 180, 280, na="professor"), t(11, 500, 350, 175, 250, na="adivinha")], clima="deboche")
 c("s13", "<base> Quem recebe o Deadpool é o doutor Brighton, o psiquiatra. <deboche> Óculos redondo, cavanhaque, sorriso de quem vende curso.",
   [t(12, 640, 450, 320, 355), t(15, 393, 545, 244, 285, na="sorriso")], clima="deboche", texto="VENDE CURSO", texto_em="curso.")
 c("s14", "<base> Na terapia, o Deadpool reclama da comida do hospício: [deadpool: Aquilo não pode ser chamado de bolo de carne se você bebe ele com um canudo!] <base> E ainda desabafa com o doutor: [deadpool: Minha mãe nunca me amamentou no peito. De fato, nenhuma das mães da vizinhança me deu atenção.]",
-  [t(12, 465, 850, 270, 300), t(12, 315, 105, 575, 275, na="aquilo"), t(13, 330, 120, 420, 395, na="e ainda"), t(13, 60, 672, 310, 312, na="minha")], clima="deboche")
+  [t(12, 465, 850, 270, 300), t(12, 315, 105, 575, 275, na="aquilo"), t(13, 330, 120, 420, 395, na="e ainda"), t(13, 60, 672, 310, 312, na="minha"), t(13, 190, 690, 180, 200, na="de fato,")], clima="deboche")
 c("s15", "<deboche> O doutor nem anota, e o Deadpool se ofende: [deadpool: Ei, não está escrevendo nada? Acredite em mim, essa coisa é ouro!] <serio> Só que aquele doutor não é doutor coisa nenhuma. É um vilão disfarçado: o Homem Psíquico, que controla a mente dos outros.",
   [t(13, 330, 1040, 340, 440), t(13, 392, 545, 245, 435, na="ei,"), t(14, 215, 385, 185, 200, na="só que"), t(14, 150, 15, 300, 250, na="homem")], clima="suspense")
 c("s16", "<deboche> E o plano do Homem Psíquico é bom, vai. Os heróis internam os vilões ali, achando que é tratamento. <serio> Ele quebra a mente de cada um e monta um exército particular. <deboche> Se tu já teve um chefe assim, curte e comenta parte três!",
-  [t(15, 0, 1010, 1024, 380, mov="direita"), t(15, 370, 930, 360, 290, na="ele quebra"), t(15, 240, 1170, 480, 380, na="exército")], clima="suspense", texto="COMENTA: PARTE 3", texto_em="comenta")
+  [t(15, 0, 1010, 1024, 380, mov="direita"), t(11, 255, 350, 420, 260, na="os heróis"), t(15, 370, 930, 360, 290, na="ele quebra"), t(15, 240, 1170, 480, 380, na="exército")], clima="suspense", texto="COMENTA: PARTE 3", texto_em="comenta")
 c("s17", "<serio> O vilão liga uma máquina pra controlar a mente do Deadpool. Só que a cabeça do Deadpool, que já não era grande coisa, <grito> quebra de vez!",
   [t(14, 60, 1235, 740, 270, mov="direita"), t(15, 540, 170, 440, 330, na="a cabeça"), t(16, 390, 530, 290, 480, na="quebra", entra="flash")], clima="acao")
 c("s18", "<base> Dentro da cabeça do Deadpool já moravam duas vozes. <serio> E agora aparece uma terceira. Vermelha. Calminha. [vermelha: Olá, Wade.] <base> Wade é o nome do Deadpool.",
-  [t(16, 510, 120, 310, 385), t(16, 575, 1040, 300, 270, na="olá,", mov="recuar")], clima="silencio", pausa=1.0)
+  [t(16, 510, 120, 310, 385), t(16, 560, 150, 240, 230, na="e agora"), t(16, 575, 1040, 300, 270, na="olá,", mov="recuar")], clima="silencio", pausa=1.0)
 c("s19", "<deboche> O Homem Psíquico acha que funcionou. E o Deadpool responde: [deadpool: Doutor, você pode querer uma segunda opinião!]",
   [t(16, 65, 1080, 290, 410), t(16, 575, 1040, 300, 270, na="deadpool")], clima="acao")
 c("s19b", "<anima> O Deadpool voa no pescoço do falso doutor e ainda dá bronca: [deadpool: Você realmente devia ensinar sua equipe como prender uma camisa de força do jeito certo!]",
-  [t(17, 65, 180, 385, 640, entra="flash", som="soco"), t(17, 480, 62, 480, 375, na="ainda")], clima="acao")
+  [t(17, 65, 180, 385, 640, entra="flash", som="soco"), t(17, 480, 62, 480, 375, na="ainda"), t(17, 490, 130, 230, 230, na="uma camisa")], clima="acao")
 c("p2fim", "<anima> E aí o Deadpool abre a cabeça do doutor no meio! <serio> E tem alguém lá dentro. Quem é, e o que o Deadpool faz com ele, você vê na próxima. <anima> Continua na parte três!",
-  [t(17, 470, 465, 495, 305, entra="flash"), t(17, 480, 62, 480, 375, na="e tem"), t(16, 510, 120, 310, 385, na="e o que")], clima="acao", pausa=1.4, texto_fim="CONTINUA NA PARTE 3")
+  [t(17, 470, 465, 495, 305, entra="flash"), t(17, 480, 62, 480, 375, na="e tem"), t(16, 510, 120, 310, 385, na="e o que"), t(16, 390, 530, 290, 480, na="continua")], clima="acao", pausa=1.4, texto_fim="CONTINUA NA PARTE 3")
 
 parte(3)
 c("p3ini", "<anima> O Deadpool abriu a cabeça do próprio psiquiatra! <deboche> E ela tava ocupada. <base> Na parte dois, um falso doutor bagunçou a mente do Deadpool, e nasceu lá dentro uma voz vermelha. Agora é ela que vai dar as ordens.",
@@ -70,7 +70,7 @@ c("s22", "<serio> Só que o Deadpool não vai embora. A voz vermelha manda ele t
 c("s23", "<grito> E o Deadpool manda o hospício pelos ares! <base> Aí o Deadpool percebe que as outras vozes da cabeça dele sumiram. E a voz vermelha explica: [vermelha: Não se preocupe com elas. Não precisa mais delas. E eu estava com fome.]",
   [t(20, 200, 20, 620, 1090, entra="flash", som="explosao"), t(20, 400, 60, 230, 260, na="aí o"), t(20, 680, 940, 250, 220, na="não se"), t(20, 60, 1170, 460, 310, na="e eu estava")], clima="acao", pausa=.8, sfx=["impacto"])
 c("s24", "<base> Entendeu? A voz vermelha comeu as outras! Agora é ela que manda no Deadpool. <deboche> Confere aí se na tua cabeça ainda é só você. E se tiver mais alguém, manda ele curtir também!",
-  [t(20, 480, 1170, 280, 240), t(12, 690, 1290, 230, 240, na="confere")], clima="silencio", pausa=.5)
+  [t(20, 480, 1170, 280, 240), t(20, 540, 1200, 150, 130, na="agora é"), t(12, 690, 1290, 230, 240, na="confere")], clima="silencio", pausa=.5)
 c("s25", "<base> De volta ao presente. O Quarteto Fantástico já morreu, e o Vigia Cabeçudo só lamenta, parado, como sempre. <anima> Até que toma um choque! Quem atirou foi o Deadpool. <base> Lembra do aparelho roubado do laboratório, lá na parte um? Foi o Deadpool que levou. Era uma arma do Senhor Fantástico, o doutor Richard, contra o Vigia. O Deadpool explica: [deadpool: Deve ser um chute nas bolas intergalácticas descobrir que o doutor Richard estava construindo um tipo de taser cósmico pra te derrubar, hã?]",
   [t(21, 240, 40, 390, 385), t(21, 530, 570, 430, 330, na="até que toma", entra="flash", som="choque"), t(21, 505, 1185, 190, 170, na="quem atirou"), t(5, 170, 100, 370, 390, na="lembra"), t(21, 505, 1185, 190, 170, na="era uma"), t(21, 285, 1185, 415, 250, na="deve"), t(21, 60, 915, 740, 240, na="taser")], clima="tensao")
 c("s26", "<serio> O Deadpool encosta na cara do Vigia e pergunta: [deadpool: Agora, só quero saber uma coisa. Com quem estava falando?] <serio> Pensa bem. O Vigia passou o vídeo inteiro contando essa história pra quem?",

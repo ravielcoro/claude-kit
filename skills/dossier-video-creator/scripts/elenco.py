@@ -91,7 +91,8 @@ def fala(quem, texto, tom, dst, semente=1, tentativas=4, narrador="narrador"):
     ref, alvo = referencia(quem, tom, narrador), TOM.get(tom, -17)
     dono = sorted([*MINHAS.glob("tons/*.wav"), *MINHAS.glob("narrador.wav")]) or [ref]
     txt = ref.with_suffix(".txt")
-    kw = dict(prompt_wav_path=str(ref), prompt_text=txt.read_text("utf-8").strip()) if txt.exists() else {}
+    # o modelo cola os dois textos: sem o espaco, "sofa.E o" sai falado "sofa ponto E o"
+    kw = dict(prompt_wav_path=str(ref), prompt_text=txt.read_text("utf-8").strip() + " ") if txt.exists() else {}
     best = None
     for k in range(tentativas):
         torch.manual_seed(semente * 100 + k)
