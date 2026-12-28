@@ -76,7 +76,8 @@ def checa(case):
     pal = [len(c["fala"].split()) for c in C]
     tot = sum(pal)
     marca = " ".join(c.get("fala_voz", "") for c in C)
-    (ruim if tot > 440 or tot < 200 else aviso if not 320 <= tot <= 410 else []).append(f"{tot} palavras: o alvo e 340 a 400 (2 a 2,5 min)")
+    k = (d.get("alvo_s") or 140) / 140  # video mais longo a pedido do dono: o limite cresce junto
+    (ruim if tot > 440 * k or tot < 200 * k else aviso if not 320 * k <= tot <= 410 * k else []).append(f"{tot} palavras: o alvo e {340 * k:.0f} a {400 * k:.0f}")
     if len(re.split(r"[.!?]", C[0]["fala"])[0].split()) > 14:
         ruim.append("gancho: a primeira frase passa de 14 palavras")
     tudo = " ".join(c["fala"] for c in C).lower()
@@ -88,8 +89,8 @@ def checa(case):
     if d.get("continua"):
         if "ontinua na parte" not in C[-1]["fala"]:
             ruim.append("o final nao diz 'continua na parte X'")
-    if len(re.findall("<grito>", marca)) > 5:
-        ruim.append("mais de 5 gritos")
+    if len(re.findall("<grito>", marca)) > 5 * k:
+        ruim.append("gritos demais")
     if re.search(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]", marca):
         ruim.append("emoji no roteiro")
     ant = None

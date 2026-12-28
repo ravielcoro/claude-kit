@@ -60,7 +60,7 @@ Personagens e páginas são da Marvel, e o arquivo é tradução de fã. Resumo 
 - **A parte 1 deste caso é o modelo aprovado de todo vídeo do canal** (Marvel, DC e outras HQs): mesma voz, legenda, marca, fundo desfocado, ritmo, humor e revisão. Só mude se ele pedir.
 - **Engajamento obrigatório em todo vídeo:** "curte, comenta e compartilha" falado, mais uma pergunta de opinião tirada da própria história, com "comenta aí".
 - **Fim de cada capítulo (última parte):** perguntar qual HQ a pessoa quer ver depois.
-- **Três vídeos de 2 a 2,5 min por edição**, com "curte, comenta e compartilha" no meio e final com pergunta concreta mais "continua na parte X".
+- **Duração e partes:** a parte 1 saiu com 2 min. Ele achou curto e sem suspense dividir em 3, então o resto virou um vídeo só, o final, com uns 4 min. Nas próximas edições: **duas partes, a segunda mais longa**, cortando no momento de maior suspense.
 - **A tela mostra exatamente a cena narrada**, com o personagem que está falando no quadro.
 - **Marca do canal em todo vídeo:** foto do perfil (`logo.png`, no repositório `voz-narrador`, copiar para a pasta do caso) e `@gibizeirahq`, com "PARTE X DE Y", no topo à esquerda.
 - **Voz padrão de todos os vídeos: a do próprio dono, clonada** (aprovada por ele). Ela fica no repositório privado `voz-narrador` dele; peça acesso se não estiver na sessão. Este repositório é público: **nunca commitar a voz dele aqui**. Prepare com `scripts/clonar.py` ou siga o README de lá.
@@ -74,4 +74,4 @@ Personagens e páginas são da Marvel, e o arquivo é tradução de fã. Resumo 
 
 ## Como refazer
 
-Roteiro e recortes em `roteiro.py <pasta>` (gera `parte1.json` a `parte3.json`). Copie cada um para `assets/<caso>-pN/roteiro.json`, ponha as páginas ampliadas 4x em `assets/<caso>/paginas/01.jpg...` (Real-ESRGAN `realesr-animevideov3`) e rode `skills/dossier-video-creator/scripts/hq.py voz|montar|previa|render --case assets/<caso>`. Para o elenco: ambiente `~/.cache/dossier/venv-vox` com `voxcpm`, `sherpa-onnx` e torch; modelo `openbmb/VoxCPM2` em `~/.cache/dossier/voxcpm2`; Whisper turbo (`csukuangfj/sherpa-onnx-whisper-turbo`, int8) em `~/.cache/dossier/whisper`. Onde o Xet é bloqueado: `HF_HUB_DISABLE_XET=1`.
+Roteiro e recortes em `roteiro.py <pasta>` (gera `parte1.json` e `parte2.json`). Copie cada um para `assets/<caso>-pN/roteiro.json`, ponha as páginas ampliadas 4x em `assets/<caso>/paginas/01.jpg...` (Real-ESRGAN `realesr-animevideov3`) e rode `skills/dossier-video-creator/scripts/hq.py voz|montar|previa|render --case assets/<caso>`. Para o elenco: ambiente `~/.cache/dossier/venv-vox` com `voxcpm`, `sherpa-onnx` e torch; modelo `openbmb/VoxCPM2` em `~/.cache/dossier/voxcpm2`; Whisper turbo (`csukuangfj/sherpa-onnx-whisper-turbo`, int8) em `~/.cache/dossier/whisper`. Onde o Xet é bloqueado: `HF_HUB_DISABLE_XET=1`.

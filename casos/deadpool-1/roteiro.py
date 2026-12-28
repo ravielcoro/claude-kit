@@ -1,4 +1,4 @@
-"""Roteiro dos 3 videos da edicao 1: roteiro.py <pasta> gera parte1.json, parte2.json e parte3.json. Tomada: (pagina, x, y, largura, altura, zoom_final, opcoes).
+"""Roteiro dos 2 videos da edicao 1: roteiro.py <pasta> gera parte1.json (ja publicado) e parte2.json (final, mais longo). Tomada: (pagina, x, y, largura, altura, zoom_final, opcoes).
 Retangulo em pixels da pagina de 1024x1550. A janela na tela segue a proporcao do retangulo."""
 import json, sys
 P = {1: []}
@@ -33,8 +33,8 @@ c("p1fim", "<base> Mas por que o Deadpool surtou desse jeito? Porque internaram 
   [t(12, 690, 1290, 230, 240), t(11, 255, 350, 420, 260, na="porque internaram"), t(15, 393, 545, 244, 285, na="só que"), t(15, 100, 60, 850, 450, na="e o que"), t(15, 540, 170, 440, 330, na="você vê")], clima="acao", pausa=1.4, texto_fim="CONTINUA NA PARTE 2")
 
 parte(2)
-c("p2ini", "<anima> O Deadpool foi parar no hospício! <deboche> E o psiquiatra dele conseguiu a proeza de piorar o paciente. <base> Na parte um, o Deadpool matou o Quarteto Fantástico. Agora você vai ver como foi que ele surtou.",
-  [t(12, 570, 105, 330, 275), t(15, 393, 545, 244, 285, na="e o psiquiatra"), t(10, 270, 70, 270, 235, na="na parte", entra="flash"), t(16, 390, 530, 290, 480, na="agora")], clima="acao", sfx=["impacto"], texto="PARTE 2", texto_em="hospício")
+c("p2ini", "<anima> O Deadpool foi parar no hospício! <deboche> E o psiquiatra dele conseguiu a proeza de piorar o paciente. <base> Na parte um, o Deadpool matou o Quarteto Fantástico. Agora você vai ver como foi que ele surtou. E fica até o fim, porque essa história vai sobrar pra você.",
+  [t(12, 570, 105, 330, 275), t(15, 393, 545, 244, 285, na="e o psiquiatra"), t(10, 270, 70, 270, 235, na="na parte", entra="flash"), t(16, 390, 530, 290, 480, na="agora"), t(20, 540, 1200, 150, 130, na="e fica")], clima="acao", sfx=["impacto"], texto="PARTE 2", texto_em="hospício")
 c("s11", "<serio> O Vigia Cabeçudo volta a fita, pra antes de toda essa matança. Noite, raio, portão de ferro. É o Asilo Ravenscroft, um hospício de supervilão. <deboche> Lugar ótimo pra levar a sogra!",
   [t(10, 550, 335, 250, 165), t(10, 90, 460, 400, 260, na="noite,"), t(19, 370, 55, 380, 230, na="lugar")], clima="deboche", texto="ALGUM TEMPO ANTES", texto_em="fita,")
 c("s12", "<base> Os X-Men internam o Deadpool lá, amarrado numa maca, igual encomenda. Eles querem que ele se trate e pare de matar gente. O Wolverine até avisa: [wolverine: Tenho um mau pressentimento sobre isso, Charles.] <deboche> Mas o Professor Xavier, o chefe careca dos X-Men, acha que vai dar certo. Adivinha quem tinha razão.",
@@ -45,8 +45,8 @@ c("s14", "<base> Na terapia, o Deadpool reclama da comida do hospício: [deadpoo
   [t(12, 465, 850, 270, 300), t(12, 315, 105, 575, 275, na="aquilo"), t(13, 330, 120, 420, 395, na="e ainda"), t(13, 60, 672, 310, 312, na="minha"), t(13, 190, 690, 180, 200, na="de fato,")], clima="deboche")
 c("s15", "<deboche> O doutor nem anota, e o Deadpool se ofende: [deadpool: Ei, não está escrevendo nada? Acredite em mim, essa coisa é ouro!] <serio> Só que aquele doutor não é doutor coisa nenhuma. É um vilão disfarçado: o Homem Psíquico, que controla a mente dos outros.",
   [t(13, 330, 1040, 340, 440), t(13, 392, 545, 245, 259, na="ei,"), t(14, 215, 385, 185, 200, na="só que"), t(14, 150, 15, 300, 250, na="homem")], clima="suspense")
-c("s16", "<deboche> E o plano do Homem Psíquico é bom, vai. Os heróis internam os vilões ali, achando que é tratamento. <serio> Ele quebra a mente de cada um e monta um exército particular. <deboche> Se tu já teve um chefe assim, curte, comenta parte três e compartilha com a firma!",
-  [t(15, 0, 1010, 1024, 380, mov="direita"), t(11, 255, 350, 420, 260, na="os heróis"), t(15, 656, 575, 318, 336, na="ele quebra"), t(15, 655, 1010, 369, 400, na="exército"), t(15, 240, 1170, 480, 380, na="se tu")], clima="suspense", texto="COMENTA: PARTE 3", texto_em="comenta")
+c("s16", "<deboche> E o plano do Homem Psíquico é bom, vai. Os heróis internam os vilões ali, achando que é tratamento. <serio> Ele quebra a mente de cada um e monta um exército particular. <deboche> Se tu já teve um chefe assim, curte, comenta aí e compartilha com a firma!",
+  [t(15, 0, 1010, 1024, 380, mov="direita"), t(11, 255, 350, 420, 260, na="os heróis"), t(15, 656, 575, 318, 336, na="ele quebra"), t(15, 655, 1010, 369, 400, na="exército"), t(15, 240, 1170, 480, 380, na="se tu")], clima="suspense", texto="COMPARTILHA!", texto_em="compartilha")
 c("s17", "<serio> O vilão liga uma máquina pra controlar a mente do Deadpool. Só que a cabeça do Deadpool, que já não era grande coisa, <grito> quebra de vez!",
   [t(14, 574, 862, 404, 365), t(14, 60, 1235, 740, 270, na="pra controlar", mov="direita"), t(15, 540, 170, 440, 330, na="a cabeça"), t(16, 390, 530, 290, 480, na="quebra", entra="flash")], clima="acao")
 c("s18", "<base> Dentro da cabeça do Deadpool já moravam duas vozes. <serio> E agora aparece uma terceira. Vermelha. Calminha. [vermelha: Olá, Wade.] <base> Wade é o nome do Deadpool.",
@@ -55,12 +55,8 @@ c("s19", "<deboche> O Homem Psíquico acha que funcionou. E o Deadpool responde:
   [t(16, 65, 1080, 290, 410), t(16, 575, 1040, 300, 270, na="deadpool")], clima="acao")
 c("s19b", "<anima> O Deadpool voa no pescoço do falso doutor e ainda dá bronca: [deadpool: Você realmente devia ensinar sua equipe como prender uma camisa de força do jeito certo!]",
   [t(17, 65, 180, 385, 640, entra="flash", som="soco"), t(17, 480, 62, 480, 375, na="ainda"), t(17, 490, 130, 230, 230, na="uma camisa")], clima="acao")
-c("p2fim", "<anima> E aí o Deadpool abre a cabeça do doutor no meio! <serio> E tem alguém lá dentro. Quem você acha que é? Comenta aí! A resposta tá na próxima. <anima> Continua na parte três!",
-  [t(17, 470, 465, 495, 305, entra="flash"), t(17, 472, 795, 200, 211, na="e tem"), t(17, 480, 62, 480, 375, na="a resposta"), t(16, 390, 530, 290, 480, na="continua")], clima="acao", pausa=1.4, texto_fim="CONTINUA NA PARTE 3")
-
-parte(3)
-c("p3ini", "<anima> O Deadpool abriu a cabeça do próprio psiquiatra! <deboche> E ela tava ocupada. <base> Na parte dois, um falso doutor bagunçou a mente do Deadpool, e nasceu lá dentro uma voz vermelha. Agora é ela que vai dar as ordens.",
-  [t(17, 65, 180, 385, 640), t(17, 472, 795, 200, 211, na="e ela tava", entra="flash"), t(14, 60, 1235, 740, 270, na="na parte", mov="direita"), t(16, 510, 120, 310, 385, na="e nasceu"), t(18, 50, 1217, 400, 273, na="agora")], clima="acao", sfx=["impacto"], texto="PARTE 3", texto_em="psiquiatra")
+c("p2fim", "<anima> E aí o Deadpool abre a cabeça do doutor no meio! <serio> E tem alguém lá dentro.",
+  [t(17, 470, 465, 495, 305, entra="flash"), t(17, 472, 795, 200, 211, na="e tem")], clima="silencio", pausa=1.3)
 c("s20", "<base> O corpo do doutor era um robô! E lá dentro tem um homenzinho pilotando: o verdadeiro Homem Psíquico. <deboche> O grande vilão do hospício é do tamanho de um boneco de bolo!",
   [t(17, 470, 465, 495, 305), t(17, 310, 1090, 480, 330, na="lá dentro"), t(18, 10, 150, 340, 370, na="o grande")], clima="acao")
 c("s21", "<anima> O tampinha berra pro Deadpool: [vilao: Obedeça seu mestre!] <deboche> E o Deadpool responde: [deadpool: Foi mal, doutor. Não posso fazer isso. Ainda preciso de você.] <deboche> Precisa mesmo: ele usa o vilão de carimbo, pra assinar a própria alta do hospício! Cinco carimbadas. Aprovado!",
@@ -74,7 +70,7 @@ c("s24", "<base> Entendeu? A voz vermelha comeu as outras! Agora é ela que mand
 c("s25", "<base> De volta ao presente. O Quarteto Fantástico já morreu, e o Vigia Cabeçudo só lamenta, parado, como sempre. <anima> Até que toma um choque! Quem atirou foi o Deadpool. <base> Lembra do aparelho roubado do laboratório, lá na parte um? Foi o Deadpool que levou. Era uma arma do Senhor Fantástico, o doutor Richard, contra o Vigia. O Deadpool explica: [deadpool: Deve ser um chute nas bolas intergalácticas descobrir que o doutor Richard estava construindo um tipo de taser cósmico pra te derrubar, hã?]",
   [t(21, 240, 40, 390, 385), t(21, 650, 90, 310, 327, na="e o vigia"), t(21, 530, 570, 430, 330, na="até que toma", entra="flash", som="choque"), t(21, 505, 1185, 190, 170, na="quem atirou"), t(5, 170, 100, 370, 390, na="lembra"), t(21, 505, 1185, 190, 170, na="era uma"), t(21, 285, 1185, 415, 250, na="deve"), t(21, 60, 915, 740, 240, na="construindo")], clima="tensao")
 c("s26", "<serio> O Deadpool encosta na cara do Vigia e pergunta: [deadpool: Agora, só quero saber uma coisa. Com quem estava falando?] <serio> Pensa bem. O Vigia passou o vídeo inteiro contando essa história pra quem?",
-  [t(22, 60, 80, 900, 320, mov="direita"), t(22, 470, 80, 490, 320, na="agora,"), t(22, 62, 425, 480, 245, na="pensa")], clima="suspense", pausa=.5)
+  [t(22, 60, 80, 900, 320, mov="direita"), t(22, 470, 80, 490, 320, na="agora,"), t(22, 62, 425, 480, 245, na="pensa")], clima="suspense", pausa=1.0)
 c("s27", "<serio> Pra você.",
   [t(22, 610, 430, 300, 240)], clima="silencio", pausa=1.1, texto="VOCÊ", texto_em="você.")
 c("s28", "<grito> O Deadpool desce a espada! <deboche> E o Vigia Cabeçudo perde logo a cabeça! <serio> Aí o Deadpool olha pra quem tá assistindo e avisa: [deadpool: Vão querer ver o que acontece a seguir. Vão querer ver esse mundo queimar!]",
@@ -89,6 +85,6 @@ for k, C in P.items():
     for x in C:
         x["fala_voz"] = x["fala"].replace("Sue", "Su") if x["id"] in ("s06", "s09") else x["fala"]  # nessas frases a voz lia "sui"
         x["fala"] = " ".join(re.sub(r"\[[\w/]+: ([^\]]+)\]", r"\1", re.sub(r"<\w+>", "", x["fala"])).split())
-    json.dump(dict(titulo=f"Deadpool Mata o Universo Marvel, edição 1, parte {k}", tema="hq", pronuncia=PRONUNCIA, escala=4, trilha_lufs=-28, perfil="@gibizeirahq", selo=f"PARTE {k} DE 3", continua=k < 3, alvo_s=140, cenas=C), open(f"{sys.argv[1]}/parte{k}.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(dict(titulo=f"Deadpool Mata o Universo Marvel, edição 1, parte {k}", tema="hq", pronuncia=PRONUNCIA, escala=4, trilha_lufs=-28, perfil="@gibizeirahq", selo={1: "PARTE 1 DE 3", 2: "PARTE 2 | FINAL"}[k], continua=k < 2, alvo_s={1: 140, 2: 270}[k], cenas=C), open(f"{sys.argv[1]}/parte{k}.json", "w"), ensure_ascii=False, indent=1)
     n = sum(len(x["fala"].split()) for x in C)
     print("parte", k, len(C), "cenas", sum(len(x["tomadas"]) for x in C), "tomadas", n, "palavras, ~%ds" % (n / 160 * 60))
