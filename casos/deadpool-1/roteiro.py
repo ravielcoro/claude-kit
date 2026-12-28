@@ -89,6 +89,6 @@ for k, C in P.items():
     for x in C:
         x["fala_voz"] = x["fala"]
         x["fala"] = " ".join(re.sub(r"\[[\w/]+: ([^\]]+)\]", r"\1", re.sub(r"<\w+>", "", x["fala"])).split())
-    json.dump(dict(titulo=f"Deadpool Mata o Universo Marvel, edição 1, parte {k}", tema="hq", pronuncia=PRONUNCIA, escala=4, selo=f"PARTE {k} DE 3", continua=k < 3, alvo_s=140, cenas=C), open(f"{sys.argv[1]}/parte{k}.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(dict(titulo=f"Deadpool Mata o Universo Marvel, edição 1, parte {k}", tema="hq", pronuncia=PRONUNCIA, escala=4, perfil="@gibizeirahq", selo=f"PARTE {k} DE 3", continua=k < 3, alvo_s=140, cenas=C), open(f"{sys.argv[1]}/parte{k}.json", "w"), ensure_ascii=False, indent=1)
     n = sum(len(x["fala"].split()) for x in C)
     print("parte", k, len(C), "cenas", sum(len(x["tomadas"]) for x in C), "tomadas", n, "palavras, ~%ds" % (n / 160 * 60))

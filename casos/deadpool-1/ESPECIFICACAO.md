@@ -59,6 +59,7 @@ Personagens e páginas são da Marvel, e o arquivo é tradução de fã. Resumo 
 - **Revisar tudo antes de gravar** (cobrança dele): seguir a ordem de `prompts/roteirista-hq.md`; a voz fica travada até `hq.py mapa --ok`.
 - **Três vídeos de 2 a 2,5 min por edição**, com "curte e comenta parte X" no meio e final com pergunta concreta mais "continua na parte X".
 - **A tela mostra exatamente a cena narrada**, com o personagem que está falando no quadro.
+- **Marca do canal em todo vídeo:** foto do perfil (`logo.png`, no repositório `voz-narrador`, copiar para a pasta do caso) e `@gibizeirahq`, com "PARTE X DE Y", no topo à esquerda.
 - **Voz padrão de todos os vídeos: a do próprio dono, clonada** (aprovada por ele). Ela fica no repositório privado `voz-narrador` dele; peça acesso se não estiver na sessão. Este repositório é público: **nunca commitar a voz dele aqui**. Prepare com `scripts/clonar.py` ou siga o README de lá.
 - Tom por frase: `<base>`, `<deboche>`, `<anima>`, `<grito>`, `<serio>`. O agente `diretor-voz` decide e veta o que soar forçado; ele não quer sussurro, choro nem risada de efeito.
 - Roteiro para quem nunca leu a HQ: dizer sempre quem faz, quem fala e com quem. Nada de "ele" solto.

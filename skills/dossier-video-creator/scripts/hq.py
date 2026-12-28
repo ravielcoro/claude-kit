@@ -59,9 +59,9 @@ def recorte(case, pub, nome, t, esc):
         iw, ih = max(W0, H0 * a), max(H0, W0 / a)
     else:
         W0 = 984
-        H0 = 1010 if pan else round(min(1090, max(480, W0 / a)))
+        H0 = 1010 if pan else round(min(1040, max(480, W0 / a)))
         iw, ih = max(W0, H0 * a), max(H0, W0 / a)
-        full, top = False, round(800 - H0 / 2)
+        full, top = False, round(828 - H0 / 2)
     k = min(1, iw * TELA / im.width)
     im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(pub / f"{nome}.jpg", quality=93, subsampling=0)
     bg = ImageOps.fit(im, (270, 480)).filter(ImageFilter.GaussianBlur(7))
@@ -205,10 +205,16 @@ def montar(case):
             at = fr(r["voice_end"]) - a - 20
             cards.append(dict(text=c["texto_fim"], at=at, dur=dur - at + 30))
         cenas.append(dict(id=c["id"], dur=dur, style="none", shots=shots, captions=caps, cards=cards, **{"from": a}))
+    marca = dict(nome=d.get("perfil", ""), selo=d.get("selo", ""))
+    if (case / "logo.png").exists():  # foto do perfil do dono, fora do git
+        from PIL import Image
+        Image.open(case / "logo.png").convert("RGB").resize((312, 312), Image.LANCZOS).save(pub / "logo.png")
+        marca["logo"] = "logo.png"
+        usados.add("logo.png")
     for f in pub.iterdir():
         if f.name not in usados:
             f.unlink()
-    wj(case / "work/props.json", dict(comp="HQ", brand=d.get("selo", ""), total=cenas[-1]["from"] + cenas[-1]["dur"], scenes=cenas))
+    wj(case / "work/props.json", dict(comp="HQ", brand=marca, total=cenas[-1]["from"] + cenas[-1]["dur"], scenes=cenas))
     nar = rj(case / "script/narration.json")
     for s, c in zip(nar["scenes"], cenas):
         s["overlay_at"] = c["cards"][0]["at"] / FPS if c["cards"] else 0

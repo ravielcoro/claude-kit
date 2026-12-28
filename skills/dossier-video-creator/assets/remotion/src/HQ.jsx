@@ -55,9 +55,13 @@ const Captions = ({caps}) => {
     </div></div>;
 };
 
-// Selo discreto de dossie: ponto vermelho e a parte do video
-const Selo = ({text}) => text ? <div style={{position: 'absolute', left: 60, top: 128, display: 'flex', alignItems: 'center', gap: 16, background: '#0b0909c8', borderLeft: `8px solid ${RED}`, padding: '12px 24px 8px 18px', font: `40px/1 ${B}`, letterSpacing: 3, color: '#fff'}}>
-  <span style={{width: 18, height: 18, borderRadius: 9, background: RED, marginTop: -4}} />{text}</div> : null;
+// Marca do canal: foto do perfil redonda, nome e a parte do video. Fica o video inteiro, sem tapar o quadro
+const Marca = ({m}) => !m || !(m.logo || m.nome || m.selo) ? null : <div style={{position: 'absolute', left: 48, top: 132, display: 'flex', alignItems: 'center', gap: 18, opacity: 0.92}}>
+  {m.logo ? <Img src={staticFile(m.logo)} style={{width: 104, height: 104, borderRadius: 52, border: '5px solid #fff', boxShadow: `0 0 0 4px ${INK}, 0 6px 18px #000a`}} /> : null}
+  <div>
+    {m.nome ? <div style={{font: `46px/1 ${B}`, letterSpacing: 2, color: '#fff', ...stroke(10)}}>{m.nome}</div> : null}
+    {m.selo ? <div style={{display: 'flex', alignItems: 'center', gap: 10, marginTop: 6, font: `34px/1 ${B}`, letterSpacing: 2, color: YEL, ...stroke(9)}}><span style={{width: 16, height: 16, borderRadius: 8, background: RED, boxShadow: `0 0 0 3px ${INK}`}} />{m.selo}</div> : null}
+  </div></div>;
 
 const Scene = ({s, base}) => <AbsoluteFill style={{background: INK}}>
   {s.shots.map((x, i) => <Sequence key={i} from={x.from} durationInFrames={x.dur}><Shot s={x} n={base + i} /></Sequence>)}
@@ -69,7 +73,7 @@ export const HQ = ({scenes, total, brand}) => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{background: INK}}>
     {scenes.map((s, i) => <Sequence key={s.id} from={s.from} durationInFrames={s.dur}><Scene s={s} base={i} /></Sequence>)}
-    <Selo text={brand} />
+    <Marca m={brand} />
     <AbsoluteFill style={{background: '#000', opacity: lerp(f, [total - 14, total - 1], [0, 1])}} />
   </AbsoluteFill>;
 };
