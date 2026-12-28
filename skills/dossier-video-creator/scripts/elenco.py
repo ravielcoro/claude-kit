@@ -117,6 +117,26 @@ def fala(quem, texto, tom, dst, semente=1, tentativas=4, narrador="narrador"):
     return best[1]
 
 
+def limpa(x, sr):
+    """Tira a silaba que o modelo as vezes comeca depois da frase e corta no meio; suaviza as pontas para nao dar tranco."""
+    n = int(.01 * sr)
+    k = len(x) // n
+    alto = 20 * np.log10(np.sqrt((x[:k * n].reshape(k, n) ** 2).mean(1)) + 1e-6) > -42
+    if k > 60 and alto[-3:].any() and np.sqrt((x[-3 * n:] ** 2).mean()) > .04:  # acaba alto, sem morrer: foi cortado
+        i = k - 1
+        while i > 0 and not (~alto[max(0, i - 15):i]).all():
+            i -= 1
+        if 0 < k - i < 30:  # pedaco menor que .3 s depois de uma pausa
+            j = i - 1
+            while j > 0 and not alto[j]:
+                j -= 1
+            x = x[:(j + 6) * n]
+    x, f = x.copy(), int(.012 * sr)
+    x[:f] *= np.linspace(0, 1, f)
+    x[-f:] *= np.linspace(1, 0, f)
+    return x
+
+
 def cena(case, c, narrador="narrador"):
     real = case / f"vozes/real/{c['id']}.wav"  # cena que o dono gravou de verdade
     if real.exists():
@@ -139,7 +159,7 @@ def cena(case, c, narrador="narrador"):
         x, sr = sf.read(f)
         if peda:
             peda.append(np.zeros(int(.16 * sr)))
-        peda.append(x)
+        peda.append(limpa(x, sr))
     dst = case / f"assets/voice/{c['id']}.wav"
     dst.parent.mkdir(parents=True, exist_ok=True)
     sf.write(dst, np.concatenate(peda), 48000)
