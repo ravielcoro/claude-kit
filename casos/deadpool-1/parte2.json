@@ -295,7 +295,7 @@
   },
   {
    "id": "s16",
-   "fala": "E o plano do Homem Psíquico é bom, vai. Os heróis internam os vilões ali, achando que é tratamento. Ele quebra a mente de cada um e monta um exército particular. Se tu já teve um chefe assim, curte e comenta parte três!",
+   "fala": "E o plano do Homem Psíquico é bom, vai. Os heróis internam os vilões ali, achando que é tratamento. Ele quebra a mente de cada um e monta um exército particular. Se tu já teve um chefe assim, curte, comenta parte três e compartilha com a firma!",
    "tomadas": [
     {
      "pg": 15,
@@ -351,7 +351,7 @@
    "clima": "suspense",
    "texto": "COMENTA: PARTE 3",
    "texto_em": "comenta",
-   "fala_voz": "<deboche> E o plano do Homem Psíquico é bom, vai. Os heróis internam os vilões ali, achando que é tratamento. <serio> Ele quebra a mente de cada um e monta um exército particular. <deboche> Se tu já teve um chefe assim, curte e comenta parte três!"
+   "fala_voz": "<deboche> E o plano do Homem Psíquico é bom, vai. Os heróis internam os vilões ali, achando que é tratamento. <serio> Ele quebra a mente de cada um e monta um exército particular. <deboche> Se tu já teve um chefe assim, curte, comenta parte três e compartilha com a firma!"
   },
   {
    "id": "s17",
@@ -509,7 +509,7 @@
   },
   {
    "id": "p2fim",
-   "fala": "E aí o Deadpool abre a cabeça do doutor no meio! E tem alguém lá dentro. Quem é, e o que o Deadpool faz com ele, você vê na próxima. Continua na parte três!",
+   "fala": "E aí o Deadpool abre a cabeça do doutor no meio! E tem alguém lá dentro. Quem você acha que é? Comenta aí! A resposta tá na próxima. Continua na parte três!",
    "tomadas": [
     {
      "pg": 17,
@@ -539,7 +539,7 @@
       480,
       375
      ],
-     "na": "e o que"
+     "na": "a resposta"
     },
     {
      "pg": 16,
@@ -555,7 +555,7 @@
    "clima": "acao",
    "pausa": 1.4,
    "texto_fim": "CONTINUA NA PARTE 3",
-   "fala_voz": "<anima> E aí o Deadpool abre a cabeça do doutor no meio! <serio> E tem alguém lá dentro. Quem é, e o que o Deadpool faz com ele, você vê na próxima. <anima> Continua na parte três!"
+   "fala_voz": "<anima> E aí o Deadpool abre a cabeça do doutor no meio! <serio> E tem alguém lá dentro. Quem você acha que é? Comenta aí! A resposta tá na próxima. <anima> Continua na parte três!"
   }
  ]
 }

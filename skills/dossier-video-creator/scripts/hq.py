@@ -79,9 +79,13 @@ def checa(case):
     (ruim if tot > 440 or tot < 200 else aviso if not 320 <= tot <= 410 else []).append(f"{tot} palavras: o alvo e 340 a 400 (2 a 2,5 min)")
     if len(re.split(r"[.!?]", C[0]["fala"])[0].split()) > 14:
         ruim.append("gancho: a primeira frase passa de 14 palavras")
+    tudo = " ".join(c["fala"] for c in C).lower()
+    for w in ("curte", "comenta", "compartilha"):
+        if not re.search(rf"\b{w}\b", tudo):
+            ruim.append(f"falta {w!r}: todo video pede curte, comenta e compartilha")
+    if not re.search(r"\?[^?]{0,40}\bcomenta\b", tudo):
+        ruim.append("falta pergunta de opiniao sobre a historia logo antes de 'comenta aí'")
     if d.get("continua"):
-        if not re.search(r"comenta parte", " ".join(c["fala"] for c in C[1:-1])):
-            ruim.append("falta o convite no meio: curte e comenta parte X")
         if "ontinua na parte" not in C[-1]["fala"]:
             ruim.append("o final nao diz 'continua na parte X'")
     if len(re.findall("<grito>", marca)) > 5:

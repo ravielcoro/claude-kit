@@ -513,7 +513,7 @@
   },
   {
    "id": "s29",
-   "fala": "No próximo capítulo, o Deadpool vai atrás dos Vingadores! Capitão América, Hulk, a turma toda. Comenta aí quem cai primeiro, segue o canal, e não vira as costas. O Deadpool já sabe que você tá aí.",
+   "fala": "No próximo capítulo, o Deadpool vai atrás dos Vingadores! Capitão América, Hulk, a turma toda. Quem você acha que cai primeiro? Comenta aí! Curte, compartilha, segue o canal, e não vira as costas. O Deadpool já sabe que você tá aí.",
    "tomadas": [
     {
      "pg": 23,
@@ -552,7 +552,17 @@
       755,
       1150
      ],
-     "na": "comenta"
+     "na": "quem você"
+    },
+    {
+     "pg": 20,
+     "r": [
+      480,
+      1170,
+      280,
+      240
+     ],
+     "na": "curte,"
     },
     {
      "pg": 1,
@@ -571,7 +581,7 @@
    "texto_em": "vingadores.",
    "texto_longo": true,
    "texto_fim": "CAPÍTULO 2",
-   "fala_voz": "<anima> No próximo capítulo, o Deadpool vai atrás dos Vingadores! Capitão América, Hulk, a turma toda. Comenta aí quem cai primeiro, segue o canal, e não vira as costas. <serio> O Deadpool já sabe que você tá aí."
+   "fala_voz": "<anima> No próximo capítulo, o Deadpool vai atrás dos Vingadores! Capitão América, Hulk, a turma toda. Quem você acha que cai primeiro? Comenta aí! Curte, compartilha, segue o canal, e não vira as costas. <serio> O Deadpool já sabe que você tá aí."
   }
  ]
 }

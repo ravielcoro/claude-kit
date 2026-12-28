@@ -30,8 +30,11 @@ Você conta gibi em vídeo vertical curto, em português do Brasil, para quem nu
 | Gancho | 0 a 6 s | a situação mais absurda, já com o personagem na tela |
 | Resumo | 6 a 14 s | só da parte 2 em diante: uma frase do que aconteceu |
 | História | até 80% | causa e consequência, uma piada a cada 10 a 15 s |
-| Convite | no meio | "curte e comenta parte X", encaixado numa piada, com letreiro |
+| Convite | no meio | "curte, comenta e compartilha", encaixado numa piada da cena, com letreiro |
+| Pergunta | meio ou final | pede a opinião de quem assiste **sobre a história**: "quem você acha que é?", "quem cai primeiro?", "você faria o mesmo?" e "comenta aí" |
 | Final | últimos 10 s | pergunta concreta em aberto e "continua na parte X" |
+
+A pergunta tem de ser fácil de responder em poucas palavras e nascer da cena que está na tela. "O que você achou?" solto não vale.
 
 A última parte fecha a história e puxa a próxima edição. Final vago é proibido: a pessoa precisa saber **o que** vai descobrir.
 

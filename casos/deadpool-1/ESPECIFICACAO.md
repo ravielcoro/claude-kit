@@ -57,7 +57,9 @@ Personagens e páginas são da Marvel, e o arquivo é tradução de fã. Resumo 
 - **Narrador zoeiro na pegada do Deadpool**: debocha da história, dos personagens e do espectador, quebra a quarta parede. Não é o Deadpool falando, é um narrador com esse humor. Apelido fixo: o Vigia é o "Vigia Cabeçudo".
 - **Voz:** o dono reprovou a Faber (errava palavras: vermelho, cabeçudo, Deadpool). Usar o elenco (`scripts/elenco.py`, VoxCPM2): narrador poliglota, voz própria por personagem, toda fala conferida palavra por palavra.
 - **Revisar tudo antes de gravar** (cobrança dele): seguir a ordem de `prompts/roteirista-hq.md`; a voz fica travada até `hq.py mapa --ok`.
-- **Três vídeos de 2 a 2,5 min por edição**, com "curte e comenta parte X" no meio e final com pergunta concreta mais "continua na parte X".
+- **A parte 1 deste caso é o modelo aprovado de todo vídeo do canal** (Marvel, DC e outras HQs): mesma voz, legenda, marca, fundo desfocado, ritmo, humor e revisão. Só mude se ele pedir.
+- **Engajamento obrigatório em todo vídeo:** "curte, comenta e compartilha" falado, mais uma pergunta de opinião tirada da própria história, com "comenta aí".
+- **Três vídeos de 2 a 2,5 min por edição**, com "curte, comenta e compartilha" no meio e final com pergunta concreta mais "continua na parte X".
 - **A tela mostra exatamente a cena narrada**, com o personagem que está falando no quadro.
 - **Marca do canal em todo vídeo:** foto do perfil (`logo.png`, no repositório `voz-narrador`, copiar para a pasta do caso) e `@gibizeirahq`, com "PARTE X DE Y", no topo à esquerda.
 - **Voz padrão de todos os vídeos: a do próprio dono, clonada** (aprovada por ele). Ela fica no repositório privado `voz-narrador` dele; peça acesso se não estiver na sessão. Este repositório é público: **nunca commitar a voz dele aqui**. Prepare com `scripts/clonar.py` ou siga o README de lá.
