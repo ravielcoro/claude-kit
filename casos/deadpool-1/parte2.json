@@ -1004,7 +1004,7 @@
   },
   {
    "id": "s29",
-   "fala": "Curte e compartilha, que a matança só começou! No próximo capítulo, o Deadpool vai caçar os Vingadores e matar um por um! Capitão América, Hulk, ninguém escapa. E não vira as costas, que o Deadpool já sabe que você tá aí. Agora me diz: quem vai ser a primeira vítima? Comenta aí, e segue o canal pra descobrir!",
+   "fala": "Curte e compartilha, que a matança só começou! No próximo capítulo, o Deadpool vai caçar os Vingadores e matar um por um! Capitão América, Hulk, ninguém tá seguro. E não vira as costas, que o Deadpool já sabe que você tá aí. Agora me diz: qual Vingador vai dar mais trabalho pro Deadpool? Comenta aí, e segue o canal pra descobrir!",
    "tomadas": [
     {
      "pg": 22,
@@ -1082,8 +1082,8 @@
    ],
    "clima": "acao",
    "pausa": 1.8,
-   "texto_fim": "QUEM MORRE PRIMEIRO?",
-   "fala_voz": "<deboche> Curte e compartilha, que a matança só começou! <anima> No próximo capítulo, o Deadpool vai caçar os Vingadores e matar um por um! Capitão América, Hulk, ninguém escapa. <serio> E não vira as costas, que o Deadpool já sabe que você tá aí. <anima> Agora me diz: quem vai ser a primeira vítima? Comenta aí, e segue o canal pra descobrir!"
+   "texto_fim": "QUEM DÁ MAIS TRABALHO?",
+   "fala_voz": "<deboche> Curte e compartilha, que a matança só começou! <anima> No próximo capítulo, o Deadpool vai caçar os Vingadores e matar um por um! Capitão América, Hulk, ninguém tá seguro. <serio> E não vira as costas, que o Deadpool já sabe que você tá aí. <anima> Agora me diz: qual Vingador vai dar mais trabalho pro Deadpool? Comenta aí, e segue o canal pra descobrir!"
   }
  ]
 }
