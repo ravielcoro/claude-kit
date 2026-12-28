@@ -59,6 +59,7 @@ Personagens e páginas são da Marvel, e o arquivo é tradução de fã. Resumo 
 - **Revisar tudo antes de gravar** (cobrança dele): seguir a ordem de `prompts/roteirista-hq.md`; a voz fica travada até `hq.py mapa --ok`.
 - **A parte 1 deste caso é o modelo aprovado de todo vídeo do canal** (Marvel, DC e outras HQs): mesma voz, legenda, marca, fundo desfocado, ritmo, humor e revisão. Só mude se ele pedir.
 - **Engajamento obrigatório em todo vídeo:** "curte, comenta e compartilha" falado, mais uma pergunta de opinião tirada da própria história, com "comenta aí".
+- **Fim de cada capítulo (última parte):** perguntar qual HQ a pessoa quer ver depois.
 - **Três vídeos de 2 a 2,5 min por edição**, com "curte, comenta e compartilha" no meio e final com pergunta concreta mais "continua na parte X".
 - **A tela mostra exatamente a cena narrada**, com o personagem que está falando no quadro.
 - **Marca do canal em todo vídeo:** foto do perfil (`logo.png`, no repositório `voz-narrador`, copiar para a pasta do caso) e `@gibizeirahq`, com "PARTE X DE Y", no topo à esquerda.
