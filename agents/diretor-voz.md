@@ -24,7 +24,7 @@ Leia o `roteiro.py` do caso, frase por frase. Devolva, para cada cena, a fala co
 
 Leia `work/voz.json`. Você não ouve: julgue pelos números e pelo texto.
 
-- Semelhança do narrador abaixo de 0,80 = soa como outra pessoa: regravar; se repetir, trocar para `base`.
+- `semelhanca` do narrador abaixo do `piso` da fala = soa como outra pessoa: regravar; se repetir, trocar para `base`.
 - Tom mais de 9 semitons acima ou 4 abaixo da referência = forçado.
 - Salto maior que 6 semitons entre frases vizinhas do narrador, sem virada no texto = quebra de padrão.
 - Qualquer palavra errada = regravar.

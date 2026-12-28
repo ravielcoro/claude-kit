@@ -85,11 +85,11 @@ def referencia(quem, tom, narrador="narrador"):
     return AQUI / f"{narrador if quem == 'narrador' else quem}.wav"
 
 
-def fala(quem, texto, tom, dst, semente=1, tentativas=5, narrador="narrador"):
+def fala(quem, texto, tom, dst, semente=1, tentativas=4, narrador="narrador"):
     """Grava ate sair com as palavras certas e a cara do narrador; fica com a melhor tentativa. Devolve as medidas."""
     import medidor
     ref, alvo = referencia(quem, tom, narrador), TOM.get(tom, -17)
-    dono = MINHAS / "narrador.wav" if (MINHAS / "narrador.wav").exists() else ref
+    dono = sorted([*MINHAS.glob("tons/*.wav"), *MINHAS.glob("narrador.wav")]) or [ref]
     txt = ref.with_suffix(".txt")
     kw = dict(prompt_wav_path=str(ref), prompt_text=txt.read_text("utf-8").strip()) if txt.exists() else {}
     best = None
@@ -105,7 +105,7 @@ def fala(quem, texto, tom, dst, semente=1, tentativas=5, narrador="narrador"):
         e = erros(texto, ouve(dst))
         med = medidor.compara(dono, tmp)  # antes do filtro de personagem
         tmp.unlink()
-        piso = .78 if len(texto.split()) > 8 else .7  # fala curta mede pior ate na gravacao real
+        piso = med["piso"] - (0 if quem == "narrador" else .1)
         st = med["semitons"] or 0
         nota = max(0, piso - med["semelhanca"]) * 12 + max(0, st - 9, -4 - st) * .4 + sum(max(len(a.split()), len(b.split())) for a, b in e) + (0 if 1.2 < ritmo < 5 else 2)
         if best is None or nota < best[0]:
@@ -127,7 +127,7 @@ def cena(case, c, narrador="narrador"):
     peda, ruim = [], []
     for quem, tom, texto in partes(c.get("fala_voz") or c["fala"], c.get("clima")):
         ref = referencia(quem, tom, narrador)
-        chave = ["v4", quem, tom, voz(texto), c.get("semente", 1), FILTRO.get(quem), TOM.get(tom, -17)]
+        chave = ["v5", quem, tom, voz(texto), c.get("semente", 1), FILTRO.get(quem), TOM.get(tom, -17)]
         h = hashlib.sha256(ref.read_bytes() + json.dumps(chave).encode()).hexdigest()[:12]
         f, j = tmp / f"{h}.wav", tmp / f"{h}.json"
         if not j.exists():

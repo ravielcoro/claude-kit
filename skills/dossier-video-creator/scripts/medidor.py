@@ -28,14 +28,18 @@ def tom_hz(x):
     return float(np.median(r)) if len(r) > 5 else 0.
 
 
-def dados(f):
-    x = voice.pcm(f)
-    return marca(x), tom_hz(x)
+def piso(segundos):
+    """Menor semelhanca que a voz real do dono da nela mesma, por duracao: frase curta sempre mede menos."""
+    return float(np.interp(segundos, [1.5, 2.5, 4, 7], [.5, .65, .77, .84]))
 
 
-def compara(ref, f):
-    ref = str(ref)
-    if ref not in _c:
-        _c[ref] = dados(ref)
-    (a, ta), (b, tb) = _c[ref], dados(f)
-    return {"semelhanca": round(float(a @ b), 2), "semitons": round(12 * float(np.log2(tb / ta)), 1) if ta and tb else None}
+def compara(refs, f):
+    """refs: trechos reais da pessoa. Compara com a media deles."""
+    chave = tuple(map(str, refs))
+    if chave not in _c:
+        xs = [voice.pcm(r) for r in chave]
+        m = sum(marca(x) for x in xs)
+        _c[chave] = m / np.linalg.norm(m), float(np.median([t for t in map(tom_hz, xs) if t] or [0]))
+    (a, ta), x = _c[chave], voice.pcm(f)
+    tb = tom_hz(x)
+    return {"semelhanca": round(float(a @ marca(x)), 2), "piso": round(piso(len(x) / 16000), 2), "semitons": round(12 * float(np.log2(tb / ta)), 1) if ta and tb else None}
