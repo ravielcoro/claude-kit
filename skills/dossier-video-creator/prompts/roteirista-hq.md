@@ -34,7 +34,7 @@ Você conta gibi em vídeo vertical curto, em português do Brasil, para quem nu
 | Pergunta | meio ou final | pede a opinião de quem assiste **sobre a história**: "quem você acha que é?", "quem cai primeiro?", "você faria o mesmo?" e "comenta aí" |
 | Final | últimos 10 s | pergunta concreta em aberto e "continua na parte X" |
 
-**Fim de capítulo:** a última parte de cada edição pergunta qual HQ a pessoa quer ver depois ("qual HQ você quer ver aqui? Comenta aí!"). A pergunta sobre a história fica nas outras partes. Uma pergunta só por final.
+**Fim de capítulo:** se a saga continua, o final vende o próximo capítulo, com quem o herói vai enfrentar e o que vai acontecer ("no próximo capítulo, o Deadpool vai solar os Vingadores!"), e pergunta "quem cai primeiro?". Só no fim da saga inteira pergunta qual HQ a pessoa quer ver depois. Uma pergunta só por final.
 
 A pergunta tem de ser fácil de responder em poucas palavras e nascer da cena que está na tela. "O que você achou?" solto não vale.
 

@@ -1004,8 +1004,17 @@
   },
   {
    "id": "s29",
-   "fala": "No próximo capítulo, o Deadpool vai atrás dos Vingadores! Capitão América, Hulk, a turma toda. E depois dessa, qual HQ você quer ver aqui? Comenta aí! Curte, compartilha, segue o canal, e não vira as costas. O Deadpool já sabe que você tá aí.",
+   "fala": "Curte e compartilha, que a matança só começou! No próximo capítulo, o Deadpool vai solar os Vingadores! Capitão América, Hulk, ninguém escapa: ele vai amassar um por um! Quem você acha que cai primeiro? Comenta aí, e segue o canal pra não perder. O Deadpool já sabe que você tá aí.",
    "tomadas": [
+    {
+     "pg": 22,
+     "r": [
+      290,
+      930,
+      400,
+      330
+     ]
+    },
     {
      "pg": 23,
      "r": [
@@ -1013,7 +1022,9 @@
       170,
       755,
       1150
-     ]
+     ],
+     "na": "no próximo",
+     "entra": "flash"
     },
     {
      "pg": 23,
@@ -1036,6 +1047,16 @@
      "na": "hulk,"
     },
     {
+     "pg": 20,
+     "r": [
+      200,
+      20,
+      620,
+      1090
+     ],
+     "na": "ele vai"
+    },
+    {
      "pg": 23,
      "r": [
       135,
@@ -1043,7 +1064,7 @@
       755,
       1150
      ],
-     "na": "e depois"
+     "na": "quem você"
     },
     {
      "pg": 20,
@@ -1053,7 +1074,7 @@
       280,
       240
      ],
-     "na": "curte,"
+     "na": "e segue"
     },
     {
      "pg": 1,
@@ -1071,8 +1092,8 @@
    "texto": "CAPÍTULO 2: VINGADORES",
    "texto_em": "vingadores.",
    "texto_longo": true,
-   "texto_fim": "CAPÍTULO 2",
-   "fala_voz": "<anima> No próximo capítulo, o Deadpool vai atrás dos Vingadores! Capitão América, Hulk, a turma toda. E depois dessa, qual HQ você quer ver aqui? Comenta aí! Curte, compartilha, segue o canal, e não vira as costas. <serio> O Deadpool já sabe que você tá aí."
+   "texto_fim": "CAPÍTULO 2 VEM AÍ",
+   "fala_voz": "<deboche> Curte e compartilha, que a matança só começou! <anima> No próximo capítulo, o Deadpool vai solar os Vingadores! Capitão América, Hulk, ninguém escapa: ele vai amassar um por um! Quem você acha que cai primeiro? Comenta aí, e segue o canal pra não perder. <serio> O Deadpool já sabe que você tá aí."
   }
  ]
 }

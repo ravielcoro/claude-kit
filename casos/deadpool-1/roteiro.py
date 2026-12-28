@@ -75,8 +75,8 @@ c("s27", "<serio> Pra você.",
   [t(22, 610, 430, 300, 240)], clima="silencio", pausa=1.1, texto="VOCÊ", texto_em="você.")
 c("s28", "<grito> O Deadpool desce a espada! <deboche> E o Vigia Cabeçudo perde logo a cabeça! <serio> Aí o Deadpool olha pra quem tá assistindo e avisa: [deadpool: Vão querer ver o que acontece a seguir. Vão querer ver esse mundo queimar!]",
   [t(22, 330, 695, 520, 185, entra="flash", som="espada"), t(22, 290, 930, 400, 330, na="aí o deadpool"), t(22, 45, 910, 480, 320, na="vão querer")], clima="acao", pausa=.4)
-c("s29", "<anima> No próximo capítulo, o Deadpool vai atrás dos Vingadores! Capitão América, Hulk, a turma toda. E depois dessa, qual HQ você quer ver aqui? Comenta aí! Curte, compartilha, segue o canal, e não vira as costas. <serio> O Deadpool já sabe que você tá aí.",
-  [t(23, 135, 170, 755, 1150), t(23, 580, 700, 190, 260, na="capitão"), t(23, 540, 310, 350, 480, na="hulk,"), t(23, 135, 170, 755, 1150, na="e depois"), t(20, 480, 1170, 280, 240, na="curte,"), t(1, 590, 625, 280, 500, na="o deadpool já")], clima="acao", pausa=1.6, texto="CAPÍTULO 2: VINGADORES", texto_em="vingadores.", texto_longo=True, texto_fim="CAPÍTULO 2")
+c("s29", "<deboche> Curte e compartilha, que a matança só começou! <anima> No próximo capítulo, o Deadpool vai solar os Vingadores! Capitão América, Hulk, ninguém escapa: ele vai amassar um por um! Quem você acha que cai primeiro? Comenta aí, e segue o canal pra não perder. <serio> O Deadpool já sabe que você tá aí.",
+  [t(22, 290, 930, 400, 330), t(23, 135, 170, 755, 1150, na="no próximo", entra="flash"), t(23, 580, 700, 190, 260, na="capitão"), t(23, 540, 310, 350, 480, na="hulk,"), t(20, 200, 20, 620, 1090, na="ele vai"), t(23, 135, 170, 755, 1150, na="quem você"), t(20, 480, 1170, 280, 240, na="e segue"), t(1, 590, 625, 280, 500, na="o deadpool já")], clima="acao", pausa=1.6, texto="CAPÍTULO 2: VINGADORES", texto_em="vingadores.", texto_longo=True, texto_fim="CAPÍTULO 2 VEM AÍ")
 
 # [personagem: texto] troca de voz, [personagem/tom: texto] tambem o tom, <tom> muda o tom do narrador. "fala" vai para a legenda, "fala_voz" para o elenco
 import re
