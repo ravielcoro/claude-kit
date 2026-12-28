@@ -5,6 +5,7 @@
   "Vigia": "Vigía"
  },
  "escala": 4,
+ "trilha_lufs": -28,
  "perfil": "@gibizeirahq",
  "selo": "PARTE 1 DE 3",
  "continua": true,
@@ -69,6 +70,15 @@
    "fala": "Começa com o Deadpool invadindo a base do Quarteto Fantástico. Ele mata o Johnny, o Tocha Humana, e só sobra a irmã dele: a Sue, a Mulher Invisível. Ela tá ali, escondida. Mas o sangue do Johnny espirrou nela! E sangue não fica invisível.",
    "tomadas": [
     {
+     "pg": 8,
+     "r": [
+      65,
+      1195,
+      300,
+      298
+     ]
+    },
+    {
      "pg": 4,
      "r": [
       60,
@@ -76,6 +86,7 @@
       960,
       470
      ],
+     "na": "a base",
      "mov": "direita"
     },
     {
@@ -89,6 +100,16 @@
      "na": "ele mata"
     },
     {
+     "pg": 6,
+     "r": [
+      360,
+      830,
+      360,
+      320
+     ],
+     "na": "a sue,"
+    },
+    {
      "pg": 8,
      "r": [
       745,
@@ -96,7 +117,7 @@
       270,
       380
      ],
-     "na": "a sue,"
+     "na": "mas o sangue"
     },
     {
      "pg": 8,
@@ -106,7 +127,7 @@
       297,
       305
      ],
-     "na": "mas o sangue"
+     "na": "e sangue"
     }
    ],
    "clima": "acao",
@@ -276,6 +297,16 @@
     {
      "pg": 10,
      "r": [
+      520,
+      115,
+      450,
+      220
+     ],
+     "na": "não cuspa"
+    },
+    {
+     "pg": 10,
+     "r": [
       370,
       72,
       200,
@@ -353,12 +384,22 @@
     {
      "pg": 3,
      "r": [
+      120,
+      1060,
+      330,
+      300
+     ],
+     "na": "basicamente,"
+    },
+    {
+     "pg": 3,
+     "r": [
       0,
       1010,
       560,
       540
      ],
-     "na": "basicamente,"
+     "na": "aliás,"
     }
    ],
    "clima": "deboche",
@@ -383,12 +424,22 @@
     {
      "pg": 5,
      "r": [
+      560,
+      385,
+      300,
+      108
+     ],
+     "na": "o coisa,"
+    },
+    {
+     "pg": 5,
+     "r": [
       62,
       515,
       390,
       270
      ],
-     "na": "o coisa,"
+     "na": "já tinha"
     },
     {
      "pg": 4,
@@ -507,12 +558,22 @@
     {
      "pg": 15,
      "r": [
+      100,
+      60,
+      850,
+      450
+     ],
+     "na": "e o que"
+    },
+    {
+     "pg": 15,
+     "r": [
       540,
       170,
       440,
       330
      ],
-     "na": "e o que"
+     "na": "você vê"
     }
    ],
    "clima": "acao",

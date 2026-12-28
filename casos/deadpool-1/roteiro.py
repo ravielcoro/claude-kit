@@ -12,25 +12,25 @@ def t(pg, x, y, w, h, **k): return dict(pg=pg, r=[x, y, w, h], **k)
 c("s01", "<grito> O Deadpool despirocou de vez! <deboche> Foram tratar a cabeça dele, e agora ele tá matando a Marvel inteira! <serio> E vai sobrar até pra você.",
   [t(8, 385, 0, 400, 420), t(13, 395, 640, 240, 340, na="foram"), t(20, 225, 20, 560, 995, na="e agora", entra="flash"), t(22, 610, 425, 300, 245, na="e vai", entra="flash")], clima="acao", sfx=["impacto"], texto="DESPIROCOU!", texto_em="despirocou")
 c("s02", "<serio> Começa com o Deadpool invadindo a base do Quarteto Fantástico. Ele mata o Johnny, o Tocha Humana, e só sobra a irmã dele: a Sue, a Mulher Invisível. Ela tá ali, escondida. Mas o sangue do Johnny espirrou nela! <deboche> E sangue não fica invisível.",
-  [t(4, 60, 50, 960, 470, mov="direita"), t(7, 65, 1005, 900, 480, na="ele mata"), t(8, 745, 470, 270, 380, na="a sue,"), t(8, 563, 860, 297, 305, na="mas o sangue")], clima="acao")
+  [t(8, 65, 1195, 300, 298), t(4, 60, 50, 960, 470, na="a base", mov="direita"), t(7, 65, 1005, 900, 480, na="ele mata"), t(6, 360, 830, 360, 320, na="a sue,"), t(8, 745, 470, 270, 380, na="mas o sangue"), t(8, 563, 860, 297, 305, na="e sangue")], clima="acao")
 c("s03", "<anima> O Deadpool sai do fogo todo torrado, de espada quebrada, e ainda faz piada: [deadpool: Tenho que dizer: cabeça quente!] <deboche> Aí o Deadpool olha pra Sue, pintada de sangue, e solta pra ela: [deadpool: Vermelho definitivamente não é sua cor.] <deboche> O cara é um monstro. Mas com timing.",
   [t(8, 160, 8, 480, 412), t(8, 240, 8, 380, 340, na="tenho"), t(8, 745, 470, 270, 380, na="aí"), t(8, 130, 865, 420, 300, na="vermelho"), t(8, 65, 1195, 300, 298, na="o cara")], clima="acao")
 c("s04", "<serio> Só que mexer com a Sue é burrice. Ela usa o poder dela, aperta a cabeça do Deadpool por dentro, e... <grito> pop!", pausa=.5, tomadas=[t(9, 380, 70, 280, 255), t(8, 535, 1235, 400, 310), t(9, 300, 338, 400, 205, entra="flash", na="pop!", som="pop")], clima="acao")
 c("s05", "<deboche> Acabou! O Deadpool morreu. Fim do vídeo, curte aí e valeu.",
   [t(9, 530, 648, 440, 480)], clima="silencio", pausa=.6, texto="FIM", texto_em="fim")
 c("s06", "<deboche> Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. <serio> Ele levanta por trás da Sue, bem quietinho, e... <grito> Tome espada! <deboche> Depois o Deadpool ainda dá lição de moral: [deadpool: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!]",
-  [t(20, 225, 20, 560, 995), t(9, 230, 1155, 480, 338, na="ele levanta"), t(10, 270, 70, 270, 235, na="tome", entra="flash", som="espada"), t(10, 330, 70, 540, 265, na="não corra"), t(10, 370, 72, 200, 170, na="e nunca,")], clima="acao", pausa=.3)
+  [t(20, 225, 20, 560, 995), t(9, 230, 1155, 480, 338, na="ele levanta"), t(10, 270, 70, 270, 235, na="tome", entra="flash", som="espada"), t(10, 330, 70, 540, 265, na="não corra"), t(10, 520, 115, 450, 220, na="não cuspa"), t(10, 370, 72, 200, 170, na="e nunca,")], clima="acao", pausa=.3)
 c("s07", "<anima> Deadpool Mata o Universo Marvel, edição um! <deboche> O título já é o spoiler.",
   [t(1, 50, 70, 930, 960), t(1, 560, 610, 390, 690)], clima="acao", sfx=["impacto"])
 c("s08", "<base> E quem conta essa história toda é esse aí: [vigia: Eu sou... o Vigia!] <deboche> O Vigia Cabeçudo! Um carecão cósmico que assiste a cada desgraça do universo e não ajuda ninguém. Basicamente, você no sofá. Aliás, já que tá aí no sofá: curte e comenta parte dois!",
-  [t(3, 170, 5, 390, 300), t(3, 10, 10, 420, 710, na="o vigia cabeçudo"), t(3, 330, 730, 330, 270, na="cada"), t(3, 0, 1010, 560, 540, na="basicamente,")], clima="deboche", texto="COMENTA: PARTE 2", texto_em="comenta")
+  [t(3, 170, 5, 390, 300), t(3, 10, 10, 420, 710, na="o vigia cabeçudo"), t(3, 330, 730, 330, 270, na="cada"), t(3, 120, 1060, 330, 300, na="basicamente,"), t(3, 0, 1010, 560, 540, na="aliás,")], clima="deboche", texto="COMENTA: PARTE 2", texto_em="comenta")
 c("s09", "<base> O Vigia volta um pouquinho e mostra como tava a base antes dessa briga. <serio> O Coisa, o grandão de pedra, já tinha virado entulho. O Senhor Fantástico, marido da Sue, tava morrendo no colo dela. E os filhos deles? O Senhor Fantástico mandou os dois pra Zona Negativa, uma outra dimensão, sem passagem de volta.",
-  [t(4, 60, 480, 930, 480, mov="direita"), t(5, 62, 515, 390, 270, na="o coisa,"), t(4, 700, 995, 260, 260, na="o senhor fantástico"), t(5, 400, 540, 230, 260, na="e os filhos"), t(5, 660, 512, 330, 272, na="o senhor fantástico mandou"), t(5, 300, 1060, 420, 205, na="sem")], clima="drama")
+  [t(4, 60, 480, 930, 480, mov="direita"), t(5, 560, 385, 300, 108, na="o coisa,"), t(5, 62, 515, 390, 270, na="já tinha"), t(4, 700, 995, 260, 260, na="o senhor fantástico"), t(5, 400, 540, 230, 260, na="e os filhos"), t(5, 660, 512, 330, 272, na="o senhor fantástico mandou"), t(5, 300, 1060, 420, 205, na="sem")], clima="drama")
 c("s10", "<serio> Antes de morrer, o Senhor Fantástico avisa a Sue: roubaram um aparelho do laboratório dele. Guarda essa informação, que esse aparelho ainda vai fazer um estrago.",
   [t(4, 300, 1285, 480, 188), t(5, 170, 100, 370, 390, na="roubaram"), t(5, 250, 240, 330, 250, na="guarda")], clima="drama")
 
 c("p1fim", "<base> Mas por que o Deadpool surtou desse jeito? Porque internaram ele num hospício, pra tratar a cabeça. <serio> Só que o médico era pior que os pacientes. E o que ele fez com a cabeça do Deadpool, você vê na próxima. <anima> Continua na parte dois!",
-  [t(12, 690, 1290, 230, 240), t(11, 255, 350, 420, 260, na="porque internaram"), t(15, 393, 545, 244, 285, na="só que"), t(15, 540, 170, 440, 330, na="e o que")], clima="acao", pausa=1.4, texto_fim="CONTINUA NA PARTE 2")
+  [t(12, 690, 1290, 230, 240), t(11, 255, 350, 420, 260, na="porque internaram"), t(15, 393, 545, 244, 285, na="só que"), t(15, 100, 60, 850, 450, na="e o que"), t(15, 540, 170, 440, 330, na="você vê")], clima="acao", pausa=1.4, texto_fim="CONTINUA NA PARTE 2")
 
 parte(2)
 c("p2ini", "<anima> O Deadpool foi parar no hospício! <deboche> E o psiquiatra dele conseguiu a proeza de piorar o paciente. <base> Na parte um, o Deadpool matou o Quarteto Fantástico. Agora você vai ver como foi que ele surtou.",
@@ -89,6 +89,6 @@ for k, C in P.items():
     for x in C:
         x["fala_voz"] = x["fala"].replace("Sue", "Su") if x["id"] in ("s06", "s09") else x["fala"]  # nessas frases a voz lia "sui"
         x["fala"] = " ".join(re.sub(r"\[[\w/]+: ([^\]]+)\]", r"\1", re.sub(r"<\w+>", "", x["fala"])).split())
-    json.dump(dict(titulo=f"Deadpool Mata o Universo Marvel, edição 1, parte {k}", tema="hq", pronuncia=PRONUNCIA, escala=4, perfil="@gibizeirahq", selo=f"PARTE {k} DE 3", continua=k < 3, alvo_s=140, cenas=C), open(f"{sys.argv[1]}/parte{k}.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(dict(titulo=f"Deadpool Mata o Universo Marvel, edição 1, parte {k}", tema="hq", pronuncia=PRONUNCIA, escala=4, trilha_lufs=-28, perfil="@gibizeirahq", selo=f"PARTE {k} DE 3", continua=k < 3, alvo_s=140, cenas=C), open(f"{sys.argv[1]}/parte{k}.json", "w"), ensure_ascii=False, indent=1)
     n = sum(len(x["fala"].split()) for x in C)
     print("parte", k, len(C), "cenas", sum(len(x["tomadas"]) for x in C), "tomadas", n, "palavras, ~%ds" % (n / 160 * 60))
