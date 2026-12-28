@@ -86,7 +86,8 @@ def mapa(case):
             acha(w, c["texto_em"], 0, c["id"])
         for i, t in enumerate(c["tomadas"]):
             L.append((f"{c['id']}_{i}", " ".join(x["t"] for x in w[cut[i]:(cut + [len(w)])[i + 1]]), t))
-    f = ImageFont.load_default(15)
+    fonte = next((x for x in (Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"), Path("/Library/Fonts/Arial.ttf")) if x.exists()), None)
+    f = ImageFont.truetype(str(fonte), 15) if fonte else ImageFont.load_default(15)  # a padrao nao tem acento
     (case / "work").mkdir(exist_ok=True)
     for b in range(0, len(L), 15):
         g = Image.new("RGB", (1650, 1000), "white")
