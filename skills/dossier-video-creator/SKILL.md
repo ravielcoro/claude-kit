@@ -14,6 +14,7 @@ X=<pasta desta skill>/scripts/dossie.sh      # rode na pasta do projeto; os caso
 | Peça | Onde |
 |---|---|
 | Roteirista | `prompts/roteirista-dossie.md` |
+| Roteirista de HQ (`scripts/hq.py`) | `prompts/roteirista-hq.md` |
 | Formato do roteiro | `schema/roteiro.schema.json` |
 | Mídia, timeline e legendas | `tools/prepare_assets.py` |
 | Prévia e render | `tools/render_video.py` (motor em `assets/remotion`) |

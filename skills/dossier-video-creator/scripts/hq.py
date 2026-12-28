@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Video de historia em quadrinhos, com o mesmo motor de voz, trilha e render do dossie.
 
+  hq.py mapa   --case assets/<caso> [--ok]         cada quadro com a frase que toca nele; --ok libera a voz depois de revisar
   hq.py voz    --case assets/<caso> [--rascunho]   narra e mede o tempo de cada palavra
   hq.py montar --case assets/<caso>                recorta os quadros, monta as tomadas e mixa o som
   hq.py previa --case assets/<caso>                um quadro de cada tomada em work/preview
   hq.py render --case assets/<caso>                video final 1080x1920 e relatorio em out/
 
 O caso precisa de roteiro.json e paginas/01.jpg... Se a pagina foi ampliada, "escala" diz quantas vezes."""
-import argparse, difflib, os, subprocess
+import argparse, difflib, hashlib, os, subprocess
 from common import *
 
 TELA = 1.12  # sobra de imagem para a camera se mexer sem perder nitidez
@@ -65,6 +66,42 @@ def recorte(case, pub, nome, t, esc):
     bg = ImageOps.fit(im, (270, 480)).filter(ImageFilter.GaussianBlur(7))
     ImageEnhance.Brightness(bg).enhance(.72).resize((1240, 2200), Image.BICUBIC).save(pub / f"{nome}_bg.jpg", quality=86)
     return dict(kind="image", src=f"{nome}.jpg", bg=f"{nome}_bg.jpg", full=full, layout="full" if full else "quadro", w=W0, h=H0, top=top, imgW=round(iw, 1), imgH=round(ih, 1), zoom=round(iw / w, 1))
+
+
+def selo(case):
+    return hashlib.sha256((case / "roteiro.json").read_bytes()).hexdigest()
+
+
+def mapa(case):
+    """Folhas com cada quadro e a frase que toca em cima dele. Barato: nao precisa de voz."""
+    from PIL import Image, ImageDraw, ImageFont
+    d, L = base(case), []
+    esc = d.get("escala", 1)
+    for c in d["cenas"]:
+        w = [dict(t=x) for x in c["fala"].split()]
+        cut = [0]
+        for t in c["tomadas"][1:]:
+            cut.append(acha(w, t["na"], cut[-1], c["id"]) if t.get("na") else min(len(w) - 1, cut[-1] + max(1, (len(w) - cut[-1]) // 2)))
+        if c.get("texto"):
+            acha(w, c["texto_em"], 0, c["id"])
+        for i, t in enumerate(c["tomadas"]):
+            L.append((f"{c['id']}_{i}", " ".join(x["t"] for x in w[cut[i]:(cut + [len(w)])[i + 1]]), t))
+    f = ImageFont.load_default(15)
+    (case / "work").mkdir(exist_ok=True)
+    for b in range(0, len(L), 15):
+        g = Image.new("RGB", (1650, 1000), "white")
+        dr = ImageDraw.Draw(g)
+        for m, (nome, fala, t) in enumerate(L[b:b + 15]):
+            x, y, r = m % 5 * 330, m // 5 * 333, [v * esc for v in t["r"]]
+            im = Image.open(case / f"paginas/{t['pg']:02d}.jpg").convert("RGB").crop((r[0], r[1], r[0] + r[2], r[1] + r[3]))
+            im.thumbnail((320, 240))
+            g.paste(im, (x, y))
+            ln = [""]
+            for z in f"{nome}: {fala}".split():
+                ln.append(z) if dr.textlength(ln[-1] + " " + z, f) > 315 else ln.__setitem__(-1, (ln[-1] + " " + z).strip())
+            dr.multiline_text((x + 3, y + 243), "\n".join(ln[:5]), fill="black", font=f)
+        g.save(case / f"work/mapa_{b // 15 + 1}.jpg", quality=88)
+    print(f"{len(L)} quadros em work/mapa_*.jpg. Olhe todos; aprovado o roteiro, rode mapa --ok")
 
 
 def montar(case):
@@ -168,13 +205,21 @@ def confere(case):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("cmd", choices=["voz", "montar", "previa", "render", "confere"])
+    p.add_argument("cmd", choices=["mapa", "voz", "montar", "previa", "render", "confere"])
     p.add_argument("--case", required=True)
     p.add_argument("--rascunho", action="store_true")
+    p.add_argument("--ok", action="store_true")
     a = p.parse_args()
     case = Path(a.case).resolve()
     import video, voice
-    if a.cmd == "voz":
+    if a.cmd == "mapa":
+        mapa(case)
+        if a.ok:
+            wj(case / "work/aprovado.json", dict(roteiro=selo(case)))
+            print("Voz liberada para este roteiro")
+    elif a.cmd == "voz":
+        if not a.rascunho and (rj(case / "work/aprovado.json") or {}).get("roteiro") != selo(case):
+            die("roteiro sem revisao: olhe o mapa, aprove com hq.py mapa --ok e so depois grave")
         os.environ["DOSSIER_VOICE"] = "rascunho" if a.rascunho else os.environ.get("DOSSIER_VOICE", "elenco")
         base(case)
         voice.run(case)

@@ -56,8 +56,11 @@ Personagens e páginas são da Marvel, e o arquivo é tradução de fã. Resumo 
 
 - **Narrador zoeiro na pegada do Deadpool**: debocha da história, dos personagens e do espectador, quebra a quarta parede. Não é o Deadpool falando, é um narrador com esse humor. Apelido fixo: o Vigia é o "Vigia Cabeçudo".
 - **Voz:** o dono reprovou a Faber (errava palavras: vermelho, cabeçudo, Deadpool). Usar o elenco (`scripts/elenco.py`, VoxCPM2): narrador poliglota, voz própria por personagem, toda fala conferida palavra por palavra.
+- **Revisar tudo antes de gravar** (cobrança dele): seguir a ordem de `prompts/roteirista-hq.md`; a voz fica travada até `hq.py mapa --ok`.
+- **Três vídeos de 2 a 2,5 min por edição**, com "curte e comenta parte X" no meio e final com pergunta concreta mais "continua na parte X".
+- **A tela mostra exatamente a cena narrada**, com o personagem que está falando no quadro.
 - **Voz padrão de todos os vídeos: a do próprio dono, clonada** (aprovada por ele). Ela fica no repositório privado `voz-narrador` dele; peça acesso se não estiver na sessão. Este repositório é público: **nunca commitar a voz dele aqui**. Prepare com `scripts/clonar.py` ou siga o README de lá.
-- Tom por frase: `<susp>`, `<riso>`, `<grito>`, `<deboche>`, `<susto>`, `<serio>`, `<curioso>`, `<anima>`, `<triste>` no roteiro. Risada na piada, sussurro no suspense.
+- Tom por frase: `<base>`, `<deboche>`, `<anima>`, `<grito>`, `<serio>`. O agente `diretor-voz` decide e veta o que soar forçado; ele não quer sussurro, choro nem risada de efeito.
 - Roteiro para quem nunca leu a HQ: dizer sempre quem faz, quem fala e com quem. Nada de "ele" solto.
 - O narrador também lê alguns balões engraçados, com o balão na tela. Só falas escolhidas, nunca o gibi inteiro.
 - Som em golpe, tiro e explosão (`som=` na tomada).
@@ -67,4 +70,4 @@ Personagens e páginas são da Marvel, e o arquivo é tradução de fã. Resumo 
 
 ## Como refazer
 
-Roteiro e recortes em `roteiro.py` (gera `roteiro.json`). Copie o JSON para `assets/<caso>/`, ponha as páginas ampliadas 4x em `assets/<caso>/paginas/01.jpg...` (Real-ESRGAN `realesr-animevideov3`) e rode `skills/dossier-video-creator/scripts/hq.py voz|montar|previa|render --case assets/<caso>`. Para o elenco: ambiente `~/.cache/dossier/venv-vox` com `voxcpm`, `sherpa-onnx` e torch; modelo `openbmb/VoxCPM2` em `~/.cache/dossier/voxcpm2`; Whisper turbo (`csukuangfj/sherpa-onnx-whisper-turbo`, int8) em `~/.cache/dossier/whisper`. Onde o Xet é bloqueado: `HF_HUB_DISABLE_XET=1`.
+Roteiro e recortes em `roteiro.py <pasta>` (gera `parte1.json` a `parte3.json`). Copie cada um para `assets/<caso>-pN/roteiro.json`, ponha as páginas ampliadas 4x em `assets/<caso>/paginas/01.jpg...` (Real-ESRGAN `realesr-animevideov3`) e rode `skills/dossier-video-creator/scripts/hq.py voz|montar|previa|render --case assets/<caso>`. Para o elenco: ambiente `~/.cache/dossier/venv-vox` com `voxcpm`, `sherpa-onnx` e torch; modelo `openbmb/VoxCPM2` em `~/.cache/dossier/voxcpm2`; Whisper turbo (`csukuangfj/sherpa-onnx-whisper-turbo`, int8) em `~/.cache/dossier/whisper`. Onde o Xet é bloqueado: `HF_HUB_DISABLE_XET=1`.
