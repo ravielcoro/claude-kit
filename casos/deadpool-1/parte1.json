@@ -128,6 +128,16 @@
     {
      "pg": 8,
      "r": [
+      240,
+      8,
+      380,
+      340
+     ],
+     "na": "tenho"
+    },
+    {
+     "pg": 8,
+     "r": [
       745,
       470,
       270,
@@ -200,7 +210,7 @@
   },
   {
    "id": "s05",
-   "fala": "Pronto. O Deadpool morreu. Fim do vídeo, curte aí e valeu.",
+   "fala": "Pronto! O Deadpool morreu. Fim do vídeo, curte aí e valeu.",
    "tomadas": [
     {
      "pg": 9,
@@ -216,11 +226,11 @@
    "pausa": 0.6,
    "texto": "FIM",
    "texto_em": "fim",
-   "fala_voz": "<deboche> Pronto. O Deadpool morreu. Fim do vídeo, curte aí e valeu."
+   "fala_voz": "<deboche> Pronto! O Deadpool morreu. Fim do vídeo, curte aí e valeu."
   },
   {
    "id": "s06",
-   "fala": "Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. Ele levanta por trás da Sue, bem quietinho, e... Tome espada! E o Deadpool ainda dá lição de moral: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!",
+   "fala": "Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. Ele levanta por trás da Sue, bem quietinho, e... Tome espada! Depois o Deadpool ainda dá lição de moral: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!",
    "tomadas": [
     {
      "pg": 20,
@@ -256,18 +266,27 @@
     {
      "pg": 10,
      "r": [
-      270,
+      330,
       70,
-      715,
+      540,
       265
      ],
-     "na": "não corra",
-     "mov": "direita"
+     "na": "não corra"
+    },
+    {
+     "pg": 10,
+     "r": [
+      370,
+      72,
+      200,
+      170
+     ],
+     "na": "e nunca,"
     }
    ],
    "clima": "acao",
    "pausa": 0.3,
-   "fala_voz": "<deboche> Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. <serio> Ele levanta por trás da Sue, bem quietinho, e... <grito> Tome espada! <deboche> E o Deadpool ainda dá lição de moral: [deadpool: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!]"
+   "fala_voz": "<deboche> Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. <serio> Ele levanta por trás da Su, bem quietinho, e... <grito> Tome espada! <deboche> Depois o Deadpool ainda dá lição de moral: [deadpool: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!]"
   },
   {
    "id": "s07",
@@ -413,7 +432,7 @@
     }
    ],
    "clima": "drama",
-   "fala_voz": "<base> O Vigia volta um pouquinho e mostra como tava a base antes dessa briga. <serio> O Coisa, o grandão de pedra, já tinha virado entulho. O Senhor Fantástico, marido da Sue, tava morrendo no colo dela. E os filhos deles? O Senhor Fantástico mandou os dois pra Zona Negativa, uma outra dimensão, sem passagem de volta."
+   "fala_voz": "<base> O Vigia volta um pouquinho e mostra como tava a base antes dessa briga. <serio> O Coisa, o grandão de pedra, já tinha virado entulho. O Senhor Fantástico, marido da Su, tava morrendo no colo dela. E os filhos deles? O Senhor Fantástico mandou os dois pra Zona Negativa, uma outra dimensão, sem passagem de volta."
   },
   {
    "id": "s10",
@@ -498,10 +517,7 @@
    ],
    "clima": "acao",
    "pausa": 1.4,
-   "texto": "CONTINUA NA PARTE 2",
-   "texto_em": "continua",
-   "texto_longo": true,
-   "texto_fim": "PARTE 2",
+   "texto_fim": "CONTINUA NA PARTE 2",
    "fala_voz": "<base> Mas por que o Deadpool surtou desse jeito? Porque internaram ele num hospício, pra tratar a cabeça. <serio> Só que o médico era pior que os pacientes. E o que ele fez com a cabeça do Deadpool, você vê na próxima. <anima> Continua na parte dois!"
   }
  ]

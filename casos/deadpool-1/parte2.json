@@ -473,10 +473,7 @@
    ],
    "clima": "acao",
    "pausa": 1.4,
-   "texto": "CONTINUA NA PARTE 3",
-   "texto_em": "continua",
-   "texto_longo": true,
-   "texto_fim": "PARTE 3",
+   "texto_fim": "CONTINUA NA PARTE 3",
    "fala_voz": "<anima> E aí o Deadpool abre a cabeça do doutor no meio! <serio> E tem alguém lá dentro. Quem é, e o que o Deadpool faz com ele, você vê na próxima. <anima> Continua na parte três!"
   }
  ]
