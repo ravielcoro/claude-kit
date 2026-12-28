@@ -16,7 +16,7 @@ c("s02", "<serio> Começa com o Deadpool invadindo a base do Quarteto Fantástic
 c("s03", "<anima> O Deadpool sai do fogo todo torrado, de espada quebrada, e ainda faz piada: [deadpool: Tenho que dizer: cabeça quente!] <deboche> Aí o Deadpool olha pra Sue, pintada de sangue, e solta pra ela: [deadpool: Vermelho definitivamente não é sua cor.] <deboche> O cara é um monstro. Mas com timing.",
   [t(8, 160, 8, 480, 412), t(8, 240, 8, 380, 340, na="tenho"), t(8, 745, 470, 270, 380, na="aí"), t(8, 130, 865, 420, 300, na="vermelho"), t(8, 65, 1195, 300, 298, na="o cara")], clima="acao")
 c("s04", "<serio> Só que mexer com a Sue é burrice. Ela usa o poder dela, aperta a cabeça do Deadpool por dentro, e... <grito> pop!", pausa=.5, tomadas=[t(9, 380, 70, 280, 255), t(8, 535, 1235, 400, 310), t(9, 300, 338, 400, 205, entra="flash", na="pop!", som="pop")], clima="acao")
-c("s05", "<deboche> Pronto! O Deadpool morreu. Fim do vídeo, curte aí e valeu.",
+c("s05", "<deboche> Acabou! O Deadpool morreu. Fim do vídeo, curte aí e valeu.",
   [t(9, 530, 648, 440, 480)], clima="silencio", pausa=.6, texto="FIM", texto_em="fim")
 c("s06", "<deboche> Mentira! O Deadpool se cura de tudo, até de ficar sem cabeça. <serio> Ele levanta por trás da Sue, bem quietinho, e... <grito> Tome espada! <deboche> Depois o Deadpool ainda dá lição de moral: [deadpool: Não corra com tesouras! Não cuspa contra o vento! E nunca, nunca vire as costas pra um inimigo morto!]",
   [t(20, 225, 20, 560, 995), t(9, 230, 1155, 480, 338, na="ele levanta"), t(10, 270, 70, 270, 235, na="tome", entra="flash", som="espada"), t(10, 330, 70, 540, 265, na="não corra"), t(10, 370, 72, 200, 170, na="e nunca,")], clima="acao", pausa=.3)

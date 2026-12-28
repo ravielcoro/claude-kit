@@ -210,7 +210,7 @@
   },
   {
    "id": "s05",
-   "fala": "Pronto! O Deadpool morreu. Fim do vídeo, curte aí e valeu.",
+   "fala": "Acabou! O Deadpool morreu. Fim do vídeo, curte aí e valeu.",
    "tomadas": [
     {
      "pg": 9,
@@ -226,7 +226,7 @@
    "pausa": 0.6,
    "texto": "FIM",
    "texto_em": "fim",
-   "fala_voz": "<deboche> Pronto! O Deadpool morreu. Fim do vídeo, curte aí e valeu."
+   "fala_voz": "<deboche> Acabou! O Deadpool morreu. Fim do vídeo, curte aí e valeu."
   },
   {
    "id": "s06",
