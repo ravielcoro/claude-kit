@@ -1004,7 +1004,7 @@
   },
   {
    "id": "s29",
-   "fala": "Curte e compartilha, que a matança só começou! No próximo capítulo, o Deadpool vai solar os Vingadores! Capitão América, Hulk, ninguém escapa: ele vai amassar um por um! Quem você acha que cai primeiro? Comenta aí, e segue o canal pra não perder. O Deadpool já sabe que você tá aí.",
+   "fala": "Curte e compartilha, que a matança só começou! No próximo capítulo, o Deadpool vai caçar os Vingadores e matar um por um! Capitão América, Hulk, ninguém escapa. Quem você acha que cai primeiro? Comenta aí, e segue o canal pra não perder. O Deadpool já sabe que você tá aí.",
    "tomadas": [
     {
      "pg": 22,
@@ -1054,7 +1054,7 @@
       620,
       1090
      ],
-     "na": "ele vai"
+     "na": "ninguém"
     },
     {
      "pg": 23,
@@ -1093,7 +1093,7 @@
    "texto_em": "vingadores.",
    "texto_longo": true,
    "texto_fim": "CAPÍTULO 2 VEM AÍ",
-   "fala_voz": "<deboche> Curte e compartilha, que a matança só começou! <anima> No próximo capítulo, o Deadpool vai solar os Vingadores! Capitão América, Hulk, ninguém escapa: ele vai amassar um por um! Quem você acha que cai primeiro? Comenta aí, e segue o canal pra não perder. <serio> O Deadpool já sabe que você tá aí."
+   "fala_voz": "<deboche> Curte e compartilha, que a matança só começou! <anima> No próximo capítulo, o Deadpool vai caçar os Vingadores e matar um por um! Capitão América, Hulk, ninguém escapa. Quem você acha que cai primeiro? Comenta aí, e segue o canal pra não perder. <serio> O Deadpool já sabe que você tá aí."
   }
  ]
 }
