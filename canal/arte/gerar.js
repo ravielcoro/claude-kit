@@ -42,7 +42,7 @@ const S=(x,w=1000)=>`<svg width="${w}" height="${w}" viewBox="0 0 1000 1000">${x
 // capa: moldura + faixa, palavra-chave gigante
 const capa=(p,x)=>`${css}<body style="background:transparent"><svg width="1080" height="1920"><defs><linearGradient id="f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${K}" stop-opacity="0"/><stop offset=".45" stop-color="${K}" stop-opacity=".88"/><stop offset="1" stop-color="${K}"/></linearGradient><clipPath id="c"><circle cx="500" cy="500" r="500"/></clipPath></defs>
 <rect y="820" width="1080" height="1100" fill="url(#f)"/>
-<g text-anchor="middle" stroke-linejoin="round" paint-order="stroke" transform="rotate(-4 540 1200)"><text x="540" y="1150" font-size="190" fill="#fff" stroke="${K}" stroke-width="34">ELE SURTOU</text><text x="540" y="1375" font-size="250" fill="${p[0]}" stroke="${K}" stroke-width="38">DE VEZ</text></g>
+<g text-anchor="middle" stroke-linejoin="round" paint-order="stroke" ><text x="540" y="1150" font-size="190" fill="#fff" stroke="${K}" stroke-width="34">O FIM</text><text x="540" y="1375" font-size="215" fill="${p[0]}" stroke="${K}" stroke-width="38">DA MARVEL</text></g>
 <g transform="translate(540 1500)"><rect x="-190" y="-42" width="380" height="96" rx="48" fill="${p[1]}" stroke="${K}" stroke-width="8"/><text y="32" text-anchor="middle" font-size="68" fill="#fff">CAPÍTULO 1</text></g>
 </svg></body>`;
 (async()=>{const b=await chromium.launch();const s=async(h,w,H,f,t)=>{const p=await b.newPage({viewport:{width:w,height:H}});await p.setContent(h);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:O+f,omitBackground:!!t});await p.close()};
