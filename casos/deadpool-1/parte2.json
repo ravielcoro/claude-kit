@@ -1004,7 +1004,7 @@
   },
   {
    "id": "s29",
-   "fala": "Curte e compartilha, que a matança só começou! No próximo capítulo, o Deadpool vai caçar os Vingadores e matar um por um! Capitão América, Hulk, ninguém escapa. Quem você acha que cai primeiro? Comenta aí, e segue o canal pra não perder. O Deadpool já sabe que você tá aí.",
+   "fala": "Curte e compartilha, que a matança só começou! No próximo capítulo, o Deadpool vai caçar os Vingadores e matar um por um! Capitão América, Hulk, ninguém escapa. E não vira as costas, que o Deadpool já sabe que você tá aí. Agora me diz: quem vai ser a primeira vítima? Comenta aí, e segue o canal pra descobrir!",
    "tomadas": [
     {
      "pg": 22,
@@ -1016,15 +1016,25 @@
      ]
     },
     {
-     "pg": 23,
+     "pg": 20,
      "r": [
-      135,
-      170,
-      755,
-      1150
+      200,
+      20,
+      620,
+      1090
      ],
      "na": "no próximo",
      "entra": "flash"
+    },
+    {
+     "pg": 23,
+     "r": [
+      280,
+      170,
+      610,
+      560
+     ],
+     "na": "os vingadores"
     },
     {
      "pg": 23,
@@ -1047,36 +1057,6 @@
      "na": "hulk,"
     },
     {
-     "pg": 20,
-     "r": [
-      200,
-      20,
-      620,
-      1090
-     ],
-     "na": "ninguém"
-    },
-    {
-     "pg": 23,
-     "r": [
-      135,
-      170,
-      755,
-      1150
-     ],
-     "na": "quem você"
-    },
-    {
-     "pg": 20,
-     "r": [
-      480,
-      1170,
-      280,
-      240
-     ],
-     "na": "e segue"
-    },
-    {
      "pg": 1,
      "r": [
       590,
@@ -1084,16 +1064,26 @@
       280,
       500
      ],
-     "na": "o deadpool já"
+     "na": "e não vira"
+    },
+    {
+     "pg": 23,
+     "r": [
+      0,
+      0,
+      1024,
+      1550
+     ],
+     "na": "agora me",
+     "entra": "flash",
+     "inteira": true,
+     "som": "soco"
     }
    ],
    "clima": "acao",
-   "pausa": 1.6,
-   "texto": "CAPÍTULO 2: VINGADORES",
-   "texto_em": "vingadores.",
-   "texto_longo": true,
-   "texto_fim": "CAPÍTULO 2 VEM AÍ",
-   "fala_voz": "<deboche> Curte e compartilha, que a matança só começou! <anima> No próximo capítulo, o Deadpool vai caçar os Vingadores e matar um por um! Capitão América, Hulk, ninguém escapa. Quem você acha que cai primeiro? Comenta aí, e segue o canal pra não perder. <serio> O Deadpool já sabe que você tá aí."
+   "pausa": 1.8,
+   "texto_fim": "QUEM MORRE PRIMEIRO?",
+   "fala_voz": "<deboche> Curte e compartilha, que a matança só começou! <anima> No próximo capítulo, o Deadpool vai caçar os Vingadores e matar um por um! Capitão América, Hulk, ninguém escapa. <serio> E não vira as costas, que o Deadpool já sabe que você tá aí. <anima> Agora me diz: quem vai ser a primeira vítima? Comenta aí, e segue o canal pra descobrir!"
   }
  ]
 }

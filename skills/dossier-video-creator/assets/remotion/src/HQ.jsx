@@ -12,7 +12,7 @@ const DOTS = {backgroundImage: 'radial-gradient(#0008 26%, #0000 29%)', backgrou
 const Pan = ({s}) => {
   const f = useCurrentFrame(), p = lerp(f, [0, s.dur], [0, 1]), wide = s.imgW > s.w * 1.12;
   const q = lerp(f, [0, s.dur], [0, 1], {easing: io});
-  const z = wide ? 1.02 : s.mov === 'recuar' ? 1.13 - 0.1 * p : 1.02 + 0.11 * p;
+  const z = s.mov === 'parada' ? 1 + 0.015 * p : wide ? 1.02 : s.mov === 'recuar' ? 1.13 - 0.1 * p : 1.02 + 0.11 * p;
   const x = !wide ? -(s.imgW - s.w) / 2 : -(s.imgW - s.w) * (s.mov === 'esquerda' ? 1 - q : q);
   return <Img src={staticFile(s.src)} style={{position: 'absolute', width: s.imgW, height: s.imgH, left: x, top: -(s.imgH - s.h) / 2, transform: `scale(${z})`, transformOrigin: `${(s.w / 2 - x) / s.imgW * 100}% 45%`}} />;
 };
@@ -31,7 +31,7 @@ const Shot = ({s, n}) => {
     <Img src={staticFile(s.bg)} style={{position: 'absolute', width: 1240, height: 2200, left: -80, top: -140, transform: `scale(${1.02 + f * 0.0006})`}} />
     <AbsoluteFill style={DOTS} />
     <div style={{position: 'absolute', left: (1080 - s.w) / 2, top: s.top, width: s.w, height: s.h, overflow: 'hidden', background: INK, boxShadow: `0 0 0 9px ${INK}, 0 0 0 19px #fff, 0 0 0 24px ${INK}, 0 34px 80px 14px #000c`,
-      transform: `translate(${side + sx}px,${sy}px) rotate(${(n % 2 ? 1 : -1) * 0.8}deg) scale(${pop})`}}><Pan s={s} /></div>{white}
+      transform: `translate(${side + sx}px,${sy}px) rotate(${s.mov === 'parada' ? 0 : (n % 2 ? 1 : -1) * 0.8}deg) scale(${pop})`}}><Pan s={s} /></div>{white}
   </AbsoluteFill>;
 };
 
@@ -49,7 +49,7 @@ const Captions = ({caps}) => {
   const f = useCurrentFrame(), c = caps.find((x) => f >= x.from && f < x.to);
   if (!c) return null;
   const now = c.words.reduce((k, w, i) => (f >= w.at ? i : k), 0);
-  return <div style={{position: 'absolute', left: 70, right: 130, top: 1376, height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+  return <div style={{position: 'absolute', left: 70, right: 130, top: c.alta ? 1110 : 1376, height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
     <div style={{font: `88px/1.12 ${B}`, letterSpacing: 2, textAlign: 'center', textTransform: 'uppercase', color: '#fff', transform: `scale(${lerp(f - c.from, [0, 4], [0.86, 1], {easing: out})})`, filter: 'drop-shadow(0 7px 0 #000a)'}}>
       {c.words.map((w, i) => <React.Fragment key={i}>{i ? ' ' : ''}<span style={{...stroke(17), color: i === now ? YEL : '#fff', whiteSpace: 'nowrap'}}>{w.t}</span></React.Fragment>)}
     </div></div>;

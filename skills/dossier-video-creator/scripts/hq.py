@@ -54,7 +54,10 @@ def recorte(case, pub, nome, t, esc):
         die(f"{nome}: recorte passa da pagina")
     im = im.crop([round(v * esc) for v in (x, y, x + w, y + h)])
     a, pan = w / h, t.get("mov") in ("direita", "esquerda")
-    if a < .68:                       # quadro alto: tela cheia
+    if t.get("inteira"):              # pagina toda visivel, com o letreiro dela: longe da marca e da descricao do TikTok
+        W0, H0 = 860, round(860 / a)
+        iw, ih, full, top = W0, H0, False, 248
+    elif a < .68:                       # quadro alto: tela cheia
         W0, H0, full, top = W, H, True, 0
         iw, ih = max(W0, H0 * a), max(H0, W0 / a)
     else:
@@ -198,10 +201,14 @@ def montar(case):
             v = recorte(case, pub, f"{c['id']}_{i}", t, d.get("escala", 1))
             usados |= {v["src"], v["bg"]}
             enter = t.get("entra") or ("cut" if i == 0 or n % 3 else "whip")
-            shots.append(dict(v, enter=enter, som=t.get("som"), mov=t.get("mov") or ("recuar" if n % 2 else "aproximar"), **{"from": cut[i], "dur": cut[i + 1] - cut[i]}))
+            shots.append(dict(v, enter=enter, som=t.get("som"), mov="parada" if t.get("inteira") else t.get("mov") or ("recuar" if n % 2 else "aproximar"), **{"from": cut[i], "dur": cut[i + 1] - cut[i]}))
             n += 1
         caps = [dict(**{"from": max(0, fr(g["a"]) - a - 2), "to": min(dur, fr(g["b"]) - a - 2)}, words=[dict(t=w["t"], at=max(0, fr(w["at"]) - a - 2)) for w in g["words"]])
                 for g in grupos(ws, min(r["voice_end"] + .5, r["end"] + .07))]
+        for i, t in enumerate(tom):
+            if t.get("inteira"):  # legenda sobe para nao tapar o letreiro da pagina
+                for g in caps:
+                    g["alta"] = g.get("alta") or cut[i] - 3 <= g["from"] < cut[i + 1]
         cards = []
         if c.get("texto"):
             at = max(0, fr(ws[acha(ws, c["texto_em"], 0, c["id"])]["at"]) - a - 2)
