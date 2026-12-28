@@ -68,7 +68,7 @@ def ouve(f):
     return s.result.text
 
 
-IGUAIS = {"pra": "para", "pro": "para o", "tá": "está", "tava": "estava", "tô": "estou", "dr": "doutor", "1": "um", "porque": "por que", "ok": "okay", "né": "não é"}
+IGUAIS = {"pra": "para", "pro": "para o", "tá": "está", "tava": "estava", "tô": "estou", "dr": "doutor", "1": "um", "2": "dois", "3": "três", "su": "sue", "porque": "por que", "ok": "okay", "né": "não é"}
 
 
 def erros(texto, ouvido):
