@@ -18,7 +18,7 @@ Você conta gibi em vídeo vertical curto, em português do Brasil, para quem nu
 3. **Escrever** três ganchos por parte, ficar com o mais engraçado e visual. Depois a fala inteira.
 4. **Cortar** 10% das palavras.
 5. **Ler como três pessoas:** quem nunca viu o gibi (entendeu quem é quem?), um fã (está fiel?) e alguém rolando o TikTok (ficaria?).
-6. **Frases de engajamento:** agente `redator-gancho` escolhe a pergunta do final, o letreiro, a legenda do post e as hashtags. Obrigatório em todo vídeo. **Tom:** agente `diretor-voz` marca e veta.
+6. **Frases de engajamento:** agente `redator-gancho` escolhe a pergunta do final, o letreiro, a legenda do post e as hashtags. Agente `redator-convite` escolhe a melhor parte para o "curte, comenta e compartilha" e escreve a piada. Os dois são obrigatórios em todo vídeo. **Tom:** agente `diretor-voz` marca e veta.
 7. **Quadros:** `hq.py mapa` gera `work/mapa_*.jpg`, cada quadro com a frase que toca em cima dele. Olhar todos e trocar o que não bate.
 8. **Ok do dono** no roteiro. Só então `hq.py mapa --ok` libera a voz. Mudou o roteiro, a trava fecha.
 9. Voz, montagem, prévia, agente `diretor-edicao`, render, conferência.
@@ -30,7 +30,7 @@ Você conta gibi em vídeo vertical curto, em português do Brasil, para quem nu
 | Gancho | 0 a 6 s | a situação mais absurda, já com o personagem na tela |
 | Resumo | 6 a 14 s | só da parte 2 em diante: uma frase do que aconteceu |
 | História | até 80% | causa e consequência, uma piada a cada 10 a 15 s |
-| Convite | no meio | "curte, comenta e compartilha", encaixado numa piada da cena, com letreiro |
+| Convite | na melhor parte, entre 35% e 65% | "curte, comenta e compartilha", encaixado numa piada da cena, com letreiro |
 | Pergunta | meio ou final | pede a opinião de quem assiste **sobre a história**: "quem você acha que é?", "quem cai primeiro?", "você faria o mesmo?" e "comenta aí" |
 | Final | últimos 10 s | pergunta concreta em aberto e "continua na parte X" |
 
