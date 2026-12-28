@@ -6,6 +6,8 @@ Leia este arquivo primeiro. Ele diz onde a produção parou e como continuar. De
 
 Vídeos verticais (1080x1920) para TikTok contando quadrinhos da Marvel, da DC e de outras editoras, com narração zoeira na voz clonada do dono. Tudo grátis, rodando no próprio container. O dono usa só o celular e é ele quem posta: nunca pedir senha nem mexer na conta.
 
+**Só quadrinhos.** Crime real, aplicativos, planilhas e estudo ficam em outras conversas.
+
 ## Onde paramos
 
 | Item | Situação |

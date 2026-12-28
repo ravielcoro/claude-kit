@@ -18,7 +18,7 @@ def amplia(orig, dest):
         b += [nn.Conv2d(64, 64, 3, 1, 1), nn.PReLU(64)]
     rede = nn.Module()
     rede.body = nn.ModuleList(b + [nn.Conv2d(64, 48, 3, 1, 1)])
-    rede.load_state_dict(torch.load(Path.home() / ".cache/dossier/realesr-animevideov3.pth", weights_only=True)["params"])
+    rede.load_state_dict(torch.load(Path.home() / ".cache/dossier/realesr-animevideov3.pth", map_location="cpu", weights_only=True)["params"])
     sobe = nn.PixelShuffle(4)
 
     def passa(x):

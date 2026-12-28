@@ -6,17 +6,24 @@ AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; C="$HOME/.cache/dossier"; 
 GH=https://github.com/k2-fsa/sherpa-onnx/releases/download
 command -v bsdtar >/dev/null || { apt-get update -qq; apt-get install -y -qq libarchive-tools >/dev/null; }
 command -v ffmpeg >/dev/null || apt-get install -y -qq ffmpeg >/dev/null
+vox_ok() { # torch novo nao tem torch.jit.script; elenco.py contorna, entao a checagem contorna tambem
+  venv-vox/bin/python -c "
+import torch
+for n in ('script', 'ignore', 'export', 'unused'):
+    if not hasattr(torch.jit, n): setattr(torch.jit, n, lambda f=None, *a, **k: f if f is not None else (lambda g: g))
+import voxcpm"
+}
 if ! venv-voz/bin/python -c "import torch,sherpa_onnx,jsonschema,scipy,PIL,soundfile,transformers" 2>/dev/null; then
   echo "1/4 ambiente de voz"; python3 -m venv --system-site-packages venv-voz
   venv-voz/bin/pip install -q torch==2.16.0 torchaudio==2.11.1 qwen-tts sherpa-onnx==2.0.4 piper-tts jsonschema numpy scipy pillow soundfile
   venv-voz/bin/pip install -q --no-deps num2words docopt
 fi
-if ! venv-vox/bin/python -c "import voxcpm" 2>/dev/null; then
+if ! vox_ok 2>/dev/null; then
   echo "2/4 ambiente do clone"; python3 -m venv --system-site-packages venv-vox
   S=$(venv-vox/bin/python -c "import site;print(site.getsitepackages()[0])")
   venv-voz/bin/python -c "import site;print(site.getsitepackages()[0])" > "$S/base.pth"
   venv-vox/bin/pip install -q --no-deps voxcpm==2.0.3 addict argbind inflect simplejson sortedcontainers wetext spaces docstring-parser more-itertools typeguard
-  venv-vox/bin/python -c "import voxcpm"
+  vox_ok
 fi
 echo "3/4 modelos"
 venv-voz/bin/python - <<'P'
