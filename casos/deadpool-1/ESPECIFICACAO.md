@@ -76,4 +76,4 @@ Personagens e páginas são da Marvel, e o arquivo é tradução de fã. Resumo 
 
 ## Como refazer
 
-Roteiro e recortes em `roteiro.py <pasta>` (gera `parte1.json` e `parte2.json`). Copie cada um para `assets/<caso>-pN/roteiro.json`, ponha as páginas ampliadas 4x em `assets/<caso>/paginas/01.jpg...` (Real-ESRGAN `realesr-animevideov3`) e rode `skills/dossier-video-creator/scripts/hq.py voz|montar|previa|render --case assets/<caso>`. Para o elenco: ambiente `~/.cache/dossier/venv-vox` com `voxcpm`, `sherpa-onnx` e torch; modelo `openbmb/VoxCPM2` em `~/.cache/dossier/voxcpm2`; Whisper turbo (`csukuangfj/sherpa-onnx-whisper-turbo`, int8) em `~/.cache/dossier/whisper`. Onde o Xet é bloqueado: `HF_HUB_DISABLE_XET=1`.
+Passo a passo em `canal/PROJETO.md`. O roteiro e os recortes desta edição estão em `roteiro.py <pasta>` (gera `parte1.json` e `parte2.json`). Ferramentas: `instalar-hq.sh`. Páginas, voz e logo: `preparar_hq.py deadpool-1 <arquivo.cbr>`.
